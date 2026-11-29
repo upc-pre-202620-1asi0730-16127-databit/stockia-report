@@ -18,3 +18,30 @@
 * Recopilar retroalimentación directa de usuarios sobre el diseño desplegado: utilizar la versión funcional actual para realizar pruebas de usabilidad y validar que los ajustes en los mockups resuelvan eficazmente la interacción esperada.
 
 ## **Video About-the-Team**
+
+El video *About-the-Team* muestra cómo trabajó el equipo **DataBit** durante el desarrollo de **StockIA**. Primero recorre el proceso: identificar el problema del desperdicio de insumos en restaurantes, validar necesidades mediante entrevistas y la construcción del user persona, y diseñar la solución web. Luego explica la organización del equipo: trabajo con **Scrum**, historias de usuario en **Jira**, reuniones de seguimiento por **Google Meet** y control de versiones en **GitHub**, donde el proyecto ya va en su segunda versión, con alrededor de 300 commits de los cinco integrantes y más de 15 pull requests integrados.
+
+También presenta la retrospectiva: las mejoras a partir del feedback recibido (segmento objetivo unificado, user stories alineadas al negocio, requisitos no funcionales medibles y modelo de dominio por bounded context) y el siguiente reto del equipo, administrar mejor los tiempos antes de cada entrega. Al final, cada integrante cuenta en su testimonio sus aportes, logros y competencias desarrolladas.
+
+#### Pauta de secuencias de contenido (timing)
+
+| Inicio | Contenido |
+|---|---|
+| 00:00:00 | Testimonio 1: Martin Alejandro Asmat Alminco |
+| 00:01:10 | Testimonio 2: Leyla Alisson Ortiz Laura |
+| 00:02:26 | Testimonio 3: Alonso Enrique Higa Kohatsu |
+| 00:03:29 | Testimonio 4: Aldo Jesus Huaman Oscco |
+| 00:04:29 | Testimonio 5: Kiara Lucia Tuesta Girón |
+| 00:05:27 | Cierre |
+
+**Duración total:** 00:05:35
+
+**Evidencia visual**
+
+<div align=center>
+
+![Video About-the-Team de DataBit](../assets//conclusions/about_the_team.png)
+
+*video about the team*
+
+</div>
