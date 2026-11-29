@@ -1829,27 +1829,32 @@ En el Sprint 3 el equipo trabajó por Bounded Context: cada integrante implement
 </p>
 
 ### **5.2.4. Sprint 4**
-<!-- PLANTILLA: esta sección es obligatoria en TB2. Todo lo marcado como PONER AQUÍ depende de lo que se implemente y entregue en el Sprint 4. Copiar el formato de las secciones 5.2.3.1 a 5.2.3.8. -->
-Este ciclo de desarrollo cierra el producto con <!-- PONER AQUÍ: resumen de dos o tres líneas del propósito del Sprint 4 (por ejemplo, integrar al menos un servicio externo real de terceros en lugar de los adaptadores simulados de pago, notificaciones o vida útil de los insumos, y cerrar el despliegue final) -->.
+
+El Sprint 4 cierra el producto con la integración de un servicio externo real de terceros: **Stripe** reemplaza al adaptador de pago simulado del Sprint 3 para guardar la tarjeta, cobrar los planes y gestionar la facturación mediante Checkout, el portal de facturación y webhooks firmados. Sobre esa base se implementaron los planes **Essential, Starter y Professional** con sus límites y funciones, el uso de cada límite, el periodo de gracia ante un pago fallido y la vuelta al plan gratuito, tanto en el RESTful API como en la Web Application. En la Landing Page se completaron los call-to-action hacia la Web Application, el inglés por defecto, el logo y los videos About-the-Product y About-the-Team. Además, el Sprint incluye las correcciones de la evaluación heurística (5.3.3) y los términos y condiciones.
+
+**Alcance y exclusiones.** La entrega real de alertas por WhatsApp, correo y SMS (US28, US32, US33 y RNF12) y la recopilación y el reentrenamiento automáticos del modelo de demanda (US37 y US38) quedan en el Product Backlog: en el API, el envío de alertas sigue simulado detrás de `INotificationSender`, y el pipeline de ML se reentrena manualmente o desde GitHub Actions.
 
 #### **5.2.4.1. Sprint Planning 4**
 
 | **Sprint #** | Sprint 4 |
 | :--- | :--- |
 | **Sprint Planning Background** | |
-| **Date** | <!-- PONER AQUÍ: fecha de la reunión (dd/mm/2026) --> |
-| **Time** | <!-- PONER AQUÍ: hora --> |
-| **Location** | <!-- PONER AQUÍ: lugar o enlace de la reunión --> |
-| **Prepared By** | <!-- PONER AQUÍ: nombre del integrante que preparó la planificación --> |
-| **Attendees (to planning meeting)** | Higa Kohatsu, Alonso Enrique / Asmat Alminco, Martin Alejandro / Huaman Oscco, Aldo Jesus / Ortiz Laura, Leyla Alisson / Tuesta Girón, Kiara Lucia <!-- VERIFICAR: ajustar si faltó alguien --> |
-| **Sprint 3 Review Summary** | <!-- PONER AQUÍ: qué se presentó en la Sprint Review del Sprint 3 y cuántos Story Points se completaron --> |
-| **Sprint 3 Retrospective Summary** | <!-- PONER AQUÍ: qué funcionó y qué mejorar, según la retrospectiva del Sprint 3 --> |
+| **Date** | 16/11/2026 |
+| **Time** | 10:00 |
+| **Location** | Lima/Lima/Santiago de Surco/UPC |
+| **Prepared By** | Asmat Alminco, Martin Alejandro |
+| **Attendees (to planning meeting)** | Higa Kohatsu, Alonso Enrique / Asmat Alminco, Martin Alejandro / Huaman Oscco, Aldo Jesus / Ortiz Laura, Leyla Alisson / Tuesta Girón, Kiara Lucia |
+| **Sprint 3 Review Summary** | Se presentó el RESTful API de StockIA en ASP.NET Core con los ocho Bounded Contexts, persistencia en MySQL, autenticación JWT, pronóstico de demanda con el modelo ONNX y documentación en Scalar, desplegado en Render y consumido por la Web Application. Se completaron los 86 Story Points comprometidos (19 ítems). Quedó pendiente reemplazar los adaptadores simulados de pago y notificaciones por servicios reales. |
+| **Sprint 3 Retrospective Summary** | [completar: qué funcionó y qué mejorar según la retrospectiva del Sprint 3] |
 | **Sprint Goal & User Stories** | |
-| **Sprint 4 Goal** | Our focus is on <!-- PONER AQUÍ: resultado esperado, no una lista de tareas -->. We believe it delivers <!-- PONER AQUÍ: valor para el administrador de restaurante -->. This will be confirmed when <!-- PONER AQUÍ: criterio de confirmación observable, por ejemplo una demostración con un servicio externo real --> |
-| **Sprint 4 Velocity** | <!-- PONER AQUÍ: Story Points completados en el Sprint 3 --> |
-| **Sum of Story Points** | <!-- PONER AQUÍ: Story Points comprometidos, con el número de ítems --> |
+| **Sprint 4 Goal** | *"Our focus is on replacing the simulated payment with real Stripe billing, segmenting StockIA by plan (Essential, Starter and Professional) with clear limits and usage, and publishing the final, linked versions of the Landing Page, the Web Application and the RESTful API. We believe it delivers to restaurant administrators a trustworthy way to pay for the plan that fits their restaurant and to see what each plan includes. This will be confirmed when, in the deployed products, a visitor goes from the Landing Page to the sign-up, saves a card in Stripe, upgrades to Starter with a test card, sees the plan activated and its usage meters, and is offered an upgrade when a plan limit is reached."* |
+| **Sprint 4 Velocity** | 86 Story Points (completados en el Sprint 3). |
+| **Sum of Story Points** | 54 Story Points comprometidos en 14 ítems: 37 SP de ítems nuevos o arrastrados (US42, US43, US44, US45, TS09, TS10, RNF17, US09 y TS04) y 17 SP de las correcciones heurísticas sobre US23, US25, US26, RNF14 y RNF16. |
 
-<!-- PONER AQUÍ: párrafo breve que explique cómo se calculó el compromiso del Sprint 4 a partir de la velocidad del Sprint 3, igual que en 5.2.3.1. -->
+El compromiso del Sprint 4 (54 SP) es menor que la velocidad del Sprint 3 (86 SP) porque el último Sprint comparte la capacidad con la preparación del TB2: el informe final, la validación, los videos About-the-Product y About-the-Team y la exposición. Las 96 horas planificadas equivalen al 43 % de la capacidad declarada (225 horas, 45 por integrante). En los ítems reabiertos (US23, US25, US26, RNF14 y RNF16), los Story Points corresponden solo a la corrección heurística, no a la historia completa.
+
+**Ítems nuevos del Sprint 4.** US42, US43, US44, US45, TS09, TS10 y RNF17 se agregan al Capítulo III. TS04 continúa desde el Sprint 2 con sus tareas pendientes y US09 se completa al incrustar los videos.
+
 
 #### **5.2.4.2. Aspect Leaders and Collaborators**
 
