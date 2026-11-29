@@ -117,31 +117,43 @@
 
     * [5.2.2. Sprint 2](/docs/09-chapter-5.md#522-sprint-2)
 
-      * [5.2.2.1. Sprint Planning 1](/docs/09-chapter-5.md#5221-sprint-planning-2)
+      * [5.2.2.1. Sprint Planning 2](/docs/09-chapter-5.md#5221-sprint-planning-2)
       * [5.2.2.2. Aspect Leaders and Collaborators](/docs/09-chapter-5.md#5222-aspect-leaders-and-collaborators)
-      * [5.2.2.3. Sprint Backlog 1](/docs/09-chapter-5.md#5223-sprint-backlog-2)
+      * [5.2.2.3. Sprint Backlog 2](/docs/09-chapter-5.md#5223-sprint-backlog-2)
       * [5.2.2.4. Development Evidence for Sprint Review](/docs/09-chapter-5.md#5224-development-evidence-for-sprint-review)
       * [5.2.2.5. Execution Evidence for Sprint Review](/docs/09-chapter-5.md#5225-execution-evidence-for-sprint-review)
       * [5.2.2.6. Services Documentation Evidence for Sprint Review](/docs/09-chapter-5.md#5226-services-documentation-evidence-for-sprint-review)
       * [5.2.2.7. Software Deployment Evidence for Sprint Review](/docs/09-chapter-5.md#5227-software-deployment-evidence-for-sprint-review)
       * [5.2.2.8. Team Collaboration Insights during Sprint](/docs/09-chapter-5.md#5228-team-collaboration-insights-during-sprint)
 
-    * [5.2.3. Sprint 3](/docs/09-chapter-5.md#522-sprint-3)
+    * [5.2.3. Sprint 3](/docs/09-chapter-5.md#523-sprint-3)
 
-      * [5.2.3.1. Sprint Planning 1](/docs/09-chapter-5.md#5231-sprint-planning-3)
+      * [5.2.3.1. Sprint Planning 3](/docs/09-chapter-5.md#5231-sprint-planning-3)
       * [5.2.3.2. Aspect Leaders and Collaborators](/docs/09-chapter-5.md#5232-aspect-leaders-and-collaborators)
-      * [5.2.3.3. Sprint Backlog 1](/docs/09-chapter-5.md#5233-sprint-backlog-2)
+      * [5.2.3.3. Sprint Backlog 3](/docs/09-chapter-5.md#5233-sprint-backlog-3)
       * [5.2.3.4. Development Evidence for Sprint Review](/docs/09-chapter-5.md#5234-development-evidence-for-sprint-review)
       * [5.2.3.5. Execution Evidence for Sprint Review](/docs/09-chapter-5.md#5235-execution-evidence-for-sprint-review)
       * [5.2.3.6. Services Documentation Evidence for Sprint Review](/docs/09-chapter-5.md#5236-services-documentation-evidence-for-sprint-review)
       * [5.2.3.7. Software Deployment Evidence for Sprint Review](/docs/09-chapter-5.md#5237-software-deployment-evidence-for-sprint-review)
       * [5.2.3.8. Team Collaboration Insights during Sprint](/docs/09-chapter-5.md#5238-team-collaboration-insights-during-sprint)
+
+      * [5.2.4. Sprint 3](/docs/09-chapter-5.md#524-sprint-4)
+
+      * [5.2.4.1. Sprint Planning 4](/docs/09-chapter-5.md#5241-sprint-planning-4)
+      * [5.2.4.2. Aspect Leaders and Collaborators](/docs/09-chapter-5.md#5242-aspect-leaders-and-collaborators)
+      * [5.2.4.3. Sprint Backlog 4](/docs/09-chapter-5.md#5243-sprint-backlog-4)
+      * [5.2.4.4. Development Evidence for Sprint Review](/docs/09-chapter-5.md#5244-development-evidence-for-sprint-review)
+      * [5.2.4.5. Execution Evidence for Sprint Review](/docs/09-chapter-5.md#5245-execution-evidence-for-sprint-review)
+      * [5.2.4.6. Services Documentation Evidence for Sprint Review](/docs/09-chapter-5.md#5246-services-documentation-evidence-for-sprint-review)
+      * [5.2.4.7. Software Deployment Evidence for Sprint Review](/docs/09-chapter-5.md#5247-software-deployment-evidence-for-sprint-review)
+      * [5.2.4.8. Team Collaboration Insights during Sprint](/docs/09-chapter-5.md#5248-team-collaboration-insights-during-sprint)
+
   * [5.3. Validation Interviews](/docs/09-chapter-5.md#53-validation-interviews)
 
     * [5.3.1. Interview Design](/docs/09-chapter-5.md#531-interview-design)
     * [5.3.2. Interview Recording](/docs/09-chapter-5.md#532-interview-recording)
     * [5.3.3. Evaluations Based on Heuristics](/docs/09-chapter-5.md#533-evaluations-based-on-heuristics)
-  * [5.4. Video About-the-Product](/docs/09-chapter-5.md#54-video-about-the-product)
+  * [5.4. About-the-Product Video](/docs/09-chapter-5.md#54-about-the-product-video)
 
 * [**Conclusions**](/docs/10-conclusions.md#conclusions)
 
