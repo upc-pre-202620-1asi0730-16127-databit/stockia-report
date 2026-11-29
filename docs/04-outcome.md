@@ -78,7 +78,13 @@ En el siguiente cuadro se describe las acciones realizadas y enunciados de concl
         AV2
       </i></b>
       <br>
-      ...
+      Durante el desarrollo de esta entrega, asumí el liderazgo de los bounded contexts IAM y Stock Management del RESTful API y los implementé en las cuatro capas (Domain, Application, Infrastructure e Interfaces) bajo DDD: autenticación con JWT, bloqueo de cuenta y recuperación de contraseña, gestión del equipo y roles, lotes de insumos con fecha de vencimiento, y perfil y contraseña del usuario. Integré mis ramas mediante Pull Requests hacia develop siguiendo GitFlow y expuse mis contextos a los demás mediante facades, para que el equipo pudiera integrarlos sin bloqueos. Con ello contribuí a que completáramos el Sprint 3 y a compartir el liderazgo del primer despliegue del Platform API.
+      <br>
+      <b><i>
+        TB2
+      </i></b>
+      <br>
+      Durante el Sprint 4 lideré los aspectos de pagos con Stripe y planes en el API y de segmentación por plan en la Web Application. Implementé en Subscription & Payments el Checkout alojado y el portal de facturación de Stripe, el webhook firmado e idempotente, los límites y funciones de los planes Essential, Starter y Professional, el endpoint de uso de los límites y el ciclo de vida de la suscripción con su periodo de gracia y la suspensión de usuarios, y conecté todo en la Web Application. Además documenté en el README la configuración de Stripe, el despliegue y el GitFlow, y preparé el flujo deploy-render.yml para que el despliegue en Render quede registrado en GitHub. Al liderar dos aspectos, coordiné la integración de cada rama por Pull Request para que el resto del equipo trabajara sobre una base estable.
       <br><br>
       <b>
         Huaman Oscco, Aldo Jesus
@@ -100,13 +106,13 @@ En el siguiente cuadro se describe las acciones realizadas y enunciados de concl
         AV2
       </i></b>
       <br>
-      ...
+      Durante el desarrollo de esta entrega, asumí el liderazgo de los aspectos de ML & Recommendations y de despliegue con integración continua. Implementé el pipeline de Machine Learning en Python, ejecuté el modelo en la API en formato ONNX y desarrollé el pronóstico de demanda y las recomendaciones automáticas. Además, contenericé el API con Docker, lo desplegué en Render junto con su base de datos MySQL, conecté la Web Application con el API, corregí la solución y la compilación del CI y publiqué develop en main. Estas contribuciones permitieron que el equipo contara con el primer despliegue del Platform API y compartiera la responsabilidad de que el producto estuviera disponible.
       <br>
       <b><i>
         TB2
       </i></b>
       <br>
-      ...
+      Durante el Sprint 4 lideré los aspectos de Landing Page y de despliegue. En la Landing Page enlacé los call-to-action con la Web Application, cambié el idioma por defecto a inglés, agregué el logo y el favicon e incrusté los videos About-the-Product y About-the-Team, y los integré mediante Pull Requests a main, lo que redespliega el sitio en Vercel. En el despliegue del API me corresponde integrar la rama de Render y verificar el health check y Scalar, junto con el resto del equipo, para que el despliegue quede registrado en GitHub. Con ello apoyé el liderazgo compartido del equipo en la entrega final del producto.
       <br><br>
       <b>
         Ortiz Laura, Leyla Alisson
@@ -188,7 +194,7 @@ En el siguiente cuadro se describe las acciones realizadas y enunciados de concl
         TB2
       </i></b>
       <br>
-      ...
+      Como equipo, trabajamos de forma coordinada en el Sprint 4 distribuyendo el liderazgo por aspectos: pagos y planes, segmentación por plan, Landing Page, correcciones heurísticas, términos y condiciones, despliegue e informe. Cada líder respondió por la integración y la revisión de su aspecto, y el resto colaboró en sus tareas, manteniendo GitFlow con una rama por tema e integración mediante Pull Requests en los cuatro repositorios. Mantuvimos la comunicación por WhatsApp y Google Meet. Como resultado, al 29/11/2026 habíamos completado 30 de los 54 Story Points comprometidos, con Stripe, los planes y sus límites funcionando de extremo a extremo, y seguimos coordinando el cierre del sprint, la integración de TS10 y el informe final.
       <br><br>
     </td>
   </tr>
@@ -249,13 +255,13 @@ En el siguiente cuadro se describe las acciones realizadas y enunciados de concl
         AV2
       </i></b>
       <br>
-      ...
+      Durante el desarrollo del AV2 planifiqué mi trabajo del Sprint 3 en Jira por bounded context (IAM y Stock Management), con 38.5 Story Points a mi cargo, y lo coordiné con los demás contextos mediante facades y eventos de dominio para no depender de entregables pendientes. Cumplí con mis ramas y Pull Requests dentro del periodo del sprint y mantuve comunicación por WhatsApp y Google Meet para resolver dudas de integración, lo que contribuyó a un entorno colaborativo y a completar el sprint con el primer despliegue del Platform API.
       <br>
       <b><i>
         TB2
       </i></b>
       <br>
-      ...
+      Durante el TB2 planifiqué el trabajo de pagos y planes del Sprint 4 en ítems de Jira (US42 a US45, TS09 y TS10) con tareas estimadas, y definí el orden de integración, primero el API y luego la Web Application, para desbloquear al resto del equipo. Cumplí las tareas de US42, US43, US44, US45 y TS09, y dejé TS10 en curso a la espera de su integración, informándolo al equipo. Mantuve la coordinación por WhatsApp y en las reuniones para revisar los avances, y participé en la redacción del informe del Sprint 4.
       <br><br>
       <b>
         Huaman Oscco, Aldo Jesus
@@ -277,13 +283,13 @@ En el siguiente cuadro se describe las acciones realizadas y enunciados de concl
         AV2
       </i></b>
       <br>
-      ...
+      Durante el AV2 planifiqué en Jira mis tareas del Sprint 3 (pipeline de ML, recomendaciones, contenedor y despliegue), con 36.5 Story Points a mi cargo, y mantuve comunicación constante con el equipo para que cada integrante pudiera probar sus contextos en el API desplegado. Corregí la solución y el CI para que las integraciones de mis compañeros compilaran, contribuyendo a un entorno de trabajo colaborativo y al cumplimiento de las metas del sprint.
       <br>
       <b><i>
         TB2
       </i></b>
       <br>
-      ...
+      Durante el TB2 planifiqué en Jira mis tareas de Landing Page y despliegue del Sprint 4 (enlaces, idioma por defecto, logo, videos e integración de la rama de Render) y cumplí a tiempo las de la Landing Page, de modo que el sitio quedara coherente con la Web Application y no retrasara a los demás. Mantuve la comunicación con el equipo sobre lo que la Landing Page comparte con el producto y participé en el seguimiento de la entrega final.
       <br><br>
       <b>
         Ortiz Laura, Leyla Alisson
@@ -366,7 +372,7 @@ En el siguiente cuadro se describe las acciones realizadas y enunciados de concl
         TB2
       </i></b>
       <br>
-      ...
+      Fomentamos un entorno colaborativo e inclusivo en el Sprint 4 asignando a cada integrante el liderazgo de un aspecto acorde con su experiencia y rotando los roles respecto a los sprints anteriores, de modo que todos aportaran al producto y al informe. Establecimos metas por ítem en Jira, planificamos las tareas con Story Points y revisamos los avances en reuniones, y compartiendo en ellas las dudas de cada integrante. Esa organización nos permitió cumplir con la mayoría de los compromisos del sprint, identificar con transparencia lo que quedó en curso y mantener un trabajo coordinado hacia la entrega final del proyecto.
       <br><br>
     </td>
   </tr>
