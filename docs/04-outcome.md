@@ -78,13 +78,7 @@ En el siguiente cuadro se describe las acciones realizadas y enunciados de concl
         AV2
       </i></b>
       <br>
-      ....
-      <br>
-      <b><i>
-        TB2
-      </i></b>
-      <br>
-      ....
+      ...
       <br><br>
       <b>
         Huaman Oscco, Aldo Jesus
@@ -106,13 +100,13 @@ En el siguiente cuadro se describe las acciones realizadas y enunciados de concl
         AV2
       </i></b>
       <br>
-      ....
+      ...
       <br>
       <b><i>
         TB2
       </i></b>
       <br>
-      ....
+      ...
       <br><br>
       <b>
         Ortiz Laura, Leyla Alisson
@@ -168,7 +162,7 @@ En el siguiente cuadro se describe las acciones realizadas y enunciados de concl
         TB2
       </i></b>
       <br>
-      ....
+      ...
       <br><br>
     </td>
     <td style="text-align: justify; vertical-align: top;">
@@ -188,13 +182,13 @@ En el siguiente cuadro se describe las acciones realizadas y enunciados de concl
         AV2
       </i></b>
       <br>
-      Como equipo, trabajamos de manera coordinada y colaborativa durante el desarrollo del proyecto, distribuyendo las tareas entre los integrantes de acuerdo con las responsabilidades establecidas y aplicando la metodología Scrum para organizar y dar seguimiento a nuestro trabajo. Asimismo, mantuvimos una comunicación constante y nos brindamos apoyo mutuamente cuando algún integrante tenía dificultades o dudas durante la implementación. Esto permitió compartir conocimientos, resolver problemas en conjunto y avanzar de manera coordinada en las actividades planificadas. Como resultado de este trabajo conjunto, logramos completar el Sprint 3 y realizar el primer despliegue del Platform API. De esta manera, fomentamos un liderazgo compartido en el que cada integrante asumió responsabilidades, contribuyó al cumplimiento de los objetivos y participó activamente en el progreso del proyecto.
+      Como equipo, trabajamos de manera coordinada y colaborativa durante el desarrollo del proyecto, distribuyendo las tareas entre los integrantes de acuerdo con las responsabilidades establecidas y aplicando el marco de trabajo ágil Scrum para organizar y dar seguimiento a nuestro trabajo. Asimismo, mantuvimos una comunicación constante y nos brindamos apoyo mutuamente cuando algún integrante tenía dificultades o dudas durante la implementación. Esto permitió compartir conocimientos, resolver problemas en conjunto y avanzar de manera coordinada en las actividades planificadas. Como resultado de este trabajo conjunto, logramos completar el Sprint 3 y realizar el primer despliegue del Platform API. De esta manera, fomentamos un liderazgo compartido en el que cada integrante asumió responsabilidades, contribuyó al cumplimiento de los objetivos y participó activamente en el progreso del proyecto.
       <br>
       <b><i>
         TB2
       </i></b>
       <br>
-      ....
+      ...
       <br><br>
     </td>
   </tr>
@@ -255,13 +249,13 @@ En el siguiente cuadro se describe las acciones realizadas y enunciados de concl
         AV2
       </i></b>
       <br>
-      ....
+      ...
       <br>
       <b><i>
         TB2
       </i></b>
       <br>
-      ....
+      ...
       <br><br>
       <b>
         Huaman Oscco, Aldo Jesus
@@ -280,10 +274,16 @@ En el siguiente cuadro se describe las acciones realizadas y enunciados de concl
        Durante el TB1 aporte tecnicamente en aspectos relacionados al desarrollo de la webapp en tiempos establecidos para posteriormente tener un feedback grupal mediante un QA, escuchando las opiniones del equipo para integrar mejoras en el las funcionalidades en el flujo del futuro cliente con nuestro programa. Realize la distribucion de trabajos para el Sprint 2 con el uso de la herramienta Jira.
       <br>
       <b><i>
+        AV2
+      </i></b>
+      <br>
+      ...
+      <br>
+      <b><i>
         TB2
       </i></b>
       <br>
-      ....
+      ...
       <br><br>
       <b>
         Ortiz Laura, Leyla Alisson
@@ -340,7 +340,7 @@ En el siguiente cuadro se describe las acciones realizadas y enunciados de concl
         TB2
       </i></b>
       <br>
-      ....
+      ...
       <br><br>
     </td>
     <td style="text-align: justify; vertical-align: top;">
@@ -360,14 +360,15 @@ En el siguiente cuadro se describe las acciones realizadas y enunciados de concl
         AV2
       </i></b>
       <br>
-      Tuvimos un entorno de trabajo colaborativo e inclusivo mediante la distribución equitativa de las tareas y la planificación de actividades utilizando la metodología Scrum. Establecimos metas en conjunto y organizamos el trabajo para cumplir con los objetivos planteados de este sprint. De igual manera, siempre hubo comunicación por sí algún integrante tenía dificultades o necesitaba ayuda, fomentando la participación de todos y el intercambio de conocimientos. Gracias a esta organización y colaboración, logramos completar las actividades correspondientes al Sprint 3 y realizar el primer despliegue del Platform API, demostrando nuestra capacidad para trabajar de manera coordinada, cumplir con las metas establecidas y alcanzar los objetivos del proyecto.
+      Tuvimos un entorno de trabajo colaborativo e inclusivo mediante la distribución equitativa de las tareas y la planificación de actividades utilizando el marco de trabajo ágil Scrum. Establecimos metas en conjunto y organizamos el trabajo para cumplir con los objetivos planteados de este sprint. De igual manera, siempre hubo comunicación por sí algún integrante tenía dificultades o necesitaba ayuda, fomentando la participación de todos y el intercambio de conocimientos. Gracias a esta organización y colaboración, logramos completar las actividades correspondientes al Sprint 3 y realizar el primer despliegue del Platform API, demostrando nuestra capacidad para trabajar de manera coordinada, cumplir con las metas establecidas y alcanzar los objetivos del proyecto.
       <br>
       <b><i>
         TB2
       </i></b>
       <br>
-      ....
+      ...
       <br><br>
     </td>
   </tr>
 </table>
+
