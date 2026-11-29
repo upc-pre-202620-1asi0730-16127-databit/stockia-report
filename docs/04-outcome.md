@@ -70,6 +70,12 @@
       </i></b>
       <br>
       ....
+      <br>
+      <b><i>
+        TB2
+      </i></b>
+      <br>
+      ....
       <br><br>
       <b>
         Huaman Oscco, Aldo Jesus
@@ -89,6 +95,12 @@
       <br>
       <b><i>
         AV2
+      </i></b>
+      <br>
+      ....
+      <br>
+      <b><i>
+        TB2
       </i></b>
       <br>
       ....
@@ -114,6 +126,12 @@
       </i></b>
       <br>
       Durante el desarrollo de esta entrega asumí un rol activo en la implementación de los módulos de Notifications & Messaging, Analytics y Dashboard en el backend, así como en el desarrollo de la nueva versión de la Web Application Frontend. Contribuí en la validación del producto mediante la realización de entrevistas y apoyé en la documentación del informe a través de la redacción del Sprint 3 y la actualización de información relevante, promoviendo un liderazgo compartido en las actividades técnicas y documentales.
+      <br>
+      <b><i>
+        TB2
+      </i></b>
+      <br>
+      Durante esta entrega asumí un rol activo en la revisión y mejora de los entregables desarrollados previamente, identificando y corrigiendo observaciones pendientes de la evaluación AV2. Asimismo, participé en la validación de los resultados obtenidos en la Web Application y la Platform API, colaborando con mis compañeros para verificar el cumplimiento de los requerimientos y asegurar la calidad de las funcionalidades implementadas. Además, contribuí a la actualización y mejora continua del informe, promoviendo un liderazgo compartido orientado al fortalecimiento del proyecto.
       <br><br>
       <b>
         Tuesta Girón, Kiara Lucia
@@ -136,6 +154,12 @@
       </i></b>
       <br>
       Durante el desarrollo de esta entrega, asumí la responsabilidad de implementar el bounded context Subscription and Payments, trabajando en la organización de sus capas de arquitectura: Domain, Application, Infrastructure y Presentation. Asimismo, contribuí al desarrollo de la lógica relacionada con los planes de suscripción y sus funcionalidades, buscando que este componente se integrara correctamente con el resto de la plataforma. Este trabajo me permitió fortalecer mis conocimientos técnicos y comprender mejor la importancia de dividir un sistema en componentes independientes, además de reforzar la coordinación y colaboración con los demás integrantes para lograr una integración adecuada del proyecto.
+      <br>
+      <b><i>
+        TB2
+      </i></b>
+      <br>
+      ....
       <br><br>
     </td>
     <td style="text-align: justify; vertical-align: top;">
@@ -156,6 +180,12 @@
       </i></b>
       <br>
       Como equipo, trabajamos de manera coordinada y colaborativa durante el desarrollo del proyecto, distribuyendo las tareas entre los integrantes de acuerdo con las responsabilidades establecidas y aplicando la metodología Scrum para organizar y dar seguimiento a nuestro trabajo. Asimismo, mantuvimos una comunicación constante y nos brindamos apoyo mutuamente cuando algún integrante tenía dificultades o dudas durante la implementación. Esto permitió compartir conocimientos, resolver problemas en conjunto y avanzar de manera coordinada en las actividades planificadas. Como resultado de este trabajo conjunto, logramos completar el Sprint 3 y realizar el primer despliegue del Platform API. De esta manera, fomentamos un liderazgo compartido en el que cada integrante asumió responsabilidades, contribuyó al cumplimiento de los objetivos y participó activamente en el progreso del proyecto.
+      <br>
+      <b><i>
+        TB2
+      </i></b>
+      <br>
+      ....
       <br><br>
     </td>
   </tr>
@@ -217,6 +247,12 @@
       </i></b>
       <br>
       ....
+      <br>
+      <b><i>
+        TB2
+      </i></b>
+      <br>
+      ....
       <br><br>
       <b>
         Huaman Oscco, Aldo Jesus
@@ -232,7 +268,13 @@
         TB1
       </i></b>
       <br>
-       Durante el TB1 aporte tecnicamente en aspectos relacionados al desarrollo de la webapp en tiempos establecidos para posteriormente tener un feedback grupal mediante un QA, escuchando las opiniones del equipo para integrar mejoras en el las funcionalidades en el flujo del futuro cliente con nuestro programa. Realize la distribucion de trabajos para el Sprint 2 con el uso de la herramienta Jira. 
+       Durante el TB1 aporte tecnicamente en aspectos relacionados al desarrollo de la webapp en tiempos establecidos para posteriormente tener un feedback grupal mediante un QA, escuchando las opiniones del equipo para integrar mejoras en el las funcionalidades en el flujo del futuro cliente con nuestro programa. Realize la distribucion de trabajos para el Sprint 2 con el uso de la herramienta Jira.
+      <br>
+      <b><i>
+        TB2
+      </i></b>
+      <br>
+      ....
       <br><br>
       <b>
         Ortiz Laura, Leyla Alisson
@@ -256,6 +298,12 @@
       </i></b>
       <br>
       Durante el AV2 participé activamente en la planificación y seguimiento de las tareas asignadas, manteniendo comunicación constante con el equipo para coordinar el desarrollo de los módulos de Notifications & Messaging, Analytics, Dashboard y la nueva versión del frontend. Asimismo, realicé entrevistas de validación para obtener retroalimentación de los usuarios y apoyar la toma de decisiones del proyecto. Complementé estas actividades con la redacción del Sprint 3 y la corrección de información en el informe, contribuyendo al cumplimiento de los objetivos establecidos y al mantenimiento de un entorno de trabajo colaborativo y organizado.
+      <br>
+      <b><i>
+        TB2
+      </i></b>
+      <br>
+      Durante esta entrega colaboré en la revisión de observaciones y en la corrección de errores identificados en la evaluación anterior, coordinando con el equipo las mejoras necesarias para cumplir los objetivos establecidos. Apoyé la validación de los resultados obtenidos en la Web Application y la Platform API, proporcionando retroalimentación para optimizar la calidad de los entregables. Asimismo, participé en la actualización y refinamiento del informe, contribuyendo a mantener un entorno de trabajo colaborativo, organizado y enfocado en el cumplimiento de las metas del proyecto.
       <br><br>
       <b>
         Tuesta Girón, Kiara Lucia
@@ -278,6 +326,12 @@
       </i></b>
       <br>
       Durante el avance 2, contribuí al trabajo colaborativo mediante el desarrollo del bounded context Subscription and Payments, coordinando con los demás integrantes para establecer responsabilidades, organizar las tareas y cumplir con los objetivos de esta entrega. Asimismo, mantuve una comunicación constante con el equipo para resolver dudas, compartir avances y asegurar que mi implementación pudiera integrarse correctamente con los demás componentes del sistema.
+      <br>
+      <b><i>
+        TB2
+      </i></b>
+      <br>
+      ....
       <br><br>
     </td>
     <td style="text-align: justify; vertical-align: top;">
@@ -298,6 +352,12 @@
       </i></b>
       <br>
       Tuvimos un entorno de trabajo colaborativo e inclusivo mediante la distribución equitativa de las tareas y la planificación de actividades utilizando la metodología Scrum. Establecimos metas en conjunto y organizamos el trabajo para cumplir con los objetivos planteados de este sprint. De igual manera, siempre hubo comunicación por sí algún integrante tenía dificultades o necesitaba ayuda, fomentando la participación de todos y el intercambio de conocimientos. Gracias a esta organización y colaboración, logramos completar las actividades correspondientes al Sprint 3 y realizar el primer despliegue del Platform API, demostrando nuestra capacidad para trabajar de manera coordinada, cumplir con las metas establecidas y alcanzar los objetivos del proyecto.
+      <br>
+      <b><i>
+        TB2
+      </i></b>
+      <br>
+      ....
       <br><br>
     </td>
   </tr>
