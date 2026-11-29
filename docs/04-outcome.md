@@ -162,7 +162,7 @@ En el siguiente cuadro se describe las acciones realizadas y enunciados de concl
         TB2
       </i></b>
       <br>
-      ...
+      Durante esta entrega, participé activamente en la revisión y mejora de los bounded contexts que había desarrollado anteriormente, verificando que sus funcionalidades se mantuvieran correctamente implementadas. Asimismo, colaboré en la revisión de la Web Application y la Platform API, apoyando en la identificación de posibles errores y en la corrección de observaciones pendientes de la evaluación AV2. También mantuve una comunicación constante con mis compañeros para coordinar las actividades y compartir avances, promoviendo un liderazgo conjunto en el que cada integrante pudiera aportar desde sus responsabilidades. De esta manera, contribuí al cumplimiento de los objetivos del equipo y a mejorar la calidad de los entregables del proyecto.
       <br><br>
     </td>
     <td style="text-align: justify; vertical-align: top;">
@@ -340,7 +340,7 @@ En el siguiente cuadro se describe las acciones realizadas y enunciados de concl
         TB2
       </i></b>
       <br>
-      ...
+      Durante esta entrega del TB2, participé activamente en la organización y cumplimiento de las actividades pendientes del equipo, enfocándome en mejorar las observaciones de la evaluación anterior y completar los aspectos que aún faltaban desarrollar. Asimismo, colaboré en la revisión de la Web Application y la Platform API, verificando que las funcionalidades cumplieran con los requerimientos establecidos. Mantuve una comunicación constante con mis compañeros para coordinar las tareas, compartir avances y apoyarnos mutuamente durante el desarrollo. De esta manera, contribuí a mantener un entorno de trabajo colaborativo y organizado, orientado a cumplir las metas y finalizar satisfactoriamente el proyecto.
       <br><br>
     </td>
     <td style="text-align: justify; vertical-align: top;">
