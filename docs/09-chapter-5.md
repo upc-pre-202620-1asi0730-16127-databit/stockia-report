@@ -101,6 +101,17 @@ A continuación se detallan los productos de software utilizados en el proyecto 
   Plataforma de despliegue del RESTful API.
   Referencia: [https://render.com/](https://render.com/)
 
+- **AWS RDS**
+  Servicio de base de datos MySQL gestionada del RESTful API, con SSL requerido y grupo de seguridad restringido.
+  Referencia: [https://aws.amazon.com/rds/](https://aws.amazon.com/rds/)
+
+- **Scalar**
+  Referencia interactiva de los endpoints del API, servida en `/scalar` sobre el documento OpenAPI.
+  Referencia: [https://scalar.com/](https://scalar.com/)
+
+- **Stripe**
+  Plataforma de pagos: Checkout alojado, portal de facturación y webhooks firmados.
+
 ---
 
 ### Software Documentation
@@ -346,19 +357,31 @@ La siguiente imagen muestra la **Landing Page de StockIA desplegada y disponible
 
 #### RESTful Web Services (ASP.NET Core + MySQL) → Render
 
-El RESTful API (`stockia-platform-api`) requiere un entorno de ejecución de servidor para aplicaciones .NET, por lo que se despliega en **Render** a partir del `Dockerfile` del repositorio, junto con su base de datos MySQL. 
+El RESTful API (`stockia-platform-api`) requiere un entorno de ejecución de servidor para aplicaciones .NET, por lo que se despliega en **Render** como Web Service con **Docker**, a partir del `Dockerfile` del repositorio. Su base de datos MySQL está en **AWS RDS**, la Web Application se publica en **Vercel** y los cobros se delegan en **Stripe**. Azure ya no forma parte del despliegue.
 
-1. Crear el servicio de base de datos MySQL y registrar sus datos de conexión. <!-- VERIFICAR: indicar el proveedor real de MySQL usado con Render -->
+##### Arquitectura de despliegue
+
+| Componente | Plataforma | Detalle |
+|---|---|---|
+| RESTful API (ASP.NET Core, .NET 10) | Render (Web Service, Docker) | `https://stockia-platform-api.onrender.com` |
+| Referencia de endpoints | Scalar, en el mismo servicio | `/scalar`, sobre el documento OpenAPI en `/openapi/v1.json` |
+| Base de datos MySQL | AWS RDS | SSL requerido (`STOCKIA_DB_SSLMODE=Required`) y grupo de seguridad restringido |
+| Web Application (Vue 3) | Vercel | `https://webapp-stockia.vercel.app` |
+| Pagos y facturación | Stripe (modo de prueba) | Checkout alojado, portal de facturación y webhook firmado hacia el API |
+
+1. Crear la base de datos MySQL en **AWS RDS** con SSL requerido y un grupo de seguridad restringido, y registrar sus datos de conexión.
 
 2. Crear en Render un **Web Service** desde el repositorio `stockia-platform-api`, rama `main`, con entorno **Docker**.
 
-3. Registrar las variables de entorno en la plataforma de despliegue, sin incluirlas en el repositorio: `STOCKIA_DB_HOST`, `STOCKIA_DB_PORT`, `STOCKIA_DB_NAME`, `STOCKIA_DB_USER`, `STOCKIA_DB_PASSWORD`, `STOCKIA_DB_SSLMODE`, `STOCKIA_JWT_SECRET` y `STOCKIA_CORS_ORIGINS`.
+3. Registrar las variables de entorno en Render, sin incluirlas en el repositorio (ver la tabla siguiente).
 
 4. El API lee esas variables al arrancar, en lugar de tener las credenciales escritas en el código, y aplica las migraciones de Entity Framework Core para crear las tablas.
 
-5. La documentación interactiva de los endpoints queda disponible públicamente mediante **Scalar**, sobre el documento OpenAPI generado por el API.
+5. En Stripe, crear los cuatro precios recurrentes y el portal de facturación, y crear un destino de webhook hacia `/api/v1/webhooks/stripe` del API. Los identificadores de los precios y el secreto del webhook se cargan como variables de Render.
 
-6. Verificar el despliegue accediendo a la URL pública del API y al endpoint `/api/v1/health`.
+6. La documentación interactiva de los endpoints queda disponible públicamente mediante **Scalar**, sobre el documento OpenAPI generado por el API.
+
+7. Verificar el despliegue accediendo a la URL pública del API, a `/api/v1/health` y a `/scalar`.
 
 * **URL del RESTful API:** https://stockia-platform-api.onrender.com
 * **URL de Scalar:** https://stockia-platform-api.onrender.com/scalar/
@@ -366,9 +389,20 @@ El RESTful API (`stockia-platform-api`) requiere un entorno de ejecución de ser
 
 ##### Configuración de variables de entorno
 
-La siguiente imagen muestra el sección de **Environment Variables** de la plataforma de despliegue, utilizado para gestionar las variables de configuración del proyecto.
+La siguiente imagen muestra la sección de **Environment Variables** de la plataforma de despliegue, utilizada para gestionar las variables de configuración del proyecto.
 
 <img src="../assets/chapter-5/4.jpeg" alt="Variables de entorno de la plataforma de despliegue" width="500"/> <br>
+
+Las variables del servicio de Render son las siguientes. Solo se documentan sus nombres: los valores nunca se guardan en el repositorio ni en este informe.
+
+| Grupo | Variables | Uso |
+|---|---|---|
+| Base de datos | `STOCKIA_DB_HOST`, `STOCKIA_DB_PORT`, `STOCKIA_DB_USER`, `STOCKIA_DB_PASSWORD`, `STOCKIA_DB_NAME`, `STOCKIA_DB_SSLMODE` | Conexión a MySQL en AWS RDS |
+| Seguridad | `STOCKIA_JWT_SECRET`, `STOCKIA_CORS_ORIGINS` | Firma de los tokens y orígenes permitidos de la Web Application |
+| Recuperación de contraseña | `Iam__PasswordReset__ResetLinkBaseUrl` | URL base del enlace de recuperación |
+| Datos de ejemplo | `Seed__DemoData` | Carga de los datos demo al arrancar |
+| Stripe | `STOCKIA_STRIPE_SECRET_KEY`, `STOCKIA_STRIPE_WEBHOOK_SECRET`, `STOCKIA_WEBAPP_URL` | Clave del API, firma del webhook y URL a la que vuelve Stripe |
+| Precios de Stripe | `STOCKIA_STRIPE_PRICE_STARTER_MONTHLY`, `STOCKIA_STRIPE_PRICE_STARTER_ANNUAL`, `STOCKIA_STRIPE_PRICE_PROFESSIONAL_MONTHLY`, `STOCKIA_STRIPE_PRICE_PROFESSIONAL_ANNUAL` | Un precio por plan e intervalo de facturación |
 
 #### Web Application → Vercel
 
