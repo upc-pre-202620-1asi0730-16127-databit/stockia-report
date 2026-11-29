@@ -1879,6 +1879,50 @@ En esta sección se presenta la **Leadership-and-Collaboration Matrix (LACX)** d
   <br/><i>Tablero del Sprint 4 en Jira</i>
 </p>
 
+URL del tablero: https://laplaceho-22.atlassian.net/jira/software/projects/SCRUM/boards/1
+
+| **User Story Id** | **Título de la Historia** | **Task Id** | **Título de la Tarea** | **Descripción de la Tarea** | **Est. (Hrs)** | **Asignado** | **Status** |
+| :--- | :--- | :--- | :--- | :--- | :---: | :--- | :---: |
+| **US42** | Pagar mi plan con Stripe y gestionar mi tarjeta | T-US42-1 | Crear las sesiones de Checkout y del portal de Stripe | Reemplazar el pago simulado por Stripe Checkout (guardar tarjeta en Essential, pagar Starter o Professional) y el portal de facturación; `POST /subscriptions/checkout-sessions` y `POST /subscriptions/portal-session`. | 4 | Asmat Alminco, Martin Alejandro | Done |
+|  |  | T-US42-2 | Bloquear el acceso hasta confirmar la tarjeta o el pago | Devolver 402 `SubscriptionRequired` en todo menos identidad, perfil y suscripción mientras la suscripción esté `INCOMPLETE`, y volver de Stripe a `/app/settings/plans`. | 2 | Asmat Alminco, Martin Alejandro | Done |
+|  |  | T-US42-3 | Pagar un plan o guardar la tarjeta desde la página de planes | Elegir intervalo mensual o anual, enviar al usuario a Stripe y recordar el plan pendiente hasta su confirmación. | 5 | Asmat Alminco, Martin Alejandro | Done |
+|  |  | T-US42-4 | Confirmar el plan al volver de Stripe y abrir el portal | Confirmar el plan con el retorno de Stripe, mostrar el estado de la tarjeta y abrir el portal de facturación desde la tarjeta de suscripción. | 3 | Asmat Alminco, Martin Alejandro | Done |
+|  |  | T-US42-5 | Pedir la tarjeta después del registro | Llevar al Administrador a Stripe justo después de registrarse o cuando el API bloquea la plataforma, y avisar una sola vez al Empleado. | 2 | Asmat Alminco, Martin Alejandro | Done |
+| **TS09** | Integrar Stripe como servicio externo de pagos del RESTful API | T-TS09-1 | Agregar Stripe.net y modelar la facturación | Agregar el paquete Stripe.net y registrar el estado de facturación, las transacciones de pago y los eventos procesados, con su migración. | 3 | Asmat Alminco, Martin Alejandro | Done |
+|  |  | T-TS09-2 | Recibir los webhooks firmados de Stripe | Exponer `POST /webhooks/stripe`, verificar la firma y aplicar cada evento una sola vez para iniciar, cambiar o terminar el plan. | 3 | Asmat Alminco, Martin Alejandro | Done |
+|  |  | T-TS09-3 | Documentar la configuración de Stripe | Documentar en el README las variables de Stripe, los precios, el destino del webhook, los límites de cada plan y el GitFlow. | 1.5 | Asmat Alminco, Martin Alejandro | Done |
+| **US43** | Usar StockIA según los límites y funciones de mi plan | T-US43-1 | Modelar los límites y funciones de cada plan | Renombrar los planes a Essential, Starter y Professional, agregar sus límites, la facturación anual con 30 % de descuento y la verificación en la facade del contexto. | 3 | Asmat Alminco, Martin Alejandro | Done |
+|  |  | T-US43-2 | Aplicar los límites en cada Bounded Context | Aplicar los topes de insumos, platos, ventas del mes, usuarios y pronósticos, y las funciones de recomendaciones y ahorro semanal (402 `PlanLimitReached` o `FeatureNotInPlan`). | 4 | Asmat Alminco, Martin Alejandro | Done |
+|  |  | T-US43-3 | Explicar el bloqueo con un diálogo de mejora de plan | Escuchar el evento del bloqueo y abrir un diálogo que indique el plan requerido. | 3 | Asmat Alminco, Martin Alejandro | Done |
+|  |  | T-US43-4 | Mostrar bloqueada la tarjeta de ahorro semanal | Mostrar la tarjeta de ahorro semanal bloqueada cuando el plan no incluye reportes de sostenibilidad. | 2 | Asmat Alminco, Martin Alejandro | Done |
+| **US44** | Consultar el uso de los límites de mi plan | T-US44-1 | Calcular y exponer el uso de cada límite | Exponer los conteos de IAM, Stock, Recipes y ML a Subscription & Payments y crear `GET /subscriptions/usage`. | 3 | Asmat Alminco, Martin Alejandro | Done |
+|  |  | T-US44-2 | Mostrar medidores de uso | Mostrar en la página de planes un medidor por límite (usado / tope). | 2.5 | Asmat Alminco, Martin Alejandro | Done |
+| **US45** | Conservar o perder mi plan según el resultado del cobro | T-US45-1 | Aplicar el periodo de gracia y la vuelta al plan gratuito | Registrar el pago vencido, dar 7 días de gracia y devolver al plan gratuito los planes pagados vencidos con una tarea programada. | 4 | Asmat Alminco, Martin Alejandro | Done |
+|  |  | T-US45-2 | Suspender a los usuarios que el plan ya no permite | Suspender los usuarios que exceden el plan y rechazar su inicio de sesión y sus peticiones (403 `AccountSuspended`). | 2.5 | Asmat Alminco, Martin Alejandro | Done |
+|  |  | T-US45-3 | Avisar la suspensión en la Web Application | Explicar en el inicio de sesión que el plan tiene menos usuarios. | 1 | Asmat Alminco, Martin Alejandro | Done |
+| **TS04** | Publicar la nueva versión de la Landing Page enlazada con la Web Application | T-TS04-3 | Enlazar los call-to-action con la Web Application | Llevar el hero, el banner final y los botones de planes a `/auth/sign-up` y agregar "Log in" hacia `/auth/sign-in` en las cuatro páginas. | 2 | Huaman Oscco, Aldo Jesus | Done |
+|  |  | T-TS04-4 | Cambiar el idioma por defecto a inglés | Iniciar la Landing Page en inglés cuando el visitante no tiene idioma guardado. | 0.5 | Huaman Oscco, Aldo Jesus | Done |
+|  |  | T-TS04-5 | Agregar el logo y el favicon | Reemplazar el ícono provisional por el logo de StockIA en el menú y el footer. | 1 | Huaman Oscco, Aldo Jesus | Done |
+|  |  | T-TS04-6 | Alinear los planes de la Landing Page con la Web Application | Mostrar Essential, Starter y Professional con sus límites reales, indicar que se pide tarjeta y que el pago es con Stripe, y corregir el parámetro `plan` de los botones. | 2.5 | Tuesta Girón, Kiara Lucia | To-do |
+| **US09** | Ver el video de presentación del producto | T-US09-2 | Incrustar los videos de la Landing Page | Incrustar About-the-Product en el Home y About-the-Team en Nosotros desde YouTube. | 1.5 | Huaman Oscco, Aldo Jesus | Done |
+| **TS10** | Desplegar el RESTful API en Render con Scalar como referencia | T-TS10-1 | Reemplazar el flujo de despliegue de Azure por Render | Agregar `deploy-render.yml`, retirar `deploy-azure.yml` y los paquetes Swashbuckle, y documentar el despliegue en Render. | 2 | Asmat Alminco, Martin Alejandro | In progress |
+|  |  | T-TS10-2 | Integrar la rama y verificar el despliegue | Integrar `fix/render-deploy-scalar-docs` por Pull Request y verificar `/api/v1/health` y `/scalar`. | 1 | Huaman Oscco, Aldo Jesus | To-do |
+| **RNF17** | Términos y condiciones y política de privacidad | T-RNF17-1 | Publicar los términos y la privacidad en la Landing Page | Crear `terms.html` y `privacy.html` y enlazarlas desde el footer de las cuatro páginas. | 2 | Tuesta Girón, Kiara Lucia | To-do |
+|  |  | T-RNF17-2 | Aceptar los términos al registrarse | Agregar en el registro de la Web Application la casilla obligatoria con el enlace a los términos. | 2 | Higa Kohatsu, Alonso Enrique | To-do |
+| **US23** | Visualizar un dashboard operativo con alertas y métricas clave | T-US23-4 | Priorizar la información urgente en el dashboard | Corregir el problema 1 de 5.3.3: insumos vencidos o por vencer arriba, sin datos duplicados. | 5.5 | Ortiz Laura, Leyla Alisson | To-do |
+|  |  | T-US23-5 | Agregar acciones rápidas en el dashboard | Corregir el problema 2 de 5.3.3: acción directa junto a cada alerta. | 2 | Ortiz Laura, Leyla Alisson | To-do |
+| **US25** | Recibir predicción de demanda según históricos y clima | T-US25-7 | Explicar el pronóstico con contexto y nivel de confianza | Corregir el problema 3 de 5.3.3. | 4 | Huaman Oscco, Aldo Jesus | To-do |
+|  |  | T-US25-8 | Diferenciar con colores y leyenda las barras del pronóstico | Corregir el problema 4 de 5.3.3. | 4 | Huaman Oscco, Aldo Jesus | To-do |
+| **US26** | Recibir recomendaciones automáticas de ajuste de menú | T-US26-4 | Mostrar las recomendaciones en columnas con texto breve | Corregir el problema 5 de 5.3.3. | 4 | Tuesta Girón, Kiara Lucia | To-do |
+|  |  | T-US26-5 | Confirmar y permitir deshacer la aplicación de recomendaciones | Corregir el problema 8 de 5.3.3. | 5.5 | Ortiz Laura, Leyla Alisson | To-do |
+| **RNF14** | Internacionalización de la Web Application | T-RNF14-4 | Mostrar todo el contenido en el idioma elegido | Corregir el problema 6 de 5.3.3: alertas y recomendaciones en el idioma del selector. | 4 | Higa Kohatsu, Alonso Enrique | To-do |
+| **RNF16** | Accesibilidad y adaptabilidad de la Web Application | T-RNF16-4 | Retirar el aviso de licencia de PrimeUI | Corregir el problema 7 de 5.3.3. | 4 | Higa Kohatsu, Alonso Enrique | To-do |
+
+##### Resumen Técnico
+- **Total de horas:** 96 horas en 34 tareas (21 Done, 1 In progress y 12 To-do al 29/11/2026).
+- **Distribución por integrante:** Martin 50.5 h; Aldo 14 h; Kiara 8.5 h; Alonso 10 h; Leyla 13 h. [completar al cierre: ajustar si cambian las asignaciones]
+- **Story Points:** 54 comprometidos; 30 completados al 29/11/2026 (US42, TS09, US43, US44, US45 y US09). [completar al cierre: SP completados al 04/12/2026]
+- **Entregable principal:** cobro real de los planes con Stripe y segmentación de StockIA por plan en el RESTful API y la Web Application, y versión final de la Landing Page enlazada con la Web Application.
 
 #### **5.2.4.4. Development Evidence for Sprint Review**
 
