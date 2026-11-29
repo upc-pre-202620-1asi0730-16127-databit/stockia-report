@@ -2213,7 +2213,35 @@ En el Sprint 4 se agregaron y modificaron los endpoints del contexto Subscriptio
 
 #### **5.2.4.7. Software Deployment Evidence for Sprint Review**
 
-<!-- PONER AQUÍ: actividades de despliegue del Sprint 4 y las URLs finales: API, Scalar, Web Application y Landing Page, con capturas de las plataformas. Debe ser coherente con 5.1.4. -->
+**Actividades de despliegue realizadas**
+
+1. En Stripe (modo de prueba) se crearon los cuatro precios recurrentes en soles: Starter S/ 39.00 mensual y S/ 327.60 anual, y Professional S/ 79.00 mensual y S/ 663.60 anual. También se configuró el portal de facturación.
+2. Se creó un destino de webhook hacia `https://stockia-platform-api.onrender.com/api/v1/webhooks/stripe` con los eventos `checkout.session.completed`, `customer.subscription.created`, `customer.subscription.updated`, `customer.subscription.deleted`, `invoice.paid` e `invoice.payment_failed`.
+3. En Render se registraron `STOCKIA_STRIPE_SECRET_KEY`, `STOCKIA_STRIPE_WEBHOOK_SECRET`, `STOCKIA_WEBAPP_URL` y los cuatro `STOCKIA_STRIPE_PRICE_*`, sin incluirlos en el repositorio.
+4. La integración de `develop` en `main` del API (PR #21, 28/11/2026) redesplegó el servicio en Render, y las migraciones agregaron las columnas y tablas de facturación al arrancar.
+5. La integración en `main` de la Web Application (PR #35, 28/11/2026) y de la Landing Page (PR #14, 27/11/2026) redesplegó ambos sitios en Vercel.
+6. Se verificó el despliegue: `/api/v1/health` responde `ok`, `/api/v1/plans` devuelve los tres planes y el flujo Landing Page → registro → Stripe → plan activado funciona con la tarjeta de prueba.
+7. [completar al integrar TS10: PR de `fix/render-deploy-scalar-docs`, que reemplaza `deploy-azure.yml` por `deploy-render.yml`.]
+
+* **Landing Page:** https://website-stockia.vercel.app
+* **Web Application:** https://webapp-stockia.vercel.app
+* **RESTful API:** https://stockia-platform-api.onrender.com
+* **Scalar:** https://stockia-platform-api.onrender.com/scalar/
+
+<p align="center">
+  <img src="../assets/chapter-5/s4-deploy-landing-mobile.png" width="800" alt="Deploy Landing Page"/>
+  <br/><i>Deploy Landing Page</i>
+</p>
+
+<p align="center">
+  <img src="../assets/chapter-5/s4-deploy-webapp-sign-in.png" width="800" alt="Deploy Web app - sign in"/>
+  <br/><i>Deploy Web app - sign in</i>
+</p>
+
+<p align="center">
+  <img src="../assets/chapter-5/s4-deploy-webapp-sign-up.png" width="800" alt="Deploy Web app - sign up"/>
+  <br/><i>Deploy Web app - sign up</i>
+</p>
 
 #### **5.2.4.8. Team Collaboration Insights during Sprint**
 
