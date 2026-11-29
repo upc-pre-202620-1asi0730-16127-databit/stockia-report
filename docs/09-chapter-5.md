@@ -101,6 +101,17 @@ A continuación se detallan los productos de software utilizados en el proyecto 
   Plataforma de despliegue del RESTful API.
   Referencia: [https://render.com/](https://render.com/)
 
+- **AWS RDS**
+  Servicio de base de datos MySQL gestionada del RESTful API, con SSL requerido y grupo de seguridad restringido.
+  Referencia: [https://aws.amazon.com/rds/](https://aws.amazon.com/rds/)
+
+- **Scalar**
+  Referencia interactiva de los endpoints del API, servida en `/scalar` sobre el documento OpenAPI.
+  Referencia: [https://scalar.com/](https://scalar.com/)
+
+- **Stripe**
+  Plataforma de pagos: Checkout alojado, portal de facturación y webhooks firmados.
+
 ---
 
 ### Software Documentation
@@ -346,19 +357,31 @@ La siguiente imagen muestra la **Landing Page de StockIA desplegada y disponible
 
 #### RESTful Web Services (ASP.NET Core + MySQL) → Render
 
-El RESTful API (`stockia-platform-api`) requiere un entorno de ejecución de servidor para aplicaciones .NET, por lo que se despliega en **Render** a partir del `Dockerfile` del repositorio, junto con su base de datos MySQL. 
+El RESTful API (`stockia-platform-api`) requiere un entorno de ejecución de servidor para aplicaciones .NET, por lo que se despliega en **Render** como Web Service con **Docker**, a partir del `Dockerfile` del repositorio. Su base de datos MySQL está en **AWS RDS**, la Web Application se publica en **Vercel** y los cobros se delegan en **Stripe**. Azure ya no forma parte del despliegue.
 
-1. Crear el servicio de base de datos MySQL y registrar sus datos de conexión. <!-- VERIFICAR: indicar el proveedor real de MySQL usado con Render -->
+##### Arquitectura de despliegue
+
+| Componente | Plataforma | Detalle |
+|---|---|---|
+| RESTful API (ASP.NET Core, .NET 10) | Render (Web Service, Docker) | `https://stockia-platform-api.onrender.com` |
+| Referencia de endpoints | Scalar, en el mismo servicio | `/scalar`, sobre el documento OpenAPI en `/openapi/v1.json` |
+| Base de datos MySQL | AWS RDS | SSL requerido (`STOCKIA_DB_SSLMODE=Required`) y grupo de seguridad restringido |
+| Web Application (Vue 3) | Vercel | `https://webapp-stockia.vercel.app` |
+| Pagos y facturación | Stripe (modo de prueba) | Checkout alojado, portal de facturación y webhook firmado hacia el API |
+
+1. Crear la base de datos MySQL en **AWS RDS** con SSL requerido y un grupo de seguridad restringido, y registrar sus datos de conexión.
 
 2. Crear en Render un **Web Service** desde el repositorio `stockia-platform-api`, rama `main`, con entorno **Docker**.
 
-3. Registrar las variables de entorno en la plataforma de despliegue, sin incluirlas en el repositorio: `STOCKIA_DB_HOST`, `STOCKIA_DB_PORT`, `STOCKIA_DB_NAME`, `STOCKIA_DB_USER`, `STOCKIA_DB_PASSWORD`, `STOCKIA_DB_SSLMODE`, `STOCKIA_JWT_SECRET` y `STOCKIA_CORS_ORIGINS`.
+3. Registrar las variables de entorno en Render, sin incluirlas en el repositorio (ver la tabla siguiente).
 
 4. El API lee esas variables al arrancar, en lugar de tener las credenciales escritas en el código, y aplica las migraciones de Entity Framework Core para crear las tablas.
 
-5. La documentación interactiva de los endpoints queda disponible públicamente mediante **Scalar**, sobre el documento OpenAPI generado por el API.
+5. En Stripe, crear los cuatro precios recurrentes y el portal de facturación, y crear un destino de webhook hacia `/api/v1/webhooks/stripe` del API. Los identificadores de los precios y el secreto del webhook se cargan como variables de Render.
 
-6. Verificar el despliegue accediendo a la URL pública del API y al endpoint `/api/v1/health`.
+6. La documentación interactiva de los endpoints queda disponible públicamente mediante **Scalar**, sobre el documento OpenAPI generado por el API.
+
+7. Verificar el despliegue accediendo a la URL pública del API, a `/api/v1/health` y a `/scalar`.
 
 * **URL del RESTful API:** https://stockia-platform-api.onrender.com
 * **URL de Scalar:** https://stockia-platform-api.onrender.com/scalar/
@@ -366,9 +389,44 @@ El RESTful API (`stockia-platform-api`) requiere un entorno de ejecución de ser
 
 ##### Configuración de variables de entorno
 
-La siguiente imagen muestra el sección de **Environment Variables** de la plataforma de despliegue, utilizado para gestionar las variables de configuración del proyecto.
+La siguiente imagen muestra la sección de **Environment Variables** de la plataforma de despliegue, utilizada para gestionar las variables de configuración del proyecto.
 
 <img src="../assets/chapter-5/4.jpeg" alt="Variables de entorno de la plataforma de despliegue" width="500"/> <br>
+
+Las variables del servicio de Render son las siguientes. Solo se documentan sus nombres: los valores nunca se guardan en el repositorio ni en este informe.
+
+| Grupo | Variables | Uso |
+|---|---|---|
+| Base de datos | `STOCKIA_DB_HOST`, `STOCKIA_DB_PORT`, `STOCKIA_DB_USER`, `STOCKIA_DB_PASSWORD`, `STOCKIA_DB_NAME`, `STOCKIA_DB_SSLMODE` | Conexión a MySQL en AWS RDS |
+| Seguridad | `STOCKIA_JWT_SECRET`, `STOCKIA_CORS_ORIGINS` | Firma de los tokens y orígenes permitidos de la Web Application |
+| Recuperación de contraseña | `Iam__PasswordReset__ResetLinkBaseUrl` | URL base del enlace de recuperación |
+| Datos de ejemplo | `Seed__DemoData` | Carga de los datos demo al arrancar |
+| Stripe | `STOCKIA_STRIPE_SECRET_KEY`, `STOCKIA_STRIPE_WEBHOOK_SECRET`, `STOCKIA_WEBAPP_URL` | Clave del API, firma del webhook y URL a la que vuelve Stripe |
+| Precios de Stripe | `STOCKIA_STRIPE_PRICE_STARTER_MONTHLY`, `STOCKIA_STRIPE_PRICE_STARTER_ANNUAL`, `STOCKIA_STRIPE_PRICE_PROFESSIONAL_MONTHLY`, `STOCKIA_STRIPE_PRICE_PROFESSIONAL_ANNUAL` | Un precio por plan e intervalo de facturación |
+
+##### Flujo de despliegue del API (Git Flow y GitHub Actions)
+
+Las ramas `feature/*`, `fix/*` y `docs/*` entran a `develop` por Pull Request, y `develop` pasa a `main` por un Pull Request de release. Solo `main` despliega: la integración en `main` es el único evento que publica una nueva versión del API (ver 5.1.2).
+
+Hasta el Sprint 4, Render desplegaba mediante su **Auto-Deploy** al detectar un push a `main`. Ese despliegue ocurría fuera de GitHub, por lo que no aparecía en el panel *Deployments* del repositorio, y el repositorio conservaba un flujo de Azure obsoleto (`deploy-azure.yml`) que nunca llegó a desplegar. La tarea TS10 (rama `fix/render-deploy-scalar-docs`, pendiente de Pull Request al momento de redactar este informe) reemplaza ese flujo por `deploy-render.yml`:
+
+| Paso | Descripción |
+|---|---|
+| Disparador | Cada push a `main` (se ignoran los cambios solo de `.md` y de `ml/data/`) o ejecución manual (`workflow_dispatch`). |
+| Compilación | `dotnet build` de la solución en Release con .NET 10. |
+| Despliegue | Llamada `POST` al **Deploy Hook** del servicio de Render, guardado como secreto `RENDER_DEPLOY_HOOK_URL`. |
+| Verificación | Consulta `GET /api/v1/health` hasta que el API responde (hasta 40 intentos cada 15 segundos). |
+| Registro | El trabajo usa el entorno `production` de GitHub, con enlace a `/scalar`, por lo que el despliegue aparece en *Deployments*. |
+
+Para activarlo se requiere el secreto `RENDER_DEPLOY_HOOK_URL` y la variable `RENDER_SERVICE_URL` en *Settings → Secrets and variables → Actions*, y desactivar el Auto-Deploy en *Settings → Build & Deploy* de Render para no desplegar dos veces. Sin la variable `RENDER_SERVICE_URL` el trabajo se omite, de modo que nunca se muestra como desplegado algo que no lo fue.
+
+<!-- VERIFICAR: confirmar que fix/render-deploy-scalar-docs se integró en develop y main, y que el secreto, la variable y la desactivación del Auto-Deploy están configurados. Hasta entonces este flujo está documentado como pendiente. -->
+
+<!-- IMAGEN PENDIENTE: captura del panel Deployments de stockia-platform-api con el entorno production y el enlace a Scalar. Guardar en assets/chapter-5/ y enlazarla aquí. -->
+
+<!-- IMAGEN PENDIENTE: captura de la pestaña Actions de stockia-platform-api con una ejecución exitosa de deploy-render.yml. -->
+
+<!-- IMAGEN PENDIENTE: captura del servicio de Render (Settings → Build & Deploy, con el Auto-Deploy desactivado y el Deploy Hook). No incluir la URL completa del hook. -->
 
 #### Web Application → Vercel
 
@@ -1188,7 +1246,7 @@ En el Sprint 2 el equipo trabajó por Bounded Context: cada integrante implement
 
 ### **5.2.3. Sprint 3**
 
-El Sprint 3 se dedicó a construir el RESTful API de StockIA (Web Services) en **ASP.NET Core (.NET 10)**, organizado en los ocho Bounded Contexts del Capítulo IV como un monolito modular con DDD (`Domain`, `Application`, `Infrastructure` e `Interfaces`), persistencia con Entity Framework Core y MySQL con migraciones, autenticación con JWT y BCrypt, documentación OpenAPI con Scalar, un modelo de Machine Learning de pronóstico de demanda entrenado en Python y ejecutado en la API en formato ONNX, y despliegue en Azure, para reemplazar la API simulada (json-server) que consumía la Web Application desde el Sprint 2. Cada integrante implementó sus Bounded Contexts en el repositorio de la organización (`stockia-platform-api`) con una rama `feature/*` y su Pull Request hacia `develop` (GitFlow). La Landing Page se mantiene sin cambios de funcionalidad y la Web Application solo cambia su configuración (`VITE_STOCKIA_API_URL`) para consumir el nuevo API.
+El Sprint 3 se dedicó a construir el RESTful API de StockIA (Web Services) en **ASP.NET Core (.NET 10)**, organizado en los ocho Bounded Contexts del Capítulo IV como un monolito modular con DDD (`Domain`, `Application`, `Infrastructure` e `Interfaces`), persistencia con Entity Framework Core y MySQL con migraciones, autenticación con JWT y BCrypt, documentación OpenAPI con Scalar, un modelo de Machine Learning de pronóstico de demanda entrenado en Python y ejecutado en la API en formato ONNX, y despliegue en Render con MySQL en AWS RDS, para reemplazar la API simulada (json-server) que consumía la Web Application desde el Sprint 2. Cada integrante implementó sus Bounded Contexts en el repositorio de la organización (`stockia-platform-api`) con una rama `feature/*` y su Pull Request hacia `develop` (GitFlow). La Landing Page se mantiene sin cambios de funcionalidad y la Web Application solo cambia su configuración (`VITE_STOCKIA_API_URL`) para consumir el nuevo API.
 
 **Alcance y exclusiones.** Quedan para los Sprints siguientes las integraciones reales que en este Sprint se resuelven con adaptadores simulados detrás de interfaces (`IPaymentGateway` e `INotificationSender`): cobro real con Stripe, entrega real de alertas por WhatsApp, correo (SendGrid) y SMS (Twilio) (US28, US32, US33 y RNF12), consulta de vida útil mediante API externa (US34 y US35) y la recopilación y el reentrenamiento periódicos y automáticos del modelo (US37 y US38; en este Sprint el pipeline de ML existe y se reentrena manualmente o desde GitHub Actions). El clima sí se consulta a un servicio real de terceros (Open-Meteo).
 
@@ -1205,7 +1263,7 @@ El Sprint 3 se dedicó a construir el RESTful API de StockIA (Web Services) en *
 | **Sprint 2 Review Summary** | Se presentó la primera versión de la Web Application de StockIA en Vue 3, desplegada en Vercel y conectada a una API simulada en Render; se completaron 83 de los 90 Story Points comprometidos. Quedaron en curso TS03 (prueba en producción), TS04 (enlaces de los call-to-action e inglés por defecto en la Landing Page), RNF15 (verificación de confirmaciones por vista) y RNF16 (medición con Lighthouse), que suman 7 SP y continúan como tareas de cierre en el tablero, fuera del compromiso del Sprint 3. Se identificó además que la recuperación de contraseña, el pago de la suscripción, el cálculo real de la proyección de demanda y la entrega de alertas dependen del RESTful API. |
 | **Sprint 2 Retrospective Summary** | Funcionó: la organización por Bounded Context con rama `feature/*` y Pull Request por contexto (10 Pull Requests en `stockia-webapp`) y el despliegue encadenado de la API simulada y la Web Application. A mejorar: (1) casi todos los commits de los contextos se registraron el último día del Sprint (08/10/2026), por lo que se acordó hacer commits y Pull Requests diarios; (2) la carga quedó desbalanceada (uso de capacidad entre 37 % y 91 %), por lo que en este Sprint se reparten las tareas según la disponibilidad declarada; y (3) las tareas de verificación quedaron pendientes al cierre, por lo que se automatizan en el pipeline de integración continua. *[Validar este resumen con el equipo antes de entregar.]* |
 | **Sprint Goal & User Stories** | |
-| **Sprint 3 Goal** | **Contexto:** Con la Web Application publicada sobre una API simulada, el equipo construye el backend real: que los datos del restaurante se guarden de forma persistente y segura, que cada venta descuente los insumos por receta en el servidor y que las alertas, la proyección de demanda y el dashboard se calculen a partir de esos datos.<br><br>**Sprint Goal:**<br>*"Our focus is on delivering the first working version of the StockIA RESTful API, organised by bounded context, secured with JWT, backed by MySQL and an ONNX demand-forecast model, and deployed to Azure with OpenAPI documentation. We believe it delivers to restaurant administrators reliable, persistent inventory, recipes, sales, alerts and forecasts that replace the mock API used so far. This will be confirmed when, in the deployed API, an administrator can register a restaurant, sign in (with account lock and password recovery), load supply lots and recipes, register a sale that deducts stock from the freshest unexpired lot or is rejected with the missing supplies, and see the resulting alerts, the 7-day demand forecast, the recommendations, the dashboard and the weekly savings."* |
+| **Sprint 3 Goal** | **Contexto:** Con la Web Application publicada sobre una API simulada, el equipo construye el backend real: que los datos del restaurante se guarden de forma persistente y segura, que cada venta descuente los insumos por receta en el servidor y que las alertas, la proyección de demanda y el dashboard se calculen a partir de esos datos.<br><br>**Sprint Goal:**<br>*"Our focus is on delivering the first working version of the StockIA RESTful API, organised by bounded context, secured with JWT, backed by MySQL and an ONNX demand-forecast model, and deployed to Render with OpenAPI documentation. We believe it delivers to restaurant administrators reliable, persistent inventory, recipes, sales, alerts and forecasts that replace the mock API used so far. This will be confirmed when, in the deployed API, an administrator can register a restaurant, sign in (with account lock and password recovery), load supply lots and recipes, register a sale that deducts stock from the freshest unexpired lot or is rejected with the missing supplies, and see the resulting alerts, the 7-day demand forecast, the recommendations, the dashboard and the weekly savings."* |
 | **Sprint 3 Velocity** | 83 Story Points (completados en el Sprint 2, el más reciente). |
 | **Sum of Story Points** | 86 Story Points comprometidos en 19 ítems (15 US, 4 TS) |
  
@@ -1242,7 +1300,7 @@ En esta sección se presenta la **Leadership-and-Collaboration Matrix (LACX)** d
 |  |  | T-TS07-2 | Implementar el seed de datos demo | Cargar el restaurante demo con 10 insumos (lote vencido, por vencer, sin stock y dos lotes de pollo), 4 recetas, 120 días de ventas, los consumos de las dos últimas semanas, un primer pronóstico y las cuentas de Administrador y Empleado. | 3 | Ortiz Laura, Leyla Alisson | Done |
 | **TS08** | Desplegar el RESTful API con integración continua | T-TS08-1 | Configurar el pipeline de integración continua | Crear `ci.yml` (compilación, pruebas xUnit, verificación de migraciones, smoke test contra MySQL 8.4 y prueba E2E con Playwright), `ef-migrations.yml` y `ml.yml`. | 4 | Tuesta Girón, Kiara Lucia | Done |
 |  |  | T-TS08-2 | Contenerizar el API | Crear el `Dockerfile` y el `docker-compose.yml` con MySQL 8.4 y la API en el puerto 5000. | 2 | Huaman Oscco, Aldo Jesus | Done |
-|  |  | T-TS08-3 | Publicar el API y la base de datos en Azure | Crear el App Service (Linux, .NET 10) y Azure Database for MySQL, cargar las variables de entorno y crear `deploy-azure.yml` para publicar en cada push a `main`. | 3.5 | Huaman Oscco, Aldo Jesus | Done |
+|  |  | T-TS08-3 | Publicar el API y la base de datos en Render y AWS RDS | Crear el Web Service de Render (Docker) y la base de datos MySQL en AWS RDS, y cargar las variables de entorno para publicar en cada push a `main` con el Auto-Deploy de Render. | 3.5 | Huaman Oscco, Aldo Jesus | Done |
 |  |  | T-TS08-4 | Conectar la Web Application con el API | Cambiar `VITE_STOCKIA_API_URL` en Vercel y agregar el dominio a `STOCKIA_CORS_ORIGINS`. | 1.5 | Huaman Oscco, Aldo Jesus | Done |
 | **US29** | Registrarme como nuevo usuario en StockIA | T-US29-1 | Modelar el registro del restaurante | Crear el aggregate `Restaurant` con su dueño y su repositorio en Restaurant Registration. | 2.5 | Higa Kohatsu, Alonso Enrique | Done |
 |  |  | T-US29-2 | Implementar el comando de registro | Registrar en una sola transacción el restaurante, el dueño como Administrador (`CreateOwnerAccount` de IAM) y el plan gratuito (`CreateDefaultSubscription`), y devolver el JWT. | 3.5 | Higa Kohatsu, Alonso Enrique | Done |
@@ -1346,7 +1404,7 @@ Cada integrante implementó y subió al repositorio de la organización sus Boun
 | Notifications & Messaging | Ortiz Laura, Leyla Alisson | `NotificationsMessaging` | `feature/notifications-messaging` (PR #4) | US27, US41 |
 | Analytics & Dashboard | Ortiz Laura, Leyla Alisson | `AnalyticsDashboard` | `feature/analytics-dashboard` (PR #5, revertido en #7 y reintegrado en #8) | US23 |
 | Arquitectura y persistencia | Higa Kohatsu, Alonso Enrique / Ortiz Laura, Leyla Alisson | `Shared`, solución (`.sln`) | commits directos en `develop` (Alonso) y `chore/add-sln` (Leyla, PR #12) | TS05; TS07 [VERIFICAR: sin commits de `AppDbContext`, migraciones ni seed en el historial] |
-| Despliegue y CI/CD | Huaman Oscco, Aldo Jesus | solución y compilación del CI | `fix/solution-file` (PR #13), `chore/sync-main` (PR #14) y `develop` → `main` (PR #15) | TS08 [VERIFICAR: sin commits de `Dockerfile`, `docker-compose.yml`, `ci.yml`, `ef-migrations.yml`, `ml.yml` ni `deploy-azure.yml`] |
+| Despliegue y CI/CD | Huaman Oscco, Aldo Jesus | solución y compilación del CI | `fix/solution-file` (PR #13), `chore/sync-main` (PR #14) y `develop` → `main` (PR #15) | TS08 [VERIFICAR: sin commits de `Dockerfile`, `docker-compose.yml`, `ci.yml`, `ef-migrations.yml` ni `ml.yml`] |
 | OpenAPI (Scalar) | Tuesta Girón, Kiara Lucia | — | — [VERIFICAR: sin commits en el historial] | TS06 |
 
 **Repositorio del RESTful API (`stockia-platform-api`)**
@@ -1755,7 +1813,7 @@ En el Sprint 3 se desplegaron el RESTful API en **Render** y su base de datos My
 
 1. Se creó el flujo `ci.yml` en GitHub Actions: compilación, pruebas xUnit, verificación de migraciones, smoke test contra MySQL 8.4 y prueba E2E con Playwright.
 2. Se probó el API localmente con `docker compose up --build` (MySQL 8.4 y API en el puerto 5000), que aplica las migraciones y carga los datos demo.
-3. Se creó el servicio de base de datos MySQL y se configuró la conexión segura con `STOCKIA_DB_SSLMODE=Required`. 
+3. Se creó la base de datos MySQL en **AWS RDS** y se configuró la conexión segura con `STOCKIA_DB_SSLMODE=Required`, con un grupo de seguridad restringido. 
 4. Se creó en Render el Web Service del API a partir del `Dockerfile` del repositorio, y se registraron las variables de entorno `STOCKIA_DB_HOST`, `STOCKIA_DB_PORT`, `STOCKIA_DB_NAME`, `STOCKIA_DB_USER`, `STOCKIA_DB_PASSWORD`, `STOCKIA_DB_SSLMODE`, `STOCKIA_JWT_SECRET`, `STOCKIA_CORS_ORIGINS` e `Iam__PasswordReset__ResetLinkBaseUrl`, sin incluirlas en el repositorio.
 5. Cada push a `main` redespliega el API en Render, y las migraciones crean las tablas al arrancar.
 6. Se actualizó en Vercel `VITE_STOCKIA_API_URL` con la URL del API y se volvió a desplegar la Web Application.
@@ -1794,7 +1852,7 @@ En el Sprint 3 el equipo trabajó por Bounded Context: cada integrante implement
 | :--- | :--- | :--- | :---: | :---: |
 | Higa Kohatsu, Alonso Enrique | AlonsoHiga | Restaurant Registration y Recipes Management: registro del restaurante, datos del restaurante, recetas, motor de descuento de insumos e historial de ventas (US29, US40, US22, US39); estructura de la solución y kernel compartido (TS05) | 34 | 39 |
 | Asmat Alminco, Martin Alejandro | Alemarr2 | IAM y Stock Management: JWT con bloqueo de cuenta y recuperación de contraseña, equipo y roles, protección de credenciales (US30, US24, RNF11); lotes de insumos y vencimiento (US21, US36); perfil y contraseña (US40) | 38.5 | 57 |
-| Huaman Oscco, Aldo Jesus | Jesusho22 | ML & Recommendations: pipeline de ML, modelo ONNX, pronóstico y recomendaciones (US25, US26); contenedor y despliegue en Azure (TS08); corrección de la solución y del CI; conexión de la Web Application con el API (TS08) | 36.5 | 67 |
+| Huaman Oscco, Aldo Jesus | Jesusho22 | ML & Recommendations: pipeline de ML, modelo ONNX, pronóstico y recomendaciones (US25, US26); contenedor y despliegue en Render (TS08); corrección de la solución y del CI; conexión de la Web Application con el API (TS08) | 36.5 | 67 |
 | Ortiz Laura, Leyla Alisson | Leylaa-O | Notifications & Messaging y Analytics & Dashboard: alertas, entrega por canal, dashboard y ahorro semanal (US27, US41, US23); persistencia con seed (TS07) | 28.5 | 43 |
 | Tuesta Girón, Kiara Lucia | kitu05g | Subscription & Payments: planes, cambio de plan y pago simulado (US31, RNF11); OpenAPI con Scalar (TS06); integración continua (TS08) | 24.5 | 25 |
 
@@ -2221,7 +2279,7 @@ En el Sprint 4 se agregaron y modificaron los endpoints del contexto Subscriptio
 4. La integración de `develop` en `main` del API (PR #21, 28/11/2026) redesplegó el servicio en Render, y las migraciones agregaron las columnas y tablas de facturación al arrancar.
 5. La integración en `main` de la Web Application (PR #35, 28/11/2026) y de la Landing Page (PR #14, 27/11/2026) redesplegó ambos sitios en Vercel.
 6. Se verificó el despliegue: `/api/v1/health` responde `ok`, `/api/v1/plans` devuelve los tres planes y el flujo Landing Page → registro → Stripe → plan activado funciona con la tarjeta de prueba.
-7. [completar al integrar TS10: PR de `fix/render-deploy-scalar-docs`, que reemplaza `deploy-azure.yml` por `deploy-render.yml`.]
+7. La tarea TS10 prepara el flujo `deploy-render.yml` (rama `fix/render-deploy-scalar-docs`), que reemplaza el `deploy-azure.yml` obsoleto y registra el despliegue en el entorno `production` de GitHub (ver 5.1.4). [completar al integrar TS10: número del Pull Request de `fix/render-deploy-scalar-docs`.]
 
 * **Landing Page:** https://website-stockia.vercel.app
 * **Web Application:** https://webapp-stockia.vercel.app
