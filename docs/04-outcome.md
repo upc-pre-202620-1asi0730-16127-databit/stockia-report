@@ -8,8 +8,6 @@ El curso contribuye al cumplimiento del Student Outcome ABET:
 
 En el siguiente cuadro se describe las acciones realizadas y enunciados de conclusiones por parte del grupo, que permiten sustentar el haber alcanzado el logro del ABET – EAC - Student Outcome 5.
 
-
-
 <table style="width: 100%; border-collapse: collapse;">
   <tr>
     <th style="text-align: center;">
@@ -377,4 +375,3 @@ En el siguiente cuadro se describe las acciones realizadas y enunciados de concl
     </td>
   </tr>
 </table>
-
