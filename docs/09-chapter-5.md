@@ -2407,6 +2407,7 @@ Los errores serán puntuados tomando en cuenta la siguiente escala de severidad
 <img src="../assets/chapter-5/heuristica%203.jpeg" width="800" />
 
 ## **5.4. About-the-Product Video**
+
 **5.4.1. Introducción y descripción del contenido**
 
 El video *About-the-Product* presenta **StockIA**, la plataforma web de DataBit que convierte el inventario de un restaurante en información útil para decidir qué comprar, qué preparar y cuándo actuar. En menos de dos minutos explica el problema que resolvemos, cómo funciona la solución y qué gana el restaurante al usarla.
