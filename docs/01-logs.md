@@ -99,9 +99,6 @@
     Corrección del reporte AV2<br>
     Corrección de formato: portada, registros, Student Outcome, terminología, bibliografía y anexos<br>
     Capítulo V: Product Implementation, Validation & Deployment (Sprint 4)<br>
-    Despliegue documentado en Render, AWS RDS y Vercel, con Scalar y el flujo de GitHub Actions<br>
-    Historias del Sprint 4 en el Capítulo III y pagos con Stripe en el Capítulo IV<br>
-    Student Outcome: entradas de AV2 y TB2<br>
     Conclusiones y Anexos finales
     </td>
   </tr>
