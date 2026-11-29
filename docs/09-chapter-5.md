@@ -2192,3 +2192,84 @@ Los errores serán puntuados tomando en cuenta la siguiente escala de severidad
 <img src="../assets/chapter-5/heuristica%203.jpeg" width="800" />
 
 ## **5.4. About-the-Product Video**
+**5.4.1. Introducción y descripción del contenido**
+
+El video *About-the-Product* presenta **StockIA**, la plataforma web de DataBit que convierte el inventario de un restaurante en información útil para decidir qué comprar, qué preparar y cuándo actuar. En menos de dos minutos explica el problema que resolvemos, cómo funciona la solución y qué gana el restaurante al usarla.
+
+**Modelo de negocio.** StockIA se ofrece como un servicio por suscripción (SaaS) para restaurantes. El administrador registra su restaurante, elige un plan y luego invita a su equipo. Desde *Settings* puede comparar planes y cambiar su suscripción en cualquier momento.
+
+**Estructura del video:**
+
+| Bloque | Contenido |
+|---|---|
+| Gancho| Los restaurantes pierden dinero sin darse cuenta: entre el 4 % y el 10 % de los insumos que compran termina en la basura. |
+| Problema | El inventario se lleva en cuadernos y hojas de Excel, desconectado de las ventas del punto de venta. |
+| Solución | Presentación de StockIA como el inventario inteligente para el restaurante. |
+| Paso 1 · Dashboard | Resumen operativo: insumos registrados, stock bajo, productos por vencer, ahorro semanal y alertas recientes. |
+| Paso 2 · Recetas e inventario | Cada plato se vincula con sus insumos. Al registrar una venta, el stock se descuenta automáticamente; si falta un insumo, la venta se rechaza. |
+| Paso 3 · Pronóstico con IA | Un modelo de *machine learning* aprende del historial de ventas, los feriados, los días de pago y el clima, y proyecta la demanda por plato de los próximos 7 días. |
+| Paso 4 · Alertas y roles | Avisos por WhatsApp y correo ante insumos por vencer, sin stock o fallas de equipos (IoT). Gestión de equipo con roles de Administrador y Empleado. |
+| Testimonio | Opinión de una usuaria entrevistada durante la validación. |
+| Cierre | Beneficios principales y llamado a la acción: *"StockIA. Vende más, desperdicia menos."* |
+
+**Características y beneficios destacados:**
+
+- **Menos desperdicio:** alertas antes de que un insumo se venza o se agote, y uso prioritario del stock próximo a vencer.
+- **Horas de conteo ahorradas:** el inventario se actualiza solo con cada venta, sin conteos manuales.
+- **Márgenes protegidos:** el pronóstico de demanda ayuda a comprar lo justo y a destacar en el menú los platos adecuados.
+- **Control del equipo:** cada miembro accede solo a lo que necesita según su rol.
+
+**Público objetivo y tono.** El video está dirigido a dos audiencias:
+
+1. **Visitantes del Landing Page**, principalmente dueños y administradores de restaurantes que quieren entender rápidamente qué es StockIA, qué problema resuelve y cómo funciona su modelo de negocio.
+2. **Usuarios de la aplicación web**, que quieren conocer cómo realizar las tareas principales: registrar insumos y recetas, revisar el pronóstico, atender alertas y gestionar su equipo.
+
+El tono es cercano, directo y optimista, consistente con la identidad de StockIA. Habla de "tú" al administrador del restaurante, usa frases cortas y ejemplos de cocina (tomates, lomo saltado, refrigeradores) y evita tecnicismos innecesarios. La parte visual sigue un estilo 3D de bloques: un chef animado guía al espectador a través de las pantallas reales de la aplicación, con subtítulos grandes que resaltan las palabras clave. Así el video es fácil de seguir incluso sin sonido.
+
+**Testimonios de validación.** El proyecto atiende un único segmento objetivo: **dueños y administradores de restaurantes**. Para este segmento, el video incluye el siguiente testimonio (con su voz original y un recuadro con la grabación de la entrevista):
+
+
+| Segmento objetivo | Entrevistada | Testimonio |
+|---|---|---|
+| Dueños y administradores de restaurantes | Isabel Cubillas | *"Sí, sí, sí lo recomendaría. Es más, ya lo hablé, incluso lo comenté con una persona que tiene farmacia. Incluso le enseñé la demo y también le encantó la idea, y me dijo que si se lograra, que le pasara el dato."* |
+
+**5.4.2. Evidencias visuales y enlaces de publicación**
+
+**Cuadro representativo del video**
+
+<p align="center">
+  <img src="../assets/chapter-5/about-the-product-frame.png" width="700" alt="Cuadro representativo del video About-the-Product"/>
+  <br/><i>Cuadro del video About-the-Product de StockIA</i>
+</p>
+
+| Dato | Valor |
+|---|---|
+| Nombre del archivo | `upc-pre-202620-1asi0730-16127-databit-about-the-product-4.mp4` |
+| URL en Microsoft Stream | https://upcedupe-my.sharepoint.com/personal/u202416272_upc_edu_pe/_layouts/15/stream.aspx?id=%2Fpersonal%2Fu202416272%5Fupc%5Fedu%5Fpe%2FDocuments%2Fupc%2Dpre%2D202620%2D1asi0730%2D16127%2Ddatabit%2Dabout%2Dthe%2Dproduct%2Dsprint%2D3%2Emp4&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&ga=1&referrer=StreamWebApp%2EWeb&referrerScenario=AddressBarCopied%2Eview%2Ea0ef6593%2D765a%2D4b8d%2Daf24%2Df2fbc23a0406 |
+| URL en YouTube (incrustado en el Landing Page) | https://youtu.be/iNQvg5DvdFg |
+| Duración | 2:21 min |
+
+El video publicado en YouTube está incrustado en la sección *About* del Landing Page de StockIA, para que los visitantes lo vean sin salir del sitio.
+
+**5.4.3. Ficha técnica y timing**
+
+| Dato | Valor |
+|---|---|
+| Título | upc pre 202620 1asi0730 16127 databit about the product |
+| Duración total | **2 min 21 s**, dentro del rango de 1 a 3 minutos |
+| Idioma | Español, con subtítulos integrados |
+| Audio | Voz en off, testimonio con voz original |
+
+**Timing por bloque:**
+
+| Tiempo | Contenido |
+|---------|------------|
+| 0:00 – 0:07 | Introducción y propuesta de valor |
+| 0:07 – 0:20 | Problema del mercado |
+| 0:20 – 0:29 | Presentación de StockIA |
+| 0:29 – 0:46 | Dashboard inteligente |
+| 0:46 – 1:18 | Gestión de recetas e inventario |
+| 1:18 – 1:32 | Pronóstico de demanda con IA |
+| 1:32 – 1:48 | Alertas y recomendaciones |
+| 1:48 – 2:01 | Testimonio de validación |
+| 2:06 – 2:19 | Beneficios y cierre |
