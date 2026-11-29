@@ -1034,6 +1034,107 @@ Entonces el puntaje de Accessibility es de 90 o más en cada una.
 </td>
 <td>EP06 — Usabilidad</td>
 </tr>
+<tr>
+<td><strong>US42</strong></td>
+<td>Pagar mi plan con Stripe y gestionar mi tarjeta</td>
+<td>Como administrador, quiero pagar mi plan y guardar mi tarjeta en el Checkout de Stripe y gestionar mi facturación desde su portal, para activar o cambiar de plan sin que StockIA vea los datos de mi tarjeta.</td>
+<td>
+<strong>Escenario 1: Pagar un plan</strong><br>
+Dado que el administrador elige Starter o Professional y un intervalo mensual o anual<br>
+Cuando lo envían al Checkout alojado de Stripe y paga<br>
+Entonces el plan se activa cuando el backend recibe el webhook firmado de Stripe, no por el simple retorno del navegador.<br>
+<p></p>
+<strong>Escenario 2: Guardar la tarjeta</strong><br>
+Dado que el administrador se acaba de registrar en el plan Essential<br>
+Cuando completa el registro<br>
+Entonces lo envían a Stripe a guardar su tarjeta, y mientras no la confirme el API responde 402 SubscriptionRequired salvo en identidad, perfil y suscripción.<br>
+<p></p>
+<strong>Escenario 3: Gestionar la facturación</strong><br>
+Dado que el administrador tiene una suscripción<br>
+Cuando abre el portal de facturación<br>
+Entonces puede revisar su tarjeta y sus facturas en Stripe y volver a la página de planes.
+</td>
+<td>EP13 — Suscripciones y Pagos</td>
+</tr>
+<tr>
+<td><strong>US43</strong></td>
+<td>Usar StockIA según los límites y funciones de mi plan</td>
+<td>Como administrador, quiero que el uso de StockIA respete los límites y funciones de mi plan (Essential, Starter o Professional), para saber qué incluye lo que pago y cuándo conviene mejorar de plan.</td>
+<td>
+<strong>Escenario 1: Tope alcanzado</strong><br>
+Dado que el plan tiene un tope de insumos, platos, ventas del mes, usuarios o pronósticos<br>
+Cuando el administrador intenta superarlo<br>
+Entonces el API responde 402 PlanLimitReached y la Web Application abre un diálogo que indica el plan requerido.<br>
+<p></p>
+<strong>Escenario 2: Función fuera del plan</strong><br>
+Dado que el plan no incluye las recomendaciones ni el ahorro semanal<br>
+Cuando el administrador intenta usarlos<br>
+Entonces el API responde 402 FeatureNotInPlan y el dashboard muestra la tarjeta de ahorro semanal bloqueada.<br>
+<p></p>
+<strong>Escenario 3: Plan anual</strong><br>
+Dado que el administrador elige facturación anual<br>
+Cuando ve los precios<br>
+Entonces el plan anual tiene un 30 % de descuento.
+</td>
+<td>EP13 — Suscripciones y Pagos</td>
+</tr>
+<tr>
+<td><strong>US44</strong></td>
+<td>Consultar el uso de los límites de mi plan</td>
+<td>Como administrador, quiero ver cuánto he usado de cada límite de mi plan, para anticipar cuándo necesitaré mejorarlo.</td>
+<td>
+<strong>Escenario 1: Medidores de uso</strong><br>
+Dado que el administrador abre la página de planes<br>
+Cuando la página carga<br>
+Entonces ve un medidor por límite con lo usado y el tope, obtenido de GET /subscriptions/usage.<br>
+<p></p>
+<strong>Escenario 2: Acceso restringido</strong><br>
+Dado que un empleado intenta consultar el uso<br>
+Cuando solicita GET /subscriptions/usage<br>
+Entonces el API lo rechaza porque solo el Administrador puede consultarlo.
+</td>
+<td>EP13 — Suscripciones y Pagos</td>
+</tr>
+<tr>
+<td><strong>US45</strong></td>
+<td>Conservar o perder mi plan según el resultado del cobro</td>
+<td>Como administrador, quiero un periodo de gracia ante un pago fallido y saber qué ocurre si no regularizo, para no perder el servicio por un incidente puntual.</td>
+<td>
+<strong>Escenario 1: Pago fallido</strong><br>
+Dado que el cobro de un plan pagado falla<br>
+Cuando Stripe notifica invoice.payment_failed<br>
+Entonces la suscripción pasa a pago vencido y conserva su plan durante 7 días de gracia.<br>
+<p></p>
+<strong>Escenario 2: Fin de la gracia</strong><br>
+Dado que pasaron los 7 días sin regularizar el pago<br>
+Cuando corre la tarea programada<br>
+Entonces la cuenta vuelve al plan gratuito Essential.<br>
+<p></p>
+<strong>Escenario 3: Usuarios que sobran</strong><br>
+Dado que el plan gratuito permite menos usuarios que los existentes<br>
+Cuando se aplican sus límites<br>
+Entonces se conservan primero los Administradores y luego los empleados más antiguos, y el resto queda suspendido: su inicio de sesión y sus peticiones se rechazan con 403 AccountSuspended y la Web Application explica el motivo.
+</td>
+<td>EP13 — Suscripciones y Pagos</td>
+</tr>
+<tr>
+<td><strong>RNF17</strong></td>
+<td>Términos y condiciones y política de privacidad</td>
+<td>Como usuario, quiero conocer los términos y la política de privacidad y aceptarlos al registrarme, para saber cómo se usan mis datos.</td>
+<td>
+<strong>Escenario 1: Páginas publicadas</strong><br>
+Dado que el visitante está en cualquier página de la Landing Page<br>
+Cuando busca la información legal en el pie de página<br>
+Entonces encuentra enlaces a terms.html y privacy.html.<br>
+<p></p>
+<strong>Escenario 2: Aceptación al registrarse</strong><br>
+Dado que el usuario completa el registro en la Web Application<br>
+Cuando intenta enviar el formulario sin marcar la casilla de términos<br>
+Entonces el sistema no permite el registro hasta que la acepte.
+</td>
+<td>EP12 — Autenticación y Cuentas</td>
+</tr>
+<!-- VERIFICAR: épica de RNF17 (se asignó EP12 por el registro; confirmar con el equipo). -->
 </table>
 ### **Technical Stories**
  
@@ -1134,6 +1235,46 @@ Entonces abre el formulario de contacto en about.html#contacto.
 </td>
 <td>EP01 — Landing Page</td>
 </tr>
+<tr>
+<td><strong>TS09</strong></td>
+<td>Integrar Stripe como servicio externo de pagos del RESTful API</td>
+<td>Como Developer, quiero integrar Stripe en el RESTful API detrás de los puertos de pago, para que los cobros y los cambios de plan dependan solo de eventos verificados de Stripe.</td>
+<td>
+<strong>Escenario 1: Facturación registrada</strong><br>
+Dado que el API usa el paquete Stripe.net<br>
+Cuando se crea una sesión de Checkout o del portal<br>
+Entonces el estado de facturación, las transacciones de pago y los eventos procesados quedan registrados con su migración.<br>
+<p></p>
+<strong>Escenario 2: Webhook firmado</strong><br>
+Dado que Stripe envía un evento a POST /webhooks/stripe<br>
+Cuando el API verifica la firma<br>
+Entonces solo un evento válido y no procesado antes inicia, cambia o termina el plan, y repetirlo no tiene efecto.<br>
+<p></p>
+<strong>Escenario 3: Configuración documentada</strong><br>
+Dado que un integrante nuevo abre el README<br>
+Cuando busca cómo configurar los pagos<br>
+Entonces encuentra las variables de Stripe, los precios, el destino del webhook, los límites de cada plan y el Git Flow.
+</td>
+<td>EP15 — Plataforma técnica de la Web Application</td>
+</tr>
+<tr>
+<td><strong>TS10</strong></td>
+<td>Desplegar el RESTful API en Render con Scalar como referencia</td>
+<td>Como Developer, quiero desplegar el RESTful API en Render desde GitHub Actions y documentar sus endpoints con Scalar, para que cada integración en main quede registrada como un despliegue verificado.</td>
+<td>
+<strong>Escenario 1: Despliegue desde GitHub</strong><br>
+Dado que se integra un cambio en main<br>
+Cuando corre el flujo deploy-render.yml<br>
+Entonces compila, llama al Deploy Hook de Render, comprueba GET /api/v1/health y registra el despliegue en el entorno production de GitHub.<br>
+<p></p>
+<strong>Escenario 2: Referencia de endpoints</strong><br>
+Dado que el API está desplegado<br>
+Cuando se abre /scalar<br>
+Entonces se muestra la referencia interactiva sobre el documento /openapi/v1.json, sin los paquetes Swashbuckle.
+</td>
+<td>EP15 — Plataforma técnica de la Web Application</td>
+</tr>
+<!-- VERIFICAR: TS10 sigue en progreso hasta integrar fix/render-deploy-scalar-docs en main. -->
 </table>
 
 
@@ -1208,6 +1349,14 @@ En la siguiente sección se presenta el Impact Mapping elaborado a partir del us
 | 59 | **RNF10** | Textos traducibles centralizados en un solo archivo | Como equipo de desarrollo, quiero que todos los textos traducibles vivan en un único archivo, para actualizar el contenido sin editar cada página. | 1 |
 | 60 | **TS03** | Desplegar la Web Application en Vercel | Como Developer, quiero publicar la Web Application en Vercel desde el repositorio de la organización, para que el docente y los restaurantes del piloto accedan a la versión vigente en una URL pública en menos de 5 minutos después de cada integración. | 1 |
 | 61 | **RNF15** | Retroalimentación de estado y confirmaciones en la Web Application | Como administrador o empleado, quiero que cada vista me informe cuándo no hay datos y el resultado de cada acción, y que las acciones destructivas pidan confirmación, para no perder información del restaurante por un clic accidental. | 1 |
+| 62 | **US42** | Pagar mi plan con Stripe y gestionar mi tarjeta | Como administrador, quiero pagar mi plan y guardar mi tarjeta en el Checkout de Stripe y gestionar mi facturación desde su portal, para activar o cambiar de plan sin que StockIA vea los datos de mi tarjeta. | — |
+| 63 | **US43** | Usar StockIA según los límites y funciones de mi plan | Como administrador, quiero que el uso de StockIA respete los límites y funciones de mi plan (Essential, Starter o Professional), para saber qué incluye lo que pago y cuándo conviene mejorar de plan. | — |
+| 64 | **US44** | Consultar el uso de los límites de mi plan | Como administrador, quiero ver cuánto he usado de cada límite de mi plan, para anticipar cuándo necesitaré mejorarlo. | — |
+| 65 | **US45** | Conservar o perder mi plan según el resultado del cobro | Como administrador, quiero un periodo de gracia ante un pago fallido y saber qué ocurre si no regularizo, para no perder el servicio por un incidente puntual. | — |
+| 66 | **TS09** | Integrar Stripe como servicio externo de pagos del RESTful API | Como Developer, quiero integrar Stripe en el RESTful API detrás de los puertos de pago, para que los cobros y los cambios de plan dependan solo de eventos verificados de Stripe. | — |
+| 67 | **TS10** | Desplegar el RESTful API en Render con Scalar como referencia | Como Developer, quiero desplegar el RESTful API en Render desde GitHub Actions y documentar sus endpoints con Scalar, para que cada integración en main quede registrada como un despliegue verificado. | — |
+| 68 | **RNF17** | Términos y condiciones y política de privacidad | Como usuario, quiero conocer los términos y la política de privacidad y aceptarlos al registrarme, para saber cómo se usan mis datos. | — |
+<!-- VERIFICAR: Story Points de los ítems 62 a 68 (Sprint 4); el capítulo 5 solo los registra por tarea. -->
  
 </br>
 <p align="center">
