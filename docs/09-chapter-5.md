@@ -2407,8 +2407,48 @@ Los errores serán puntuados tomando en cuenta la siguiente escala de severidad
 <img src="../assets/chapter-5/heuristica%203.jpeg" width="800" />
 
 ## **5.4. About-the-Product Video**
+**5.4.1. Introducción y descripción del contenido**
 
-Esta sección describe el video **About-the-Product** de StockIA. Su público objetivo son los visitantes del Landing Page, que quieren conocer el modelo de negocio y las características principales del producto, y los usuarios de la Web Application, que quieren realizar las tareas que la solución soporta: <!-- PONER AQUÍ: resumen de 3 o 4 líneas del contenido del video: problema que resuelve StockIA, funciones principales (inventario por lotes, recetas y ventas, alertas, pronóstico de demanda y recomendaciones) y beneficio para el restaurante -->. El tono del video es <!-- PONER AQUÍ: debe coincidir con el tono definido en 4.1 Style Guidelines (por ejemplo, profesional y cercano) -->, consistente con el del producto.
+El video *About-the-Product* presenta **StockIA**, la plataforma web de DataBit que convierte el inventario de un restaurante en información útil para decidir qué comprar, qué preparar y cuándo actuar. En menos de dos minutos explica el problema que resolvemos, cómo funciona la solución y qué gana el restaurante al usarla.
+
+**Modelo de negocio.** StockIA se ofrece como un servicio por suscripción (SaaS) para restaurantes. El administrador registra su restaurante, elige un plan y luego invita a su equipo. Desde *Settings* puede comparar planes y cambiar su suscripción en cualquier momento.
+
+**Estructura del video:**
+
+| Bloque | Contenido |
+|---|---|
+| Gancho| Los restaurantes pierden dinero sin darse cuenta: entre el 4 % y el 10 % de los insumos que compran termina en la basura. |
+| Problema | El inventario se lleva en cuadernos y hojas de Excel, desconectado de las ventas del punto de venta. |
+| Solución | Presentación de StockIA como el inventario inteligente para el restaurante. |
+| Paso 1 · Dashboard | Resumen operativo: insumos registrados, stock bajo, productos por vencer, ahorro semanal y alertas recientes. |
+| Paso 2 · Recetas e inventario | Cada plato se vincula con sus insumos. Al registrar una venta, el stock se descuenta automáticamente; si falta un insumo, la venta se rechaza. |
+| Paso 3 · Pronóstico con IA | Un modelo de *machine learning* aprende del historial de ventas, los feriados, los días de pago y el clima, y proyecta la demanda por plato de los próximos 7 días. |
+| Paso 4 · Alertas y roles | Avisos por WhatsApp y correo ante insumos por vencer, sin stock o fallas de equipos (IoT). Gestión de equipo con roles de Administrador y Empleado. |
+| Testimonio | Opinión de una usuaria entrevistada durante la validación. |
+| Cierre | Beneficios principales y llamado a la acción: *"StockIA. Vende más, desperdicia menos."* |
+
+**Características y beneficios destacados:**
+
+- **Menos desperdicio:** alertas antes de que un insumo se venza o se agote, y uso prioritario del stock próximo a vencer.
+- **Horas de conteo ahorradas:** el inventario se actualiza solo con cada venta, sin conteos manuales.
+- **Márgenes protegidos:** el pronóstico de demanda ayuda a comprar lo justo y a destacar en el menú los platos adecuados.
+- **Control del equipo:** cada miembro accede solo a lo que necesita según su rol.
+
+**Público objetivo y tono.** El video está dirigido a dos audiencias:
+
+1. **Visitantes del Landing Page**, principalmente dueños y administradores de restaurantes que quieren entender rápidamente qué es StockIA, qué problema resuelve y cómo funciona su modelo de negocio.
+2. **Usuarios de la aplicación web**, que quieren conocer cómo realizar las tareas principales: registrar insumos y recetas, revisar el pronóstico, atender alertas y gestionar su equipo.
+
+El tono es cercano, directo y optimista, consistente con la identidad de StockIA. Habla de "tú" al administrador del restaurante, usa frases cortas y ejemplos de cocina (tomates, lomo saltado, refrigeradores) y evita tecnicismos innecesarios. La parte visual sigue un estilo 3D de bloques: un chef animado guía al espectador a través de las pantallas reales de la aplicación, con subtítulos grandes que resaltan las palabras clave. Así el video es fácil de seguir incluso sin sonido.
+
+**Testimonios de validación.** El proyecto atiende un único segmento objetivo: **dueños y administradores de restaurantes**. Para este segmento, el video incluye el siguiente testimonio (con su voz original y un recuadro con la grabación de la entrevista):
+
+
+| Segmento objetivo | Entrevistada | Testimonio |
+|---|---|---|
+| Dueños y administradores de restaurantes | Isabel Cubillas | *"Sí, sí, sí lo recomendaría. Es más, ya lo hablé, incluso lo comenté con una persona que tiene farmacia. Incluso le enseñé la demo y también le encantó la idea, y me dijo que si se lograra, que le pasara el dato."* |
+
+**5.4.2. Evidencias visuales y enlaces de publicación**
 
 **Cuadro representativo del video**
 
@@ -2424,18 +2464,27 @@ Esta sección describe el video **About-the-Product** de StockIA. Su público ob
 | URL en YouTube (incrustado en el Landing Page) | https://youtu.be/iNQvg5DvdFg |
 | Duración | 2:21 min |
 
-**Pauta de secuencias del video**
+El video publicado en YouTube está incrustado en la sección *About* del Landing Page de StockIA, para que los visitantes lo vean sin salir del sitio.
 
-| Sección | Inicio (hh:mm:ss) |
+**5.4.3. Ficha técnica y timing**
+
+| Dato | Valor |
 |---|---|
-| <!-- PONER AQUÍ: por ejemplo, Presentación del problema --> | 00:00:00 |
-| <!-- PONER AQUÍ: Demostración del producto --> | <!-- hh:mm:ss --> |
-| <!-- PONER AQUÍ: Testimonio de un usuario --> | <!-- hh:mm:ss --> |
+| Título | upc pre 202620 1asi0730 16127 databit about the product |
+| Duración total | **2 min 21 s**, dentro del rango de 1 a 3 minutos |
+| Idioma | Español, con subtítulos integrados |
+| Audio | Voz en off, testimonio con voz original |
 
-**Testimonios incluidos**
+**Timing por bloque:**
 
-El video incluye al menos un testimonio positivo de un participante de las entrevistas de validación (5.3.2), y una opinión por cada segmento objetivo.
-
-<!-- PONER AQUÍ: nombre del entrevistado, número de entrevista de 5.3.2 y una frase breve de su testimonio. Hay testimonios positivos en las 4 entrevistas actuales. -->
-
-<!-- DEPENDENCIA: el video debe estar incrustado en el Landing Page (hoy hay un texto "Video demostrativo próximamente"). Eso se cambia en el repositorio stockia-website, no en este informe. -->
+| Tiempo | Contenido |
+|---------|------------|
+| 0:00 – 0:07 | Introducción y propuesta de valor |
+| 0:07 – 0:20 | Problema del mercado |
+| 0:20 – 0:29 | Presentación de StockIA |
+| 0:29 – 0:46 | Dashboard inteligente |
+| 0:46 – 1:18 | Gestión de recetas e inventario |
+| 1:18 – 1:32 | Pronóstico de demanda con IA |
+| 1:32 – 1:48 | Alertas y recomendaciones |
+| 1:48 – 2:01 | Testimonio de validación |
+| 2:06 – 2:19 | Beneficios y cierre |
