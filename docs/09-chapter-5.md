@@ -1855,16 +1855,17 @@ El compromiso del Sprint 4 (54 SP) es menor que la velocidad del Sprint 3 (86 SP
 
 **Ítems nuevos del Sprint 4.** US42, US43, US44, US45, TS09, TS10 y RNF17 se agregan al Capítulo III. TS04 continúa desde el Sprint 2 con sus tareas pendientes y US09 se completa al incrustar los videos.
 
-
 #### **5.2.4.2. Aspect Leaders and Collaborators**
 
-| Team Member | GitHub Username | <!-- PONER AQUÍ: un aspecto por columna (Bounded Contexts, despliegue, documentación, etc.) --> |
-| :--- | :--- | :---: |
-| Higa Kohatsu, Alonso Enrique | AlonsoHiga | <!-- L o C --> |
-| Asmat Alminco, Martin Alejandro | Alemarr2 | <!-- L o C --> |
-| Huaman Oscco, Aldo Jesus | Jesusho22 | <!-- L o C --> |
-| Ortiz Laura, Leyla Alisson | Leylaa-O | <!-- L o C --> |
-| Tuesta Girón, Kiara Lucia | kitu05g | <!-- L o C --> |
+En esta sección se presenta la **Leadership-and-Collaboration Matrix (LACX)** del Sprint 4. El líder (L) responde por la integración y la revisión del aspecto, y los colaboradores (C) desarrollan o revisan sus tareas.
+
+| Team Member | GitHub Username | Pagos con Stripe y planes (API) | Segmentación por plan (Web App) | Landing Page | Correcciones heurísticas (Web App) | Términos y condiciones | Despliegue | Informe y videos |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| Higa Kohatsu, Alonso Enrique | AlonsoHiga | C | C | C | L | C | C | C |
+| Asmat Alminco, Martin Alejandro | Alemarr2 | L | L | C | C | C | C | C |
+| Huaman Oscco, Aldo Jesus | Jesusho22 | C | C | L | C | C | L | C |
+| Ortiz Laura, Leyla Alisson | Leylaa-O | C | C | C | C | C | C | L |
+| Tuesta Girón, Kiara Lucia | kitu05g | C | C | C | C | L | C | C |
 
 > **Leyenda:** **L:** Líder del aspecto · **C:** Colaborador
 
