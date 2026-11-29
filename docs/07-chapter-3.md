@@ -240,10 +240,10 @@ Dado que el visitante accede a pricing.html<br>
 Cuando la página carga<br>
 Entonces el sistema muestra los planes Esencial, Profesional e IoT Completo.<br>
 <p></p>
-<strong>Escenario 2: Transparencia sobre precios de ejemplo</strong><br>
-Dado que los precios son ilustrativos<br>
-Cuando el visitante revisa la sección<br>
-Entonces el sistema indica que son planes de ejemplo.
+<strong>Escenario 2: Precios y límites vigentes</strong><br>
+Dado que el visitante revisa los planes<br>
+Cuando compara Essential, Starter y Professional<br>
+Entonces el sistema muestra el precio mensual y anual, los límites de cada plan y que el pago se realiza con Stripe.
 </td>
 <td>EP04 — Planes y precios</td>
 </tr>
@@ -704,6 +704,170 @@ Entonces la precisión aumenta.
 <td>EP10 — Predicción de Demanda con IA</td>
 </tr>
 <tr>
+<td><strong>US39</strong></td>
+<td>Consultar el historial de ventas y anular ventas registradas por error</td>
+<td>Como administrador, quiero consultar las ventas registradas con su total y anular las que se registraron por error, para que el historial que alimenta la predicción de demanda refleje solo ventas reales.</td>
+<td>
+<strong>Escenario 1: Historial de ventas</strong><br>
+Dado que existen ventas registradas<br>
+Cuando el administrador abre el historial de ventas<br>
+Entonces el sistema muestra el 100 % de las ventas con fecha, platos, total en S/ y estado, de la más reciente a la más antigua.<br>
+<p></p>
+<strong>Escenario 2: Ingresos del período</strong><br>
+Dado que hay ventas confirmadas y anuladas<br>
+Cuando el administrador revisa el resumen del historial<br>
+Entonces los ingresos del período suman solo las ventas confirmadas, en soles y con 2 decimales.<br>
+<p></p>
+<strong>Escenario 3: Anulación confirmada</strong><br>
+Dado que el administrador elige anular una venta confirmada<br>
+Cuando confirma la acción<br>
+Entonces la venta pasa al estado "Anulada", permanece en el historial y los ingresos del período disminuyen exactamente en su total.<br>
+<p></p>
+<strong>Escenario 4: Venta ya anulada</strong><br>
+Dado que una venta tiene el estado "Anulada"<br>
+Cuando el administrador revisa el historial<br>
+Entonces el sistema no ofrece la acción de anular para esa venta.
+</td>
+<td>EP09 — Inventario y Recetas</td>
+</tr>
+<tr>
+<td><strong>US40</strong></td>
+<td>Actualizar mi perfil, los datos de mi restaurante y mi contraseña</td>
+<td>Como usuario registrado, quiero actualizar mis datos personales, los datos de mi restaurante y mi contraseña, para que el 100 % de las alertas y comunicaciones de StockIA lleguen a un contacto vigente.</td>
+<td>
+<strong>Escenario 1: Datos personales actualizados</strong><br>
+Dado que el usuario está en la configuración de su cuenta con sus datos precargados<br>
+Cuando cambia su nombre o su correo por valores válidos y guarda<br>
+Entonces el sistema confirma la actualización y muestra los nuevos datos en la sesión activa sin pedirle que vuelva a iniciar sesión.<br>
+<p></p>
+<strong>Escenario 2: Correo ya registrado</strong><br>
+Dado que el usuario escribe un correo que pertenece a otra cuenta<br>
+Cuando intenta guardar<br>
+Entonces el sistema rechaza el cambio, indica que el correo ya está registrado y conserva su correo actual.<br>
+<p></p>
+<strong>Escenario 3: Datos del restaurante</strong><br>
+Dado que el administrador edita el nombre, la dirección o el teléfono del restaurante<br>
+Cuando guarda los cambios<br>
+Entonces el sistema actualiza los datos del restaurante y los muestra en el dashboard.<br>
+<p></p>
+<strong>Escenario 4: Cambio de contraseña</strong><br>
+Dado que el usuario ingresa su contraseña actual y una nueva contraseña válida<br>
+Cuando confirma el cambio<br>
+Entonces el sistema actualiza la contraseña; si la contraseña actual es incorrecta, no aplica ningún cambio e informa el error.
+</td>
+<td>EP12 — Autenticación y Cuentas</td>
+</tr>
+<tr>
+<td><strong>US41</strong></td>
+<td>Atender las alertas operativas y asegurar su entrega por canal</td>
+<td>Como administrador, quiero registrar, atender y eliminar las alertas de stock y vencimiento y reintentar su entrega por el canal que falló, para que el 100 % de las alertas críticas llegue por todos sus canales requeridos antes de marcarse como atendida.</td>
+<td>
+<strong>Escenario 1: Alerta registrada</strong><br>
+Dado que el administrador está en la vista de alertas<br>
+Cuando registra una alerta con tipo, severidad, canal y un mensaje de al menos 5 caracteres<br>
+Entonces la alerta aparece en la lista y el contador de alertas pendientes aumenta en 1.<br>
+<p></p>
+<strong>Escenario 2: Canales requeridos por severidad</strong><br>
+Dado que una alerta tiene severidad "Crítica"<br>
+Cuando el sistema evalúa su entrega<br>
+Entonces exige WhatsApp y correo como canales requeridos (2 de 2), y una alerta de otra severidad solo exige su canal principal.<br>
+<p></p>
+<strong>Escenario 3: Reintento del canal pendiente</strong><br>
+Dado que a una alerta crítica le falta la entrega por correo<br>
+Cuando el administrador reintenta la entrega<br>
+Entonces el sistema registra la entrega por ese canal una sola vez, sin duplicarlo.<br>
+<p></p>
+<strong>Escenario 4: Atención de la alerta</strong><br>
+Dado que una alerta ya fue entregada por todos sus canales requeridos<br>
+Cuando el administrador la marca como atendida<br>
+Entonces el contador de alertas pendientes disminuye en 1; mientras falte un canal, la opción permanece deshabilitada con el motivo visible.
+</td>
+<td>EP11 — Notificaciones Multicanal</td>
+</tr>
+<tr>
+<td><strong>US42</strong></td>
+<td>Pagar mi plan con Stripe y gestionar mi tarjeta</td>
+<td>Como administrador, quiero registrar mi tarjeta y pagar mi plan en una página segura de Stripe, para activar o cambiar el plan de mi restaurante sin que StockIA guarde los datos de mi tarjeta.</td>
+<td>
+<strong>Escenario 1: Tarjeta requerida al registrarse</strong><br>
+Dado que el administrador acaba de registrar su restaurante en el plan Essential<br>
+Cuando todavía no guardó su tarjeta en Stripe<br>
+Entonces el sistema lo lleva a Stripe para guardarla y bloquea con 402 todas las funciones de inventario, recetas y ventas hasta que Stripe la confirme.<br>
+<p></p>
+<strong>Escenario 2: Pago de un plan</strong><br>
+Dado que el administrador elige Starter o Professional con intervalo mensual o anual<br>
+Cuando paga en Stripe Checkout y Stripe confirma el cobro<br>
+Entonces el plan queda activo en menos de 1 minuto y la Web Application muestra el plan nuevo al volver a la página de planes.<br>
+<p></p>
+<strong>Escenario 3: Gestión de la tarjeta</strong><br>
+Dado que el administrador tiene una suscripción con tarjeta guardada<br>
+Cuando abre el portal de facturación<br>
+Entonces puede cambiar la tarjeta o cancelar la suscripción en Stripe, y StockIA nunca recibe el número de la tarjeta.
+</td>
+<td>EP13 — Suscripciones y Pagos</td>
+</tr>
+<tr>
+<td><strong>US43</strong></td>
+<td>Usar StockIA según los límites y funciones de mi plan</td>
+<td>Como administrador, quiero que cada plan habilite límites y funciones claras, para saber qué obtengo al pagar y cuándo me conviene subir de plan.</td>
+<td>
+<strong>Escenario 1: Límite alcanzado</strong><br>
+Dado que el restaurante está en Essential y ya tiene 50 insumos<br>
+Cuando el usuario intenta registrar el insumo 51<br>
+Entonces el sistema rechaza el registro con 402 PlanLimitReached, indica el plan requerido y la Web Application ofrece mejorar el plan.<br>
+<p></p>
+<strong>Escenario 2: Función fuera del plan</strong><br>
+Dado que el plan del restaurante no incluye reportes de sostenibilidad<br>
+Cuando el administrador abre el dashboard<br>
+Entonces la tarjeta de ahorro semanal aparece bloqueada con el plan que la habilita.<br>
+<p></p>
+<strong>Escenario 3: Descuento anual</strong><br>
+Dado que el visitante compara los planes<br>
+Cuando elige el intervalo anual<br>
+Entonces el precio anual equivale al mensual × 12 con 30 % de descuento (S/ 327.60 en Starter y S/ 663.60 en Professional).
+</td>
+<td>EP13 — Suscripciones y Pagos</td>
+</tr>
+<tr>
+<td><strong>US44</strong></td>
+<td>Consultar el uso de los límites de mi plan</td>
+<td>Como administrador, quiero ver cuánto he usado de cada límite de mi plan, para anticipar cuándo necesito subir de plan antes de que se bloquee una operación.</td>
+<td>
+<strong>Escenario 1: Medidores de uso</strong><br>
+Dado que el administrador abre la página de planes<br>
+Cuando el sistema consulta el uso<br>
+Entonces muestra usuarios, insumos, platos, ventas del mes y pronósticos del mes como "usado / tope", y "sin límite" cuando el plan no tiene tope.<br>
+<p></p>
+<strong>Escenario 2: Reinicio mensual</strong><br>
+Dado que empieza un nuevo mes<br>
+Cuando el administrador vuelve a consultar el uso<br>
+Entonces los medidores de ventas y pronósticos del mes empiezan en 0.
+</td>
+<td>EP13 — Suscripciones y Pagos</td>
+</tr>
+<tr>
+<td><strong>US45</strong></td>
+<td>Conservar o perder mi plan según el resultado del cobro</td>
+<td>Como administrador, quiero un plazo para regularizar un pago fallido y que mis datos se conserven si vuelvo al plan gratuito, para no perder la información de mi restaurante por un cobro rechazado.</td>
+<td>
+<strong>Escenario 1: Periodo de gracia</strong><br>
+Dado que Stripe informa que falló el cobro de la renovación<br>
+Cuando el sistema registra el pago vencido<br>
+Entonces el plan sigue activo durante 7 días y la suscripción queda en PAST_DUE.<br>
+<p></p>
+<strong>Escenario 2: Vuelta al plan gratuito</strong><br>
+Dado que terminó el tiempo pagado o el periodo de gracia sin pago<br>
+Cuando corre la revisión programada de suscripciones<br>
+Entonces el restaurante pasa a Essential sin borrar insumos, recetas ni ventas.<br>
+<p></p>
+<strong>Escenario 3: Usuarios fuera del plan</strong><br>
+Dado que el nuevo plan admite menos usuarios que el equipo actual<br>
+Cuando un usuario excedente inicia sesión<br>
+Entonces el sistema lo rechaza con 403 AccountSuspended y la Web Application le explica el motivo.
+</td>
+<td>EP13 — Suscripciones y Pagos</td>
+</tr>
+<tr>
 <td><strong>RNF01</strong></td>
 <td>Experiencia responsiva en dispositivos móviles y tablets</td>
 <td>Como visitante que navega desde el celular o una tablet, quiero que el sitio se adapte a mi pantalla, para poder leer y usar el sitio sin hacer zoom.</td>
@@ -866,87 +1030,6 @@ Entonces guarda un registro con fecha, canal y contenido.
 <td>EP14 — Seguridad y Confiabilidad</td>
 </tr>
 <tr>
-<td><strong>US39</strong></td>
-<td>Consultar el historial de ventas y anular ventas registradas por error</td>
-<td>Como administrador, quiero consultar las ventas registradas con su total y anular las que se registraron por error, para que el historial que alimenta la predicción de demanda refleje solo ventas reales.</td>
-<td>
-<strong>Escenario 1: Historial de ventas</strong><br>
-Dado que existen ventas registradas<br>
-Cuando el administrador abre el historial de ventas<br>
-Entonces el sistema muestra el 100 % de las ventas con fecha, platos, total en S/ y estado, de la más reciente a la más antigua.<br>
-<p></p>
-<strong>Escenario 2: Ingresos del período</strong><br>
-Dado que hay ventas confirmadas y anuladas<br>
-Cuando el administrador revisa el resumen del historial<br>
-Entonces los ingresos del período suman solo las ventas confirmadas, en soles y con 2 decimales.<br>
-<p></p>
-<strong>Escenario 3: Anulación confirmada</strong><br>
-Dado que el administrador elige anular una venta confirmada<br>
-Cuando confirma la acción<br>
-Entonces la venta pasa al estado "Anulada", permanece en el historial y los ingresos del período disminuyen exactamente en su total.<br>
-<p></p>
-<strong>Escenario 4: Venta ya anulada</strong><br>
-Dado que una venta tiene el estado "Anulada"<br>
-Cuando el administrador revisa el historial<br>
-Entonces el sistema no ofrece la acción de anular para esa venta.
-</td>
-<td>EP09 — Inventario y Recetas</td>
-</tr>
-<tr>
-<td><strong>US40</strong></td>
-<td>Actualizar mi perfil, los datos de mi restaurante y mi contraseña</td>
-<td>Como usuario registrado, quiero actualizar mis datos personales, los datos de mi restaurante y mi contraseña, para que el 100 % de las alertas y comunicaciones de StockIA lleguen a un contacto vigente.</td>
-<td>
-<strong>Escenario 1: Datos personales actualizados</strong><br>
-Dado que el usuario está en la configuración de su cuenta con sus datos precargados<br>
-Cuando cambia su nombre o su correo por valores válidos y guarda<br>
-Entonces el sistema confirma la actualización y muestra los nuevos datos en la sesión activa sin pedirle que vuelva a iniciar sesión.<br>
-<p></p>
-<strong>Escenario 2: Correo ya registrado</strong><br>
-Dado que el usuario escribe un correo que pertenece a otra cuenta<br>
-Cuando intenta guardar<br>
-Entonces el sistema rechaza el cambio, indica que el correo ya está registrado y conserva su correo actual.<br>
-<p></p>
-<strong>Escenario 3: Datos del restaurante</strong><br>
-Dado que el administrador edita el nombre, la dirección o el teléfono del restaurante<br>
-Cuando guarda los cambios<br>
-Entonces el sistema actualiza los datos del restaurante y los muestra en el dashboard.<br>
-<p></p>
-<strong>Escenario 4: Cambio de contraseña</strong><br>
-Dado que el usuario ingresa su contraseña actual y una nueva contraseña válida<br>
-Cuando confirma el cambio<br>
-Entonces el sistema actualiza la contraseña; si la contraseña actual es incorrecta, no aplica ningún cambio e informa el error.
-</td>
-<td>EP12 — Autenticación y Cuentas</td>
-</tr>
-<tr>
-<td><strong>US41</strong></td>
-<td>Atender las alertas operativas y asegurar su entrega por canal</td>
-<td>Como administrador, quiero registrar, atender y eliminar las alertas de stock y vencimiento y reintentar su entrega por el canal que falló, para que el 100 % de las alertas críticas llegue por todos sus canales requeridos antes de marcarse como atendida.</td>
-<td>
-<strong>Escenario 1: Alerta registrada</strong><br>
-Dado que el administrador está en la vista de alertas<br>
-Cuando registra una alerta con tipo, severidad, canal y un mensaje de al menos 5 caracteres<br>
-Entonces la alerta aparece en la lista y el contador de alertas pendientes aumenta en 1.<br>
-<p></p>
-<strong>Escenario 2: Canales requeridos por severidad</strong><br>
-Dado que una alerta tiene severidad "Crítica"<br>
-Cuando el sistema evalúa su entrega<br>
-Entonces exige WhatsApp y correo como canales requeridos (2 de 2), y una alerta de otra severidad solo exige su canal principal.<br>
-<p></p>
-<strong>Escenario 3: Reintento del canal pendiente</strong><br>
-Dado que a una alerta crítica le falta la entrega por correo<br>
-Cuando el administrador reintenta la entrega<br>
-Entonces el sistema registra la entrega por ese canal una sola vez, sin duplicarlo.<br>
-<p></p>
-<strong>Escenario 4: Atención de la alerta</strong><br>
-Dado que una alerta ya fue entregada por todos sus canales requeridos<br>
-Cuando el administrador la marca como atendida<br>
-Entonces el contador de alertas pendientes disminuye en 1; mientras falte un canal, la opción permanece deshabilitada con el motivo visible.
-</td>
-<td>EP11 — Notificaciones Multicanal</td>
-</tr>
-<tr>
 <td><strong>RNF13</strong></td>
 <td>Control de acceso por sesión y por rol en la Web Application</td>
 <td>Como administrador del restaurante, quiero que ninguna vista interna se muestre sin sesión y que las vistas administrativas solo se muestren al rol Administrador, para proteger la información de mi restaurante con 0 accesos no autorizados.</td>
@@ -1034,7 +1117,25 @@ Entonces el puntaje de Accessibility es de 90 o más en cada una.
 </td>
 <td>EP06 — Usabilidad</td>
 </tr>
+<tr>
+<td><strong>RNF17</strong></td>
+<td>Términos y condiciones y política de privacidad</td>
+<td>Como visitante o usuario de StockIA, quiero consultar los términos y condiciones y la política de privacidad, y aceptarlos al registrarme, para saber cómo se tratan los datos de mi restaurante y de mis pagos.</td>
+<td>
+<strong>Escenario 1: Enlaces en la Landing Page</strong><br>
+Dado que el visitante está en cualquiera de las 4 páginas<br>
+Cuando hace clic en "Términos" o "Privacidad" del footer<br>
+Entonces se abre la página correspondiente, disponible en inglés y español.<br>
+<p></p>
+<strong>Escenario 2: Aceptación en el registro</strong><br>
+Dado que el visitante completa el registro en la Web Application<br>
+Cuando no marca la aceptación de los términos<br>
+Entonces el sistema no envía el registro y lo indica junto a la casilla.
+</td>
+<td>EP14 — Seguridad y Confiabilidad</td>
+</tr>
 </table>
+
 ### **Technical Stories**
  
 Las Technical Stories describen el trabajo técnico del frontend que habilita las User Stories de la Web Application. Se redactan con el rol Developer y su criterio de aceptación es verificable en el repositorio o en la versión desplegada.
@@ -1134,6 +1235,113 @@ Entonces abre el formulario de contacto en about.html#contacto.
 </td>
 <td>EP01 — Landing Page</td>
 </tr>
+<tr>
+<td><strong>TS05</strong></td>
+<td>Estructurar el RESTful API en ASP.NET Core por Bounded Context</td>
+<td>Como Developer, quiero organizar el RESTful API en .NET 10 con una carpeta por Bounded Context y las capas Domain, Application, Infrastructure e Interfaces, para que cada integrante implemente su contexto en su propia rama sin depender del código interno de los demás.</td>
+<td>
+<strong>Escenario 1: Capas por contexto</strong><br>
+Dado que se revisa el proyecto DataBit.StockIA.Platform<br>
+Cuando se abre cualquiera de los 8 Bounded Contexts<br>
+Entonces el 100 % contiene Domain, Application, Infrastructure e Interfaces.<br>
+<p></p>
+<strong>Escenario 2: Comunicación entre contextos</strong><br>
+Dado que un contexto necesita datos de otro<br>
+Cuando los solicita<br>
+Entonces lo hace mediante la facade ACL del otro contexto y no accede a sus repositorios.
+</td>
+<td>EP16 — Plataforma técnica del RESTful API</td>
+</tr>
+<tr>
+<td><strong>TS06</strong></td>
+<td>Documentar el RESTful API con OpenAPI y Scalar</td>
+<td>Como Developer, quiero publicar el documento OpenAPI y la referencia interactiva en Scalar, para que la Web Application y el docente prueben cada endpoint con datos de muestra.</td>
+<td>
+<strong>Escenario 1: Referencia publicada</strong><br>
+Dado que el API está desplegado<br>
+Cuando se abre /scalar<br>
+Entonces se listan el 100 % de los endpoints con su verbo, sus parámetros y sus respuestas.<br>
+<p></p>
+<strong>Escenario 2: Autenticación desde la referencia</strong><br>
+Dado que un endpoint requiere sesión<br>
+Cuando se ingresa el JWT en el esquema Bearer<br>
+Entonces la petición de prueba responde con los datos del restaurante del usuario.
+</td>
+<td>EP16 — Plataforma técnica del RESTful API</td>
+</tr>
+<tr>
+<td><strong>TS07</strong></td>
+<td>Implementar la persistencia con EF Core y MySQL</td>
+<td>Como Developer, quiero persistir los datos en MySQL con Entity Framework Core y migraciones, para que la información del restaurante se conserve entre despliegues.</td>
+<td>
+<strong>Escenario 1: Migraciones al arrancar</strong><br>
+Dado que el API arranca contra una base vacía<br>
+Cuando aplica las migraciones<br>
+Entonces crea el 100 % de las tablas y carga el restaurante de demostración.<br>
+<p></p>
+<strong>Escenario 2: Datos persistentes</strong><br>
+Dado que un usuario registró un insumo<br>
+Cuando el API se reinicia<br>
+Entonces el insumo sigue disponible en la consulta del inventario.
+</td>
+<td>EP16 — Plataforma técnica del RESTful API</td>
+</tr>
+<tr>
+<td><strong>TS08</strong></td>
+<td>Desplegar el RESTful API con integración continua</td>
+<td>Como Developer, quiero compilar el API en cada push y Pull Request y desplegarlo desde main, para que la Web Application consuma siempre la versión integrada.</td>
+<td>
+<strong>Escenario 1: Compilación en cada cambio</strong><br>
+Dado que se abre un Pull Request hacia develop o main<br>
+Cuando GitHub Actions ejecuta ci.yml<br>
+Entonces el Pull Request muestra el resultado de la compilación antes de integrarse.<br>
+<p></p>
+<strong>Escenario 2: API publicado</strong><br>
+Dado que se integra un cambio en main<br>
+Cuando termina el despliegue<br>
+Entonces /api/v1/health responde 200 con status ok en la URL pública.
+</td>
+<td>EP16 — Plataforma técnica del RESTful API</td>
+</tr>
+<tr>
+<td><strong>TS09</strong></td>
+<td>Integrar Stripe como servicio externo de pagos del RESTful API</td>
+<td>Como Developer, quiero integrar Stripe Checkout, el portal de facturación y los webhooks firmados, para que los planes se activen, cambien o terminen solo cuando Stripe confirme el cobro.</td>
+<td>
+<strong>Escenario 1: Webhook firmado</strong><br>
+Dado que Stripe envía un evento a POST /api/v1/webhooks/stripe<br>
+Cuando la firma no coincide con STOCKIA_STRIPE_WEBHOOK_SECRET<br>
+Entonces el API rechaza el evento y no cambia ninguna suscripción.<br>
+<p></p>
+<strong>Escenario 2: Evento repetido</strong><br>
+Dado que Stripe reenvía un evento ya procesado<br>
+Cuando el API lo recibe otra vez<br>
+Entonces responde con éxito y lo aplica una sola vez.<br>
+<p></p>
+<strong>Escenario 3: Pasarela sin configurar</strong><br>
+Dado que faltan las variables de Stripe en el despliegue<br>
+Cuando se solicita una sesión de Checkout<br>
+Entonces el API responde 503 PaymentGatewayNotConfigured y el resto de endpoints sigue funcionando.
+</td>
+<td>EP16 — Plataforma técnica del RESTful API</td>
+</tr>
+<tr>
+<td><strong>TS10</strong></td>
+<td>Desplegar el RESTful API en Render con Scalar como referencia</td>
+<td>Como Developer, quiero desplegar el API en Render desde main y retirar el flujo de Azure y Swashbuckle, para que el despliegue documentado coincida con el que se usa.</td>
+<td>
+<strong>Escenario 1: Despliegue desde main</strong><br>
+Dado que se integra un Pull Request en main<br>
+Cuando Render termina el despliegue<br>
+Entonces /api/v1/health y /scalar responden en la URL pública.<br>
+<p></p>
+<strong>Escenario 2: Un solo flujo de despliegue</strong><br>
+Dado que se revisa .github/workflows<br>
+Cuando se buscan flujos de despliegue<br>
+Entonces solo existe el de Render.
+</td>
+<td>EP16 — Plataforma técnica del RESTful API</td>
+</tr>
 </table>
 
 
@@ -1208,7 +1416,18 @@ En la siguiente sección se presenta el Impact Mapping elaborado a partir del us
 | 59 | **RNF10** | Textos traducibles centralizados en un solo archivo | Como equipo de desarrollo, quiero que todos los textos traducibles vivan en un único archivo, para actualizar el contenido sin editar cada página. | 1 |
 | 60 | **TS03** | Desplegar la Web Application en Vercel | Como Developer, quiero publicar la Web Application en Vercel desde el repositorio de la organización, para que el docente y los restaurantes del piloto accedan a la versión vigente en una URL pública en menos de 5 minutos después de cada integración. | 1 |
 | 61 | **RNF15** | Retroalimentación de estado y confirmaciones en la Web Application | Como administrador o empleado, quiero que cada vista me informe cuándo no hay datos y el resultado de cada acción, y que las acciones destructivas pidan confirmación, para no perder información del restaurante por un clic accidental. | 1 |
- 
+| 62 | **US42** | Pagar mi plan con Stripe y gestionar mi tarjeta | Como administrador, quiero registrar mi tarjeta y pagar mi plan en una página segura de Stripe, para activar o cambiar el plan de mi restaurante sin que StockIA guarde los datos de mi tarjeta. | 8 |
+| 63 | **US43** | Usar StockIA según los límites y funciones de mi plan | Como administrador, quiero que cada plan habilite límites y funciones claras, para saber qué obtengo al pagar y cuándo me conviene subir de plan. | 8 |
+| 64 | **US45** | Conservar o perder mi plan según el resultado del cobro | Como administrador, quiero un plazo para regularizar un pago fallido y que mis datos se conserven si vuelvo al plan gratuito, para no perder la información de mi restaurante por un cobro rechazado. | 5 |
+| 65 | **TS05** | Estructurar el RESTful API en ASP.NET Core por Bounded Context | Como Developer, quiero organizar el RESTful API en .NET 10 con una carpeta por Bounded Context y las capas Domain, Application, Infrastructure e Interfaces, para que cada integrante implemente su contexto en su propia rama sin depender del código interno de los demás. | 3 |
+| 66 | **US44** | Consultar el uso de los límites de mi plan | Como administrador, quiero ver cuánto he usado de cada límite de mi plan, para anticipar cuándo necesito subir de plan antes de que se bloquee una operación. | 3 |
+| 67 | **TS09** | Integrar Stripe como servicio externo de pagos del RESTful API | Como Developer, quiero integrar Stripe Checkout, el portal de facturación y los webhooks firmados, para que los planes se activen, cambien o terminen solo cuando Stripe confirme el cobro. | 3 |
+| 68 | **TS06** | Documentar el RESTful API con OpenAPI y Scalar | Como Developer, quiero publicar el documento OpenAPI y la referencia interactiva en Scalar, para que la Web Application y el docente prueben cada endpoint con datos de muestra. | 2 |
+| 69 | **TS07** | Implementar la persistencia con EF Core y MySQL | Como Developer, quiero persistir los datos en MySQL con Entity Framework Core y migraciones, para que la información del restaurante se conserve entre despliegues. | 2 |
+| 70 | **TS08** | Desplegar el RESTful API con integración continua | Como Developer, quiero compilar el API en cada push y Pull Request y desplegarlo desde main, para que la Web Application consuma siempre la versión integrada. | 2 |
+| 71 | **TS10** | Desplegar el RESTful API en Render con Scalar como referencia | Como Developer, quiero desplegar el API en Render desde main y retirar el flujo de Azure y Swashbuckle, para que el despliegue documentado coincida con el que se usa. | 2 |
+| 72 | **RNF17** | Términos y condiciones y política de privacidad | Como visitante o usuario de StockIA, quiero consultar los términos y condiciones y la política de privacidad, y aceptarlos al registrarme, para saber cómo se tratan los datos de mi restaurante y de mis pagos. | 2 |
+
 </br>
 <p align="center">
   <img src="../assets/chapter-3/Jira-Epics.png" width="500" alt="Epicas"/>
