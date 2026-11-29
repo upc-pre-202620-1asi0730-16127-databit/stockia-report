@@ -404,6 +404,30 @@ Las variables del servicio de Render son las siguientes. Solo se documentan sus 
 | Stripe | `STOCKIA_STRIPE_SECRET_KEY`, `STOCKIA_STRIPE_WEBHOOK_SECRET`, `STOCKIA_WEBAPP_URL` | Clave del API, firma del webhook y URL a la que vuelve Stripe |
 | Precios de Stripe | `STOCKIA_STRIPE_PRICE_STARTER_MONTHLY`, `STOCKIA_STRIPE_PRICE_STARTER_ANNUAL`, `STOCKIA_STRIPE_PRICE_PROFESSIONAL_MONTHLY`, `STOCKIA_STRIPE_PRICE_PROFESSIONAL_ANNUAL` | Un precio por plan e intervalo de facturación |
 
+##### Flujo de despliegue del API (Git Flow y GitHub Actions)
+
+Las ramas `feature/*`, `fix/*` y `docs/*` entran a `develop` por Pull Request, y `develop` pasa a `main` por un Pull Request de release. Solo `main` despliega: la integración en `main` es el único evento que publica una nueva versión del API (ver 5.1.2).
+
+Hasta el Sprint 4, Render desplegaba mediante su **Auto-Deploy** al detectar un push a `main`. Ese despliegue ocurría fuera de GitHub, por lo que no aparecía en el panel *Deployments* del repositorio, y el repositorio conservaba un flujo de Azure obsoleto (`deploy-azure.yml`) que nunca llegó a desplegar. La tarea TS10 (rama `fix/render-deploy-scalar-docs`, pendiente de Pull Request al momento de redactar este informe) reemplaza ese flujo por `deploy-render.yml`:
+
+| Paso | Descripción |
+|---|---|
+| Disparador | Cada push a `main` (se ignoran los cambios solo de `.md` y de `ml/data/`) o ejecución manual (`workflow_dispatch`). |
+| Compilación | `dotnet build` de la solución en Release con .NET 10. |
+| Despliegue | Llamada `POST` al **Deploy Hook** del servicio de Render, guardado como secreto `RENDER_DEPLOY_HOOK_URL`. |
+| Verificación | Consulta `GET /api/v1/health` hasta que el API responde (hasta 40 intentos cada 15 segundos). |
+| Registro | El trabajo usa el entorno `production` de GitHub, con enlace a `/scalar`, por lo que el despliegue aparece en *Deployments*. |
+
+Para activarlo se requiere el secreto `RENDER_DEPLOY_HOOK_URL` y la variable `RENDER_SERVICE_URL` en *Settings → Secrets and variables → Actions*, y desactivar el Auto-Deploy en *Settings → Build & Deploy* de Render para no desplegar dos veces. Sin la variable `RENDER_SERVICE_URL` el trabajo se omite, de modo que nunca se muestra como desplegado algo que no lo fue.
+
+<!-- VERIFICAR: confirmar que fix/render-deploy-scalar-docs se integró en develop y main, y que el secreto, la variable y la desactivación del Auto-Deploy están configurados. Hasta entonces este flujo está documentado como pendiente. -->
+
+<!-- IMAGEN PENDIENTE: captura del panel Deployments de stockia-platform-api con el entorno production y el enlace a Scalar. Guardar en assets/chapter-5/ y enlazarla aquí. -->
+
+<!-- IMAGEN PENDIENTE: captura de la pestaña Actions de stockia-platform-api con una ejecución exitosa de deploy-render.yml. -->
+
+<!-- IMAGEN PENDIENTE: captura del servicio de Render (Settings → Build & Deploy, con el Auto-Deploy desactivado y el Deploy Hook). No incluir la URL completa del hook. -->
+
 #### Web Application → Vercel
 
 1. El código fuente de la Web Application (Vue 3, Vite y PrimeVue) reside en el repositorio `stockia-webapp`, rama `main`.
@@ -2255,7 +2279,7 @@ En el Sprint 4 se agregaron y modificaron los endpoints del contexto Subscriptio
 4. La integración de `develop` en `main` del API (PR #21, 28/11/2026) redesplegó el servicio en Render, y las migraciones agregaron las columnas y tablas de facturación al arrancar.
 5. La integración en `main` de la Web Application (PR #35, 28/11/2026) y de la Landing Page (PR #14, 27/11/2026) redesplegó ambos sitios en Vercel.
 6. Se verificó el despliegue: `/api/v1/health` responde `ok`, `/api/v1/plans` devuelve los tres planes y el flujo Landing Page → registro → Stripe → plan activado funciona con la tarjeta de prueba.
-7. [completar al integrar TS10: PR de `fix/render-deploy-scalar-docs`, que reemplaza `deploy-azure.yml` por `deploy-render.yml`.]
+7. La tarea TS10 prepara el flujo `deploy-render.yml` (rama `fix/render-deploy-scalar-docs`), que reemplaza el `deploy-azure.yml` obsoleto y registra el despliegue en el entorno `production` de GitHub (ver 5.1.4). [completar al integrar TS10: número del Pull Request de `fix/render-deploy-scalar-docs`.]
 
 * **Landing Page:** https://website-stockia.vercel.app
 * **Web Application:** https://webapp-stockia.vercel.app
