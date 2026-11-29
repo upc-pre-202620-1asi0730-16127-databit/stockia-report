@@ -2229,8 +2229,8 @@ En el Sprint 4 se agregaron y modificaron los endpoints del contexto Subscriptio
 * **Scalar:** https://stockia-platform-api.onrender.com/scalar/
 
 <p align="center">
-  <img src="../assets/chapter-5/s4-deploy-landing-mobile.png" width="800" alt="Deploy Landing Page"/>
-  <br/><i>Deploy Landing Page</i>
+  <img src="../assets/chapter-5/s4-deploy-landing-mobile.jpg" width="800" alt="Deploy Landing Page Mobile"/>
+  <br/><i>Deploy Landing Page Mobile</i>
 </p>
 
 <p align="center">
