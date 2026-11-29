@@ -1086,8 +1086,8 @@ Este diagrama modela la estructura de componentes encargados de mostrar y gestio
 Este diagrama describe la arquitectura de clases del lado del cliente para la gestión de planes y pagos. Se compone de vistas como `SubscriptionStatusView` y `AvailablePlansView`, respaldadas por `SubscriptionController`, `PaymentController` y `SubscriptionStore`.
 
 **Consideraciones y restricciones de diseño:**
-- **Procesamiento de Pagos Seguros:** El navegador (Front-End) utiliza `Stripe.js` única y exclusivamente para *tokenizar* la información de pago. Todas las operaciones sensibles de cobro, renovación de suscripción y autorización de reembolsos están delegadas y aseguradas en el backend.
-- **Limitaciones de Planes:** La vista `PlanLimitsView` requiere información sobre los límites de los planes. Dado que el esquema actual aún no cuenta con persistencia para los límites de planes, el contrato de la API deberá proveer estos datos provisionales antes de que el componente sea completamente funcional.
+- **Procesamiento de Pagos Seguros:** El navegador (Front-End) nunca recibe ni envía datos de tarjeta: redirige al usuario al **Stripe Checkout alojado** (o al portal de facturación) con la URL que devuelve el backend, y Stripe devuelve al usuario a la ruta de planes. El plan solo cambia cuando el backend recibe el **webhook firmado** de Stripe, que se aplica una sola vez (idempotente); el retorno del navegador solo consulta el estado. Las operaciones sensibles de cobro, renovación y facturación quedan delegadas en Stripe y aseguradas en el backend.
+- **Limitaciones de Planes:** La vista `PlanLimitsView` muestra los límites y funciones de cada plan (Essential, Starter y Professional) y el consumo actual mediante medidores de uso, con los datos de `GET /subscriptions/usage` (solo Administrador). Cuando el backend rechaza una acción con un 402 (`SubscriptionRequired`, `PlanLimitReached` o `FeatureNotInPlan`), la Web Application explica el motivo y ofrece cambiar de plan.
 
 <img src="../assets/chapter-4/class-diagrams/class-subscriptions-payments.png" alt="Class Diagram - Subscriptions and Payments" width="1000"/> <br>
 
