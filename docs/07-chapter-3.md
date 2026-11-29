@@ -1138,7 +1138,7 @@ Entonces el sistema no permite el registro hasta que la acepte.
 </table>
 ### **Technical Stories**
  
-Las Technical Stories describen el trabajo técnico del frontend que habilita las User Stories de la Web Application. Se redactan con el rol Developer y su criterio de aceptación es verificable en el repositorio o en la versión desplegada.
+Las Technical Stories describen el trabajo técnico del frontend y del RESTful API que habilita las User Stories de la Web Application. Se redactan con el rol Developer y su criterio de aceptación es verificable en el repositorio o en la versión desplegada.
  
 <table>
 <tr><th>Story ID</th><th>Título</th><th>Descripción</th><th>Criterios de Aceptación</th><th>Relacionado con Epic ID</th></tr>
@@ -1234,6 +1234,75 @@ Cuando el sitio procesa el clic<br>
 Entonces abre el formulario de contacto en about.html#contacto.
 </td>
 <td>EP01 — Landing Page</td>
+</tr>
+<!-- VERIFICAR: épica de las Technical Stories TS05 a TS10 (del RESTful API); se usó EP15 porque es la única técnica del capítulo. -->
+<tr>
+<td><strong>TS05</strong></td>
+<td>Estructurar el RESTful API en ASP.NET Core por Bounded Context</td>
+<td>Como Developer, quiero organizar el RESTful API en ASP.NET Core por Bounded Context con las capas Domain, Application, Infrastructure e Interfaces y un kernel compartido, para que cada integrante implemente su contexto en su propia rama y los contextos solo se comuniquen mediante facades y eventos.</td>
+<td>
+<strong>Escenario 1: Capas por contexto</strong><br>
+Dado que se revisa la solución DataBit.StockIA.Platform<br>
+Cuando se abre cualquiera de los ocho Bounded Contexts<br>
+Entonces contiene las capas Domain, Application, Infrastructure e Interfaces.<br>
+<p></p>
+<strong>Escenario 2: Kernel compartido</strong><br>
+Dado que varios contextos necesitan resultados, cantidades o manejo de errores comunes<br>
+Cuando usan el kernel Shared<br>
+Entonces responden los errores con ProblemDetails y no dependen directamente de otro contexto, solo de sus facades y eventos.
+</td>
+<td>EP15 — Plataforma técnica de la Web Application</td>
+</tr>
+<tr>
+<td><strong>TS06</strong></td>
+<td>Documentar el RESTful API con OpenAPI y Scalar</td>
+<td>Como Developer, quiero documentar los endpoints del RESTful API con OpenAPI y Scalar, para que el equipo y el docente consulten y prueben cada endpoint sin leer el código.</td>
+<td>
+<strong>Escenario 1: Referencia interactiva</strong><br>
+Dado que el API está en ejecución<br>
+Cuando se abre /scalar<br>
+Entonces se muestran los endpoints sobre el documento /openapi/v1.json, con el esquema Bearer para probarlos con un token.<br>
+<p></p>
+<strong>Escenario 2: Controladores documentados</strong><br>
+Dado que se revisa un controlador<br>
+Cuando se consulta su documentación<br>
+Entonces tiene resúmenes, códigos de respuesta y ejemplos de petición.
+</td>
+<td>EP15 — Plataforma técnica de la Web Application</td>
+</tr>
+<tr>
+<td><strong>TS07</strong></td>
+<td>Implementar la persistencia con EF Core y MySQL</td>
+<td>Como Developer, quiero persistir los datos de StockIA en MySQL con Entity Framework Core y migraciones, para que la información del restaurante se conserve entre ejecuciones y exista un restaurante demo para las pruebas.</td>
+<td>
+<strong>Escenario 1: Migraciones al arrancar</strong><br>
+Dado que el API arranca contra una base de datos MySQL vacía<br>
+Cuando inicia<br>
+Entonces aplica las migraciones y crea las tablas.<br>
+<p></p>
+<strong>Escenario 2: Datos demo</strong><br>
+Dado que se activa la carga de datos de ejemplo<br>
+Cuando el API arranca<br>
+Entonces existe un restaurante demo con insumos, recetas, historial de ventas y las cuentas de Administrador y Empleado.
+</td>
+<td>EP15 — Plataforma técnica de la Web Application</td>
+</tr>
+<tr>
+<td><strong>TS08</strong></td>
+<td>Desplegar el RESTful API con integración continua</td>
+<td>Como Developer, quiero compilar, probar y desplegar el RESTful API de forma automatizada, para que cada integración llegue a un entorno público verificado y conectado con la Web Application.</td>
+<td>
+<strong>Escenario 1: Integración continua</strong><br>
+Dado que se envía un cambio al repositorio<br>
+Cuando corre el flujo ci.yml<br>
+Entonces compila, ejecuta las pruebas, verifica las migraciones y ejecuta el smoke test y la prueba E2E.<br>
+<p></p>
+<strong>Escenario 2: API desplegado</strong><br>
+Dado que el API se publica en Render con su base de datos MySQL<br>
+Cuando el equipo abre la URL pública<br>
+Entonces la Web Application, configurada con VITE_STOCKIA_API_URL, consume el API y este responde en /api/v1/health.
+</td>
+<td>EP15 — Plataforma técnica de la Web Application</td>
 </tr>
 <tr>
 <td><strong>TS09</strong></td>
@@ -1356,7 +1425,11 @@ En la siguiente sección se presenta el Impact Mapping elaborado a partir del us
 | 66 | **TS09** | Integrar Stripe como servicio externo de pagos del RESTful API | Como Developer, quiero integrar Stripe en el RESTful API detrás de los puertos de pago, para que los cobros y los cambios de plan dependan solo de eventos verificados de Stripe. | — |
 | 67 | **TS10** | Desplegar el RESTful API en Render con Scalar como referencia | Como Developer, quiero desplegar el RESTful API en Render desde GitHub Actions y documentar sus endpoints con Scalar, para que cada integración en main quede registrada como un despliegue verificado. | — |
 | 68 | **RNF17** | Términos y condiciones y política de privacidad | Como usuario, quiero conocer los términos y la política de privacidad y aceptarlos al registrarme, para saber cómo se usan mis datos. | — |
-<!-- VERIFICAR: Story Points de los ítems 62 a 68 (Sprint 4); el capítulo 5 solo los registra por tarea. -->
+| 69 | **TS05** | Estructurar el RESTful API en ASP.NET Core por Bounded Context | Como Developer, quiero organizar el RESTful API en ASP.NET Core por Bounded Context con las capas Domain, Application, Infrastructure e Interfaces y un kernel compartido, para que cada integrante implemente su contexto en su propia rama y los contextos solo se comuniquen mediante facades y eventos. | — |
+| 70 | **TS06** | Documentar el RESTful API con OpenAPI y Scalar | Como Developer, quiero documentar los endpoints del RESTful API con OpenAPI y Scalar, para que el equipo y el docente consulten y prueben cada endpoint sin leer el código. | — |
+| 71 | **TS07** | Implementar la persistencia con EF Core y MySQL | Como Developer, quiero persistir los datos de StockIA en MySQL con Entity Framework Core y migraciones, para que la información del restaurante se conserve entre ejecuciones y exista un restaurante demo para las pruebas. | — |
+| 72 | **TS08** | Desplegar el RESTful API con integración continua | Como Developer, quiero compilar, probar y desplegar el RESTful API de forma automatizada, para que cada integración llegue a un entorno público verificado y conectado con la Web Application. | — |
+<!-- VERIFICAR: Story Points de los ítems 62 a 72 (Sprints 3 y 4); el capítulo 5 solo los registra por tarea. -->
  
 </br>
 <p align="center">
