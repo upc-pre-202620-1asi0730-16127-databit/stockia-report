@@ -2169,7 +2169,47 @@ En el Sprint 4 se puede ejecutar el flujo completo desde la Landing Page hasta e
 
 #### **5.2.4.6. Services Documentation Evidence for Sprint Review**
 
-<!-- PONER AQUÍ: endpoints nuevos o modificados en el Sprint 4, en la misma tabla de 5.2.3.6 (endpoint, verbo, acceso, parámetros, response de muestra, US), con capturas de Scalar con datos de muestra y los commits de documentación. -->
+En el Sprint 4 se agregaron y modificaron los endpoints del contexto Subscription & Payments, documentados en OpenAPI y Scalar. Las rutas siguen la convención de 5.2.3.6: empiezan por `/api/v1`, usan kebab-case y, salvo las públicas, exigen `Authorization: Bearer {token}`.
+
+* **URL de Scalar:** https://stockia-platform-api.onrender.com/scalar/
+* **Documento OpenAPI:** https://stockia-platform-api.onrender.com/openapi/v1.json
+
+**Subscription & Payments (Martin) — US42, US43, US44, US45, TS09**
+
+| **Endpoint** | **Verbo** | **Acceso** | **Parámetros** | **Response de muestra** | **US** |
+| :--- | :---: | :---: | :--- | :--- | :---: |
+| `/api/v1/plans` | GET | Pública | — | `200 OK` con Essential (S/ 0), Starter (S/ 39 mensual, S/ 327.60 anual) y Professional (S/ 79 mensual, S/ 663.60 anual), cada uno con `features` y `entitlements` (`maxUsers`, `maxInventoryItems`, `maxRecipes`, `maxSalesPerMonth`, `maxForecastsPerMonth`, funciones y canales de alerta). | US43 |
+| `/api/v1/subscriptions/current` | GET | Administrador | — | `200 OK` con `planId`, `status` (`ACTIVE`, `PAST_DUE`, `CANCELED`, `INCOMPLETE`), `billingInterval`, estado de la tarjeta y cancelación pendiente. | US42, US45 |
+| `/api/v1/subscriptions/usage` | GET | Administrador | — | `200 OK` con `users`, `inventoryItems`, `recipes`, `salesThisMonth` y `forecastsThisMonth`, cada uno como `{ used, limit }`; `limit: null` significa sin tope. | US44 |
+| `/api/v1/subscriptions/checkout-sessions` | POST | Administrador | Body: `planId`, `billingInterval` (`MONTHLY` o `ANNUAL`) | `200 OK` con `{ url }` de Stripe Checkout para guardar la tarjeta o pagar el plan; `url: null` si el cambio se aplicó sin salir. Nunca activa un plan por sí sola; `503 PaymentGatewayNotConfigured` si faltan las claves de Stripe. | US42 |
+| `/api/v1/subscriptions/portal-session` | POST | Administrador | — | `200 OK` con la URL del portal de facturación de Stripe (cambiar la tarjeta o cancelar). | US42 |
+| `/api/v1/webhooks/stripe` | POST | Pública, con firma | Encabezado `Stripe-Signature`; eventos `checkout.session.completed`, `customer.subscription.*`, `invoice.paid`, `invoice.payment_failed` | `200 OK` si la firma es válida, y cada evento se aplica una sola vez; `400` si la firma no coincide. | TS09, US45 |
+
+**Respuestas nuevas en el resto de endpoints**
+
+| **Situación** | **Respuesta** | **US** |
+| :--- | :--- | :---: |
+| Suscripción `INCOMPLETE` (tarjeta sin confirmar) | `402 SubscriptionRequired` en todo menos identidad, perfil y suscripción. | US42 |
+| El plan no admite una cantidad más (insumos, platos, ventas del mes, usuarios, pronósticos) | `402 PlanLimitReached` con `details.requiredPlan`. | US43 |
+| El plan no incluye la función (recomendaciones, ahorro semanal) | `402 FeatureNotInPlan` con `details.requiredPlan`. | US43 |
+| Usuario que excede el plan después de bajar de plan | `403 AccountSuspended` al iniciar sesión y en cada petición. | US45 |
+
+<p align="center">
+  <img src="../assets/chapter-5/s4-services-scalar-overview.png" width="800" alt="Services Scalar Overview"/>
+  <br/><i>Services Scalar Overview</i>
+</p>
+
+<p align="center">
+  <img src="../assets/chapter-5/s4-services-scalar-subscriptions.png" width="800" alt="Subscriptions - Scalar"/>
+  <br/><i>Subscriptions - Scalar</i>
+</p>
+
+<p align="center">
+  <img src="../assets/chapter-5/s4-services-get-plans.png" width="800" alt="Get Plans - Scalar"/>
+  <br/><i>Get Plans - Scalar</i>
+</p>
+
+**Commits de documentación:** `63ee264` docs(readme): document Stripe billing, plan limits, deployment and the Git Flow (Alemarr2, 28/11/2026)
 
 #### **5.2.4.7. Software Deployment Evidence for Sprint Review**
 
