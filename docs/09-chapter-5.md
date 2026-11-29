@@ -2123,7 +2123,49 @@ En esta sección se presentan los avances de implementación del Sprint 4 median
 
 #### **5.2.4.5. Execution Evidence for Sprint Review**
 
-<!-- PONER AQUÍ: capturas de la ejecución de las funcionalidades del Sprint 4, cada una con un pie de imagen, y el enlace al video de ejecución (YouTube o Stream). Guardar en assets/chapter-5/ con el prefijo s4-exec- -->
+En el Sprint 4 se puede ejecutar el flujo completo desde la Landing Page hasta el pago en Stripe (modo de prueba, tarjeta `4242 4242 4242 4242`). Las capturas se toman en las versiones desplegadas y se guardan en `assets/chapter-5/` con el prefijo `s4-exec-`.
+
+| # | Captura | Archivo | Ítem |
+| :---: | :--- | :--- | :---: |
+| 1 | Home de la Landing Page en inglés con "Log in" y los call-to-action | `s4-exec-01-landing-cta.png` | TS04 |
+| 2 | Pricing de la Landing Page con los tres planes y sus botones | `s4-exec-02-landing-pricing.png` | TS04 |
+| 3 | Video About-the-Product incrustado en el Home | `s4-exec-03-landing-video.png` | US09 |
+| 4 | Stripe Checkout para guardar la tarjeta después del registro | `s4-exec-04-stripe-setup.png` | US42 |
+| 5 | Página de planes con intervalo mensual o anual y medidores de uso | `s4-exec-05-plans-usage.png` | US43, US44 |
+| 6 | Stripe Checkout pagando Starter con la tarjeta de prueba | `s4-exec-06-stripe-checkout.png` | US42 |
+| 7 | Plan activado al volver de Stripe | `s4-exec-07-plan-activated.png` | US42 |
+| 8 | Portal de facturación de Stripe | `s4-exec-08-billing-portal.png` | US42 |
+| 9 | Diálogo de mejora de plan al alcanzar un límite | `s4-exec-09-upgrade-dialog.png` | US43 |
+| 10 | Tarjeta de ahorro semanal bloqueada en Essential | `s4-exec-10-locked-savings.png` | US43 |
+| 11 | Inicio de sesión rechazado a un usuario suspendido | `s4-exec-11-suspended-user.png` | US45 |
+| 12 | Pagos de prueba en el panel de Stripe | `s4-exec-12-stripe-dashboard.png` | TS09 |
+| 13–20 | Antes y después de cada corrección heurística (P1 a P8) | `s4-exec-13…20-heuristic-pN.png` | US23, US25, US26, RNF14, RNF16 |
+| 21 | Páginas de términos y privacidad, y la casilla del registro | `s4-exec-21-terms.png` | RNF17 |
+
+<p align="center">
+  <img src="../assets/chapter-5/s4-exec-02-landing-pricing-ANTES-de-T-TS04-6.png" width="800" alt="Pricing de la Landing Page"/>
+  <br/><i>Pricing de la Landing Page</i>
+</p>
+
+<p align="center">
+  <img src="../assets/chapter-5/s4-exec-03b-landing-video-about-the-team.png" width="800" alt="Video About-The-Team en la Landing Page"/>
+  <br/><i>Video About-The-Team en la Landing Page</i>
+</p>
+
+<p align="center">
+  <img src="../assets/chapter-5/s4-exec-03-landing-video-about-the-product.png" width="800" alt="Video About-The-Product en la Landing Page"/>
+  <br/><i>Video About-The-Product en la Landing Page</i>
+</p>
+
+<p align="center">
+  <img src="../assets/chapter-5/s4-exec-01b-landing-banner-cta.png" width="800" alt="Banner CTA en la Landing Page"/>
+  <br/><i>Banner CTA en la Landing Page</i>
+</p>
+
+<p align="center">
+  <img src="../assets/chapter-5/s4-exec-01-landing-home-cta.png" width="800" alt="Home CTA en la Landing Page"/>
+  <br/><i>Home CTA en la Landing Page</i>
+</p>
 
 #### **5.2.4.6. Services Documentation Evidence for Sprint Review**
 
