@@ -44,4 +44,6 @@ También presenta la retrospectiva: las mejoras a partir del feedback recibido (
 
 *video about the team*
 
+[Ver video](https://upcedupe-my.sharepoint.com/:v:/g/personal/u20231h067_upc_edu_pe/IQBm7XsBLkRfR5SvqDdF99u4AdbW0kEE8HY4a4DRhlWPkTs?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=QLjjby)
+
 </div>
