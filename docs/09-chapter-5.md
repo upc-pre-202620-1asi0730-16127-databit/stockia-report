@@ -1926,11 +1926,200 @@ URL del tablero: https://laplaceho-22.atlassian.net/jira/software/projects/SCRUM
 
 #### **5.2.4.4. Development Evidence for Sprint Review**
 
-<!-- PONER AQUÍ: tabla de commits por repositorio (stockia-platform-api, stockia-webapp, stockia-website, stockia-report), con las columnas: Repository, Branch, Commit Id, Commit Message, Commit Body, Commit Date (copiar el formato de 5.2.3.4). Se obtiene con `git log --format` en cada repositorio. -->
+En esta sección se presentan los avances de implementación del Sprint 4 mediante los commits que los respaldan, relacionados con el ítem del Sprint Backlog 4 que implementan.
 
-| Repository | Branch | Commit Id | Commit Message | Commit Body | Commit Date |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| | | | | | |
+**Resumen de avances por producto**
+
+- **Web Services (`stockia-platform-api`):** el catálogo de planes pasa a Essential, Starter y Professional con límites, funciones y facturación anual (PR #16). Stripe reemplaza al pago simulado con Checkout, el portal de facturación, webhooks firmados e idempotentes y el bloqueo del acceso mientras no se confirme la tarjeta (PR #17). El ciclo de vida de la suscripción agrega el periodo de gracia de 7 días, la vuelta al plan gratuito con una tarea programada y la suspensión de los usuarios que exceden el plan (PR #18). El uso de cada límite se expone en `GET /subscriptions/usage` (PR #19) y el README documenta Stripe, los límites, el despliegue y el GitFlow (PR #20). Se integró en `main` con el PR #21.
+- **Web Application (`stockia-webapp`):** se implementó el pago de planes y el guardado de la tarjeta con Stripe, con elección de intervalo, confirmación al volver de Stripe, estado de la tarjeta, acceso al portal y redirección a Stripe después del registro (PR #33). También se implementó la segmentación por plan: diálogo de mejora cuando el plan bloquea una petición, medidores de uso, tarjeta bloqueada de ahorro semanal y aviso de usuario suspendido (PR #34). Se integró en `main` con el PR #35.
+- **Landing Page (`stockia-website`):** se enlazaron los call-to-action con `/auth/sign-up` y `/auth/sign-in`, el sitio inicia en inglés, se agregaron el logo y el favicon y se incrustaron los videos About-the-Product y About-the-Team (PR #10, #11 y #13, integrados en `main` con los PR #12 y #14).
+
+**Distribución del código por aspecto**
+
+| **Aspecto** | **Responsable** | **Repositorio y carpetas** | **Rama y Pull Request** | **Ítems del Sprint Backlog 4** |
+| :--- | :--- | :--- | :--- | :--- |
+| Planes y límites | Asmat Alminco, Martin Alejandro | `stockia-platform-api`: `SubscriptionPayments` y facades de `Iam`, `StockManagement`, `RecipesManagement`, `MlRecommendations`, `AnalyticsDashboard` | `feature/plan-entitlements` (PR #16) | US43 |
+| Pagos con Stripe | Asmat Alminco, Martin Alejandro | `stockia-platform-api`: `SubscriptionPayments` | `feature/stripe-payments` (PR #17) | US42, TS09 |
+| Ciclo de vida de la suscripción | Asmat Alminco, Martin Alejandro | `stockia-platform-api`: `SubscriptionPayments`, `Iam` | `feature/subscription-lifecycle` (PR #18) | US45 |
+| Uso de los límites | Asmat Alminco, Martin Alejandro | `stockia-platform-api`: `SubscriptionPayments` | `feature/subscription-usage` (PR #19) | US44 |
+| Documentación del API | Asmat Alminco, Martin Alejandro | `stockia-platform-api`: `README.md` | `docs/readme-stripe-git-flow` (PR #20) | TS09 |
+| Pagos y planes en la Web App | Asmat Alminco, Martin Alejandro | `stockia-webapp`: `subscription-payments`, `restaurant-registration`, `shared` | `feature/stripe-payments` (PR #33) | US42 |
+| Segmentación por plan en la Web App | Asmat Alminco, Martin Alejandro | `stockia-webapp`: `subscription-payments`, `analytics-dashboard`, `iam`, `shared` | `feature/plan-segmentation` (PR #34) | US43, US44, US45 |
+| Landing Page | Huaman Oscco, Aldo Jesus | `stockia-website`: las 4 páginas, `js/i18n.js`, `css/styles.css`, `assets/img` | `feature/webapp-links` (PR #10, #11 y #13) | TS04, US09 |
+| Despliegue en Render | Asmat Alminco, Martin Alejandro / Huaman Oscco, Aldo Jesus | `stockia-platform-api`: `.github/workflows` | `fix/render-deploy-scalar-docs` ([completar: PR al integrarse]) | TS10 |
+| Correcciones heurísticas y términos | Higa Kohatsu, Alonso Enrique / Ortiz Laura, Leyla Alisson / Tuesta Girón, Kiara Lucia / Huaman Oscco, Aldo Jesus | `stockia-webapp` y `stockia-website` | [completar: ramas y PR al integrarse] | US23, US25, US26, RNF14, RNF16, RNF17, TS04 |
+
+**Commits del Sprint 4**
+
+| **Repository** | **Branch** | **Commit Id** | **Commit Message** | **Commit Message Body** | **Committed on (Date)** |
+| :--- | :--- | :--- | :--- | :--- | :---: |
+| stockia-platform-api | feature/plan-entitlements | `ce74751` | feat(subscription-payments): add plan entitlements, annual billing and Stripe-only checkout | US43: límites y funciones por plan, facturación anual y cobro solo con Stripe (Alemarr2). | 26/11/2026 |
+| stockia-platform-api | feature/plan-entitlements | `e1cb2e0` | feat(subscription-payments): migrate plans 1-3 to Essential, Starter and Professional | US43: migración de los planes 1–3 a Essential, Starter y Professional (Alemarr2). | 26/11/2026 |
+| stockia-platform-api | feature/plan-entitlements | `1f436ce` | feat(subscription-payments): expose entitlement checks through the context facade | US43: verificación de límites expuesta en la facade del contexto (Alemarr2). | 26/11/2026 |
+| stockia-platform-api | feature/plan-entitlements | `7df776a` | feat(stock-management): enforce the supply limit of the restaurant plan | US43: tope de insumos del plan en Stock Management (Alemarr2). | 26/11/2026 |
+| stockia-platform-api | feature/plan-entitlements | `b153bbd` | feat(recipes-management): enforce the recipe and monthly sales limits of the plan | US43: topes de platos y de ventas mensuales en Recipes Management (Alemarr2). | 26/11/2026 |
+| stockia-platform-api | feature/plan-entitlements | `6581d3b` | feat(iam): enforce the team size limit of the plan on invitations | US43: tope de usuarios del plan al invitar al equipo (Alemarr2). | 26/11/2026 |
+| stockia-platform-api | feature/plan-entitlements | `1d9a033` | feat(ml-recommendations): enforce the forecast quota and recommendation features of the plan | US43: cuota de pronósticos y recomendaciones según el plan (Alemarr2). | 26/11/2026 |
+| stockia-platform-api | feature/plan-entitlements | `ef0ef03` | feat(analytics-dashboard): restrict weekly savings to plans with sustainability reports | US43: ahorro semanal solo en planes con reportes de sostenibilidad (Alemarr2). | 26/11/2026 |
+| stockia-platform-api | feature/plan-entitlements | `5dc0c3b` | chore(seeding): start the demo restaurant on the top plan | US43: restaurante demo en el plan Professional (Alemarr2). | 26/11/2026 |
+| stockia-platform-api | develop | `0ba85c2` | Merge pull request #16 from upc-pre-202620-1asi0730-16127-databit/feature/plan-entitlements | Integración de la rama en `develop` (PR #16) (Martin). | 26/11/2026 |
+| stockia-platform-api | feature/stripe-payments | `ea80a28` | feat(subscription-payments): track Stripe billing state, payment transactions and processed events | TS09: estado de facturación de Stripe, transacciones y eventos procesados (Alemarr2). | 26/11/2026 |
+| stockia-platform-api | feature/stripe-payments | `2185139` | feat(subscription-payments): migrate Stripe billing columns and tables | TS09: migración de columnas y tablas de facturación de Stripe (Alemarr2). | 26/11/2026 |
+| stockia-platform-api | feature/stripe-payments | `0f42eb0` | build: add the Stripe.net package | TS09: paquete Stripe.net (Alemarr2). | 26/11/2026 |
+| stockia-platform-api | feature/stripe-payments | `c275215` | feat(subscription-payments): replace the simulated payment with Stripe Checkout and billing portal sessions | US42: Stripe Checkout y portal de facturación en lugar del pago simulado (Alemarr2). | 26/11/2026 |
+| stockia-platform-api | feature/stripe-payments | `c1ea7e8` | feat(subscription-payments): apply verified Stripe webhooks once to start, change and end plans | TS09: webhooks de Stripe con firma verificada y aplicados una sola vez (Alemarr2). | 26/11/2026 |
+| stockia-platform-api | feature/stripe-payments | `f33728e` | feat(subscription-payments): block platform access until the card or payment is confirmed | US42: bloqueo de la plataforma hasta confirmar la tarjeta o el pago (Alemarr2). | 26/11/2026 |
+| stockia-platform-api | develop | `ff81552` | Merge pull request #17 from upc-pre-202620-1asi0730-16127-databit/feature/stripe-payments | Integración de la rama en `develop` (PR #17) (Martin). | 28/11/2026 |
+| stockia-platform-api | feature/subscription-lifecycle | `b69827a` | fix(subscription-payments): return from Stripe to the plans route of the web app | US42: retorno de Stripe a la ruta de planes de la Web App (Alemarr2). | 28/11/2026 |
+| stockia-platform-api | feature/subscription-lifecycle | `1c57bf9` | feat(subscription-payments): track the grace period after a failed payment | US45: periodo de gracia tras un pago fallido (Alemarr2). | 28/11/2026 |
+| stockia-platform-api | feature/subscription-lifecycle | `445c01e` | feat(subscription-payments): map the past-due date of the subscription | US45: mapeo de la fecha de pago vencido (Alemarr2). | 28/11/2026 |
+| stockia-platform-api | feature/subscription-lifecycle | `57beea3` | feat(subscription-payments): migrate the past-due date column | US45: migración de la columna de pago vencido (Alemarr2). | 28/11/2026 |
+| stockia-platform-api | feature/subscription-lifecycle | `fa32e02` | fix(subscription-payments): treat cancelling an ended Stripe subscription as done | US45: cancelar una suscripción ya terminada en Stripe se trata como hecho (Alemarr2). | 28/11/2026 |
+| stockia-platform-api | feature/subscription-lifecycle | `987198c` | feat(subscription-payments): list paid subscriptions with a pending end | US45: listado de suscripciones pagadas por terminar (Alemarr2). | 28/11/2026 |
+| stockia-platform-api | feature/subscription-lifecycle | `b07d2ee` | feat(subscription-payments): send expired paid plans back to the free plan | US45: vuelta al plan gratuito al vencer el plan pagado (Alemarr2). | 28/11/2026 |
+| stockia-platform-api | feature/subscription-lifecycle | `8def8c7` | feat(subscription-payments): review expired paid plans on a schedule | US45: revisión programada de planes vencidos (Alemarr2). | 28/11/2026 |
+| stockia-platform-api | feature/subscription-lifecycle | `4ec854d` | feat(subscription-payments): register the lifecycle service and job | US45: registro del servicio y del job del ciclo de vida (Alemarr2). | 28/11/2026 |
+| stockia-platform-api | feature/subscription-lifecycle | `3e7c093` | feat(subscription-payments): apply the free plan limits once the paid time is over | US45: límites del plan gratuito al terminar el tiempo pagado (Alemarr2). | 28/11/2026 |
+| stockia-platform-api | feature/subscription-lifecycle | `255e659` | feat(iam): suspend the users a plan no longer allows | US45: suspensión de los usuarios que el plan ya no permite (Alemarr2). | 28/11/2026 |
+| stockia-platform-api | feature/subscription-lifecycle | `920e322` | feat(iam): refuse sign-in to suspended users | US45: inicio de sesión rechazado a usuarios suspendidos (Alemarr2). | 28/11/2026 |
+| stockia-platform-api | feature/subscription-lifecycle | `28e7eba` | feat(iam): refuse every request of a suspended user | US45: toda petición de un usuario suspendido se rechaza (Alemarr2). | 28/11/2026 |
+| stockia-platform-api | feature/subscription-lifecycle | `7ddcef0` | feat(iam): register the team seat filter | US45: registro del filtro de asientos del equipo (Alemarr2). | 28/11/2026 |
+| stockia-platform-api | feature/subscription-usage | `cb92834` | feat(iam): expose the user count to other bounded contexts | US44: conteo de usuarios expuesto a otros contextos (IAM) (Alemarr2). | 28/11/2026 |
+| stockia-platform-api | feature/subscription-usage | `77d6e1d` | feat(stock-management): expose the supply count to other bounded contexts | US44: conteo de insumos expuesto a otros contextos (Alemarr2). | 28/11/2026 |
+| stockia-platform-api | feature/subscription-usage | `f1c2d97` | feat(recipes-management): expose the dish and monthly sale counts to other bounded contexts | US44: conteo de platos y ventas del mes expuesto a otros contextos (Alemarr2). | 28/11/2026 |
+| stockia-platform-api | feature/subscription-usage | `9a75b1b` | feat(ml-recommendations): expose the monthly forecast count to other bounded contexts | US44: conteo de pronósticos del mes expuesto a otros contextos (Alemarr2). | 28/11/2026 |
+| stockia-platform-api | feature/subscription-usage | `e92ed90` | feat(subscription-payments): model the use of the plan limits | US44: modelo del uso de los límites del plan (Alemarr2). | 28/11/2026 |
+| stockia-platform-api | feature/subscription-usage | `5e922dd` | feat(subscription-payments): count what the restaurant used of each plan limit | US44: cálculo de lo usado de cada límite (Alemarr2). | 28/11/2026 |
+| stockia-platform-api | feature/subscription-usage | `ddbb952` | feat(subscription-payments): add GET /subscriptions/usage | US44: endpoint GET /subscriptions/usage (Alemarr2). | 28/11/2026 |
+| stockia-platform-api | feature/subscription-usage | `5a5e1f3` | feat(subscription-payments): register the usage query service | US44: registro del servicio de consulta de uso (Alemarr2). | 28/11/2026 |
+| stockia-platform-api | develop | `c05436f` | Merge pull request #18 from upc-pre-202620-1asi0730-16127-databit/feature/subscription-lifecycle | Integración de la rama en `develop` (PR #18) (Martin). | 28/11/2026 |
+| stockia-platform-api | develop | `4e74d44` | Merge pull request #19 from upc-pre-202620-1asi0730-16127-databit/feature/subscription-usage | Integración de la rama en `develop` (PR #19) (Martin). | 28/11/2026 |
+| stockia-platform-api | docs/readme-stripe-git-flow | `63ee264` | docs(readme): document Stripe billing, plan limits, deployment and the Git Flow | TS09: README: facturación con Stripe, límites, despliegue y GitFlow (Alemarr2). | 28/11/2026 |
+| stockia-platform-api | develop | `c0b1086` | Merge pull request #20 from upc-pre-202620-1asi0730-16127-databit/docs/readme-stripe-git-flow | Integración de la rama en `develop` (PR #20) (Martin). | 28/11/2026 |
+| stockia-platform-api | main | `8fce938` | Merge pull request #21 from upc-pre-202620-1asi0730-16127-databit/develop | Integración de la rama en `main` (PR #21) (AlonsoHiga). | 28/11/2026 |
+| stockia-webapp | feature/stripe-payments | `04418cb` | feat(subscription-payments): model the incomplete status, billing interval and card state of a subscription | US42: estado INCOMPLETE, intervalo de cobro y estado de la tarjeta en la suscripción (Alemarr2). | 28/11/2026 |
+| stockia-webapp | feature/stripe-payments | `8e59bbd` | feat(subscription-payments): add the annual price and the billing interval price to the plan | US42: precio anual e intervalo de cobro en el plan (Alemarr2). | 28/11/2026 |
+| stockia-webapp | feature/stripe-payments | `1445bc9` | feat(subscription-payments): create Stripe checkout and billing portal sessions from the API adapter | US42: sesiones de Checkout y del portal desde el adaptador del API (Alemarr2). | 28/11/2026 |
+| stockia-webapp | feature/stripe-payments | `57620b7` | feat(subscription-payments): map the billing interval and the card state of the subscription resource | US42: mapeo del intervalo y del estado de la tarjeta (Alemarr2). | 28/11/2026 |
+| stockia-webapp | feature/stripe-payments | `239badb` | feat(subscription-payments): send the user to Stripe to pay a plan or save the card and wait for its confirmation | US42: redirección a Stripe para pagar o guardar la tarjeta (Alemarr2). | 28/11/2026 |
+| stockia-webapp | feature/stripe-payments | `b25392b` | feat(subscription-payments): remember the plan left to pay and confirm it when Stripe sends the user back | US42: recordar el plan pendiente y confirmarlo al volver de Stripe (Alemarr2). | 28/11/2026 |
+| stockia-webapp | feature/stripe-payments | `e4f4e41` | feat(subscription-payments): choose the billing interval and pay a plan or save the card with Stripe in the plans page | US42: elegir intervalo y pagar o guardar la tarjeta en la página de planes (Alemarr2). | 28/11/2026 |
+| stockia-webapp | feature/stripe-payments | `7065c5a` | feat(i18n): describe the Stripe payment, the billing interval and its errors in the plans texts | US42: textos del pago con Stripe, intervalo y errores (Alemarr2). | 28/11/2026 |
+| stockia-webapp | feature/stripe-payments | `5543959` | feat(subscription-payments): confirm the plan when Stripe sends the user back to the plans page | US42: confirmación del plan al volver de Stripe (Alemarr2). | 28/11/2026 |
+| stockia-webapp | feature/stripe-payments | `e2ad3be` | feat(i18n): add the texts of the return from Stripe | US42: textos del retorno de Stripe (Alemarr2). | 28/11/2026 |
+| stockia-webapp | feature/stripe-payments | `bc4fe0c` | feat(subscription-payments): show the card state in the subscription card and open the Stripe billing portal | US42: estado de la tarjeta y acceso al portal de facturación (Alemarr2). | 28/11/2026 |
+| stockia-webapp | feature/stripe-payments | `f4f9f44` | feat(i18n): add the texts of the card state and the billing portal | US42: textos del estado de la tarjeta y del portal (Alemarr2). | 28/11/2026 |
+| stockia-webapp | feature/stripe-payments | `4d57be6` | feat(shared): raise an event when the API requires the card or payment of the subscription | US42: evento cuando el API exige la tarjeta o el pago (Alemarr2). | 28/11/2026 |
+| stockia-webapp | feature/stripe-payments | `cb02d86` | feat(subscription-payments): send the Administrator to Stripe to save the card when the API locks the platform | US42: envío del Administrador a Stripe cuando el API bloquea la plataforma (Alemarr2). | 28/11/2026 |
+| stockia-webapp | feature/stripe-payments | `6d2742f` | feat(i18n): add the texts of the card required notice | US42: textos del aviso de tarjeta requerida (Alemarr2). | 28/11/2026 |
+| stockia-webapp | feature/stripe-payments | `f91681a` | feat(restaurant-registration): go to Stripe to save the card right after registering | US42: paso a Stripe para guardar la tarjeta justo después del registro (Alemarr2). | 28/11/2026 |
+| stockia-webapp | feature/stripe-payments | `bfecdb5` | fix(i18n): stop promising that the Essential plan needs no card | US42: se retira la promesa de que Essential no pide tarjeta (Alemarr2). | 28/11/2026 |
+| stockia-webapp | feature/stripe-payments | `ff53227` | fix(subscription-payments): tell an Employee once that the card is pending instead of once per request | US42: aviso único al Empleado de que la tarjeta está pendiente (Alemarr2). | 28/11/2026 |
+| stockia-webapp | feature/stripe-payments | `4437964` | chore: update default api url for easy implementation. | TS10: comentario con la URL local del API en .env.development (Alemarr2). | 28/11/2026 |
+| stockia-webapp | develop | `29c7a3b` | Merge pull request #33 from upc-pre-202620-1asi0730-16127-databit/feature/stripe-payments | Integración de la rama en `develop` (PR #33) (Martin). | 28/11/2026 |
+| stockia-webapp | feature/plan-segmentation | `a299d38` | feat(subscription-payments): model the limits and capabilities of a plan | US43: modelo de límites y funciones del plan (Alemarr2). | 28/11/2026 |
+| stockia-webapp | feature/plan-segmentation | `b4534bc` | feat(subscription-payments): model the use of the plan limits | US44: modelo del uso de los límites (Alemarr2). | 28/11/2026 |
+| stockia-webapp | feature/plan-segmentation | `612918d` | feat(subscription-payments): read the use of the plan limits from the API | US44: lectura del uso desde el API (Alemarr2). | 28/11/2026 |
+| stockia-webapp | feature/plan-segmentation | `bd7d780` | feat(subscription-payments): map the plan entitlements and the usage | US44: mapeo de límites y uso (Alemarr2). | 28/11/2026 |
+| stockia-webapp | feature/plan-segmentation | `c685ea7` | feat(subscription-payments): load the use of the plan limits in the store | US44: carga del uso en el store (Alemarr2). | 28/11/2026 |
+| stockia-webapp | feature/plan-segmentation | `a7c229d` | feat(shared): raise an event when the plan does not allow a request | US43: evento cuando el plan no permite una petición (Alemarr2). | 28/11/2026 |
+| stockia-webapp | feature/plan-segmentation | `de43f7c` | feat(shared): let a GET on a sub-path take request options | US43: GET con opciones en sub-rutas (shared) (Alemarr2). | 28/11/2026 |
+| stockia-webapp | feature/plan-segmentation | `d275ccb` | feat(subscription-payments): explain a plan block with an upgrade dialog | US43: diálogo de mejora de plan ante un bloqueo (Alemarr2). | 28/11/2026 |
+| stockia-webapp | feature/plan-segmentation | `d8a9120` | feat(subscription-payments): open the upgrade dialog when the plan blocks a request | US43: apertura del diálogo cuando el plan bloquea una petición (Alemarr2). | 28/11/2026 |
+| stockia-webapp | feature/plan-segmentation | `a24a0b4` | feat(i18n): add the plan upgrade dialog texts | US43: textos del diálogo de mejora de plan (Alemarr2). | 28/11/2026 |
+| stockia-webapp | feature/plan-segmentation | `51d71d0` | fix(i18n): word the unavailable feature notice without articles | US43: redacción del aviso de función no disponible (Alemarr2). | 28/11/2026 |
+| stockia-webapp | feature/plan-segmentation | `479fb09` | feat(subscription-payments): show the use of each plan limit in meters | US44: medidores de uso de cada límite (Alemarr2). | 28/11/2026 |
+| stockia-webapp | feature/plan-segmentation | `b321a74` | feat(subscription-payments): show the usage meters on the plans page | US44: medidores en la página de planes (Alemarr2). | 28/11/2026 |
+| stockia-webapp | feature/plan-segmentation | `7d29928` | feat(i18n): add the usage meter texts | US44: textos de los medidores de uso (Alemarr2). | 28/11/2026 |
+| stockia-webapp | feature/plan-segmentation | `e422588` | feat(analytics-dashboard): ask for the weekly savings without the upgrade dialog | US43: consulta del ahorro semanal sin diálogo de mejora (Alemarr2). | 28/11/2026 |
+| stockia-webapp | feature/plan-segmentation | `8fdf2e1` | feat(analytics-dashboard): remember when the plan locks the weekly savings | US43: registro de que el plan bloquea el ahorro semanal (Alemarr2). | 28/11/2026 |
+| stockia-webapp | feature/plan-segmentation | `da45572` | feat(analytics-dashboard): add the locked weekly savings card | US43: tarjeta bloqueada de ahorro semanal (Alemarr2). | 28/11/2026 |
+| stockia-webapp | feature/plan-segmentation | `6458f82` | feat(analytics-dashboard): show the locked card when the plan has no weekly savings | US43: tarjeta bloqueada cuando el plan no incluye ahorro semanal (Alemarr2). | 28/11/2026 |
+| stockia-webapp | feature/plan-segmentation | `905a0f4` | feat(iam): explain a sign-in refused because the plan has fewer users | US45: aviso de inicio de sesión rechazado por usuarios del plan (Alemarr2). | 28/11/2026 |
+| stockia-webapp | feature/plan-segmentation | `fcde1bf` | feat(i18n): add the locked savings and suspended account texts | US45: textos de ahorro bloqueado y cuenta suspendida (Alemarr2). | 28/11/2026 |
+| stockia-webapp | develop | `97d1cbf` | Merge pull request #34 from upc-pre-202620-1asi0730-16127-databit/feature/plan-segmentation | Integración de la rama en `develop` (PR #34) (Martin). | 28/11/2026 |
+| stockia-webapp | main | `0d6a004` | Merge pull request #35 from upc-pre-202620-1asi0730-16127-databit/develop | Integración de la rama en `main` (PR #35) (AlonsoHiga). | 28/11/2026 |
+| stockia-website | feature/webapp-links | `89bb0de` | feat(home): link the hero and cta buttons to the web app | TS04: enlace del hero y del banner a la Web App (index) (Jesus). | 26/11/2026 |
+| stockia-website | feature/webapp-links | `d377e9e` | feat(features): add sign-in and sign-up links to the web app | TS04: enlaces de inicio de sesión y registro (features) (Jesus). | 26/11/2026 |
+| stockia-website | feature/webapp-links | `b64c04b` | feat(pricing): add plan buttons that open the web app sign-up | TS04: botones de planes hacia el registro de la Web App (Jesus). | 26/11/2026 |
+| stockia-website | feature/webapp-links | `3e1fb55` | feat(about): add sign-in and sign-up links to the web app | TS04: enlaces de inicio de sesión y registro (about) (Jesus). | 26/11/2026 |
+| stockia-website | feature/webapp-links | `db5fcf5` | feat(i18n): use english by default and add plan sign-in texts | TS04: inglés por defecto y textos de inicio de sesión de planes (Jesus). | 26/11/2026 |
+| stockia-website | feature/webapp-links | `464fbca` | style(navbar): hide the demo button on small screens | TS04: botón de demo oculto en pantallas pequeñas (Jesus). | 26/11/2026 |
+| stockia-website | feature/webapp-links | `58bd9bb` | feat(home): link the hero and cta buttons to the web app | TS04: enlace del hero y del banner a la Web App (index) (Jesus). | 26/11/2026 |
+| stockia-website | feature/webapp-links | `2ee7a2b` | feat(features): add sign-in and sign-up links to the web app | TS04: enlaces de inicio de sesión y registro (features) (Jesus). | 26/11/2026 |
+| stockia-website | feature/webapp-links | `57d4f0e` | feat(pricing): add plan buttons that open the web app sign-up | TS04: botones de planes hacia el registro de la Web App (Jesus). | 26/11/2026 |
+| stockia-website | feature/webapp-links | `7387ae9` | feat(about): add sign-in and sign-up links to the web app | TS04: enlaces de inicio de sesión y registro (about) (Jesus). | 26/11/2026 |
+| stockia-website | feature/webapp-links | `b5b09bd` | feat(i18n): use english by default and add plan sign-in texts | TS04: inglés por defecto y textos de inicio de sesión de planes (Jesus). | 26/11/2026 |
+| stockia-website | feature/webapp-links | `9784b9d` | style(navbar): hide the demo button on small screens | TS04: botón de demo oculto en pantallas pequeñas (Jesus). | 26/11/2026 |
+| stockia-website | feature/webapp-links | `a185c86` | feat(assets): add the company logo | TS04: logo de la empresa y favicon (Jesus). | 26/11/2026 |
+| stockia-website | feature/webapp-links | `d188485` | feat(features): update links | TS04: ajuste de enlaces (features) (Jesus). | 26/11/2026 |
+| stockia-website | feature/webapp-links | `b4f752c` | feat(home): embed the about the product video | US09: video About-the-Product incrustado (Home) (Jesus). | 26/11/2026 |
+| stockia-website | feature/webapp-links | `33b1bcf` | feat(about): embed the about the team video | US09: video About-the-Team incrustado (Nosotros) (Jesus). | 26/11/2026 |
+| stockia-website | develop | `0fb853d` | Merge pull request #10 from upc-pre-202620-1asi0730-16127-databit/feature/webapp-links | Integración de la rama en `develop` (PR #10) (Aldo_Jesus). | 26/11/2026 |
+| stockia-website | feature/webapp-links | `486aa28` | feat(about): update section | US09: ajuste de la sección del video del equipo (Jesus). | 26/11/2026 |
+| stockia-website | develop | `b405a8d` | Merge pull request #11 from upc-pre-202620-1asi0730-16127-databit/feature/webapp-links | Integración de la rama en `develop` (PR #11) (Aldo_Jesus). | 26/11/2026 |
+| stockia-website | main | `f1ec621` | Merge pull request #12 from upc-pre-202620-1asi0730-16127-databit/develop | Integración de la rama en `main` (PR #12) (Aldo_Jesus). | 26/11/2026 |
+| stockia-website | feature/webapp-links | `9fcee94` | fix(about): embed the about the team video from youtube | US09: video About-the-Team desde YouTube (Jesus). | 27/11/2026 |
+| stockia-website | feature/webapp-links | `27683cb` | fix(home): embed the about the product video from youtube | US09: video About-the-Product desde YouTube (Jesus). | 27/11/2026 |
+| stockia-website | develop | `dc4b65e` | Merge pull request #13 from upc-pre-202620-1asi0730-16127-databit/feature/webapp-links | Integración de la rama en `develop` (PR #13) (Aldo_Jesus). | 27/11/2026 |
+| stockia-website | main | `53e2ea4` | Merge pull request #14 from upc-pre-202620-1asi0730-16127-databit/develop | Integración de la rama en `main` (PR #14) (Aldo_Jesus). | 27/11/2026 |
+| stockia-report | feature/format-front-matter | `2a44292` | docs(cover): align cover with final project statement | Informe: portada (Alemarr2). | 23/11/2026 |
+| stockia-report | feature/format-front-matter | `9defdee` | docs(logs): add TB2 row to report version log | Informe: registro de versiones (Alemarr2). | 23/11/2026 |
+| stockia-report | feature/format-front-matter | `62eab97` | docs(insights): add repository url and AV2 and TB2 sections | Informe: Student Outcome e insights (Alemarr2). | 23/11/2026 |
+| stockia-report | feature/format-front-matter | `06e86b3` | docs(outcome): add intro, fix name, terminology and empty placeholders | Informe: Student Outcome (Alemarr2). | 23/11/2026 |
+| stockia-report | feature/format-front-matter | `3f73553` | docs(bibliography): add cited and process references in APA | Informe: bibliografía (Alemarr2). | 23/11/2026 |
+| stockia-report | feature/format-front-matter | `402ed68` | docs(annexes): organize annexes by letter and add presentation videos section | Informe: anexos (Alemarr2). | 23/11/2026 |
+| stockia-report | feature/format-chapter-1 | `be2a21b` | docs(chapter-1): fix canvas html and align in-text citation | Informe: Capítulo I (Alemarr2). | 23/11/2026 |
+| stockia-report | develop | `e6e670f` | Merge pull request #22 from upc-pre-202620-1asi0730-16127-databit/feature/format-front-matter | Integración de la rama en `develop` (PR #22) (Martin). | 23/11/2026 |
+| stockia-report | develop | `86d9a85` | Merge pull request #23 from upc-pre-202620-1asi0730-16127-databit/feature/format-chapter-1 | Integración de la rama en `develop` (PR #23) (Martin). | 23/11/2026 |
+| stockia-report | bugfix/format-chapters-4-5 | `8a9489f` | fix(chapters): correct format errors in chapters 4 and 5 | Informe: Capítulos IV y V (Alemarr2). | 23/11/2026 |
+| stockia-report | develop | `5252947` | Merge pull request #24 from upc-pre-202620-1asi0730-16127-databit/bugfix/format-chapters-4-5 | Integración de la rama en `develop` (PR #24) (Martin). | 23/11/2026 |
+| stockia-report | bugfix/report-small-fixes | `f1a8c50` | fix(chapter-5): correct image paths, alt text, typos and landing production branch | Informe: Capítulo V (Alemarr2). | 23/11/2026 |
+| stockia-report | bugfix/report-small-fixes | `d4e8648` | fix(chapter-5): remove stale image comments and fix stock table separator | Informe: Capítulo V (Alemarr2). | 23/11/2026 |
+| stockia-report | bugfix/report-small-fixes | `ba50124` | fix(chapter-5): remove unclosed outer table and fix interview numbering | Informe: Capítulo V (Alemarr2). | 23/11/2026 |
+| stockia-report | develop | `c9b998a` | Merge pull request #25 from upc-pre-202620-1asi0730-16127-databit/bugfix/report-small-fixes | Integración de la rama en `develop` (PR #25) (Martin). | 23/11/2026 |
+| stockia-report | feature/chapter-5-configuration-and-sprint-3 | `82c8879` | docs(chapter-5): expand development environment tools in 5.1.1 | Informe: Capítulo V (Alemarr2). | 23/11/2026 |
+| stockia-report | feature/chapter-5-configuration-and-sprint-3 | `bc73df8` | docs(chapter-5): keep the rd extension in the tools list | Informe: Capítulo V (Alemarr2). | 23/11/2026 |
+| stockia-report | feature/chapter-5-configuration-and-sprint-3 | `6e1859e` | docs(chapter-5): add gitflow and versioning evidence per repository | Informe: Capítulo V (Alemarr2). | 23/11/2026 |
+| stockia-report | feature/chapter-5-configuration-and-sprint-3 | `200e241` | docs(chapter-5): reword pull request evidence sentence | Informe: Capítulo V (Alemarr2). | 23/11/2026 |
+| stockia-report | feature/chapter-5-configuration-and-sprint-3 | `509aa0a` | docs(chapter-5): cite style guides with urls and clarify openapi tooling | Informe: Capítulo V (Alemarr2). | 23/11/2026 |
+| stockia-report | feature/chapter-5-configuration-and-sprint-3 | `e329c10` | docs(chapter-5): document real api, webapp and ci deployment in 5.1.4 | Informe: Capítulo V (Alemarr2). | 23/11/2026 |
+| stockia-report | feature/chapter-5-configuration-and-sprint-3 | `ddce237` | docs(chapter-5): align sprint 3 deployment evidence and mark missing screenshots | Informe: Capítulo V (Alemarr2). | 23/11/2026 |
+| stockia-report | feature/chapter-5-configuration-and-sprint-3 | `d98544a` | Merge branch 'develop' into feature/chapter-5-configuration-and-sprint-3 | Integración (PR #26) (Martin). | 23/11/2026 |
+| stockia-report | develop | `118d09c` | Merge pull request #26 from upc-pre-202620-1asi0730-16127-databit/feature/chapter-5-configuration-and-sprint-3 | Integración de la rama en `develop` (PR #26) (Martin). | 23/11/2026 |
+| stockia-report | feature/chapter-5-validation-and-videos | `f05fc84` | docs(chapter-5): add about-the-product video section template | Informe: Capítulo V (Alemarr2). | 23/11/2026 |
+| stockia-report | feature/chapter-5-validation-and-videos | `fd48d42` | docs(chapter-5): add interview design by segment with user flows | Informe: Capítulo V (Alemarr2). | 23/11/2026 |
+| stockia-report | feature/chapter-5-validation-and-videos | `83e250b` | docs(chapter-5): mark missing analysis for interview 2 | Informe: Capítulo V (Alemarr2). | 23/11/2026 |
+| stockia-report | feature/chapter-5-validation-and-videos | `2c93457` | docs(chapter-5): add consolidated validation video template | Informe: Capítulo V (Alemarr2). | 23/11/2026 |
+| stockia-report | feature/chapter-5-validation-and-videos | `59b625a` | docs(chapter-5): complete heuristic evaluation header and mark pending items | Informe: Capítulo V (Alemarr2). | 23/11/2026 |
+| stockia-report | feature/chapter-5-validation-and-videos | `81e023b` | fix: change docs description for validation video. | Informe: Capítulo V (Alemarr2). | 23/11/2026 |
+| stockia-report | feature/chapter-5-validation-and-videos | `31af4d6` | fix: update about the product's section view. | Informe: Capítulo V (Alemarr2). | 23/11/2026 |
+| stockia-report | feature/chapter-5-validation-and-videos | `75d5552` | fix(docs): complete docs's notes on chapter's 5 section. | Informe: Capítulo V (Alemarr2). | 23/11/2026 |
+| stockia-report | develop | `3a0b383` | Merge pull request #27 from upc-pre-202620-1asi0730-16127-databit/feature/chapter-5-validation-and-videos | Integración de la rama en `develop` (PR #27) (Martin). | 23/11/2026 |
+| stockia-report | feature/chapter-5-sprint-4 | `a15dd19` | docs(chapter-5): add sprint 4 section template | Informe: Capítulo V (Alemarr2). | 23/11/2026 |
+| stockia-report | feature/chapter-5-sprint-4 | `860a193` | docs(readme): extend table of contents to sprints 2, 3 and 4 and fix chapter 5 anchors | Informe: índice del informe (Alemarr2). | 23/11/2026 |
+| stockia-report | feature/chapter-5-sprint-4 | `ad7f181` | docs(readme): use statement titles for sections 5.1 and 5.4 | Informe: índice del informe (Alemarr2). | 23/11/2026 |
+| stockia-report | develop | `76978ee` | Merge pull request #28 from upc-pre-202620-1asi0730-16127-databit/feature/chapter-5-sprint-4 | Integración de la rama en `develop` (PR #28) (Martin). | 23/11/2026 |
+| stockia-report | feature/plans-essential-starter-professional | `bd14137` | docs(plans): rename plans to Essential, Starter and Professional | Informe: planes (Cap. III y V) (Alemarr2). | 26/11/2026 |
+| stockia-report | feature/plans-essential-starter-professional | `efa935b` | docs(payments): use Stripe as the only payment gateway | Informe: pagos con Stripe (Cap. III y V) (Alemarr2). | 26/11/2026 |
+| stockia-report | develop | `725a207` | Merge pull request #29 from upc-pre-202620-1asi0730-16127-databit/feature/plans-essential-starter-professional | Integración de la rama en `develop` (PR #29) (Martin). | 26/11/2026 |
+| stockia-report | feature/chapter-5 | `f2a85bd` | feat(chapter-5): add about the product video section | Informe: Capítulo V (Leylaa-O). | 28/11/2026 |
+| stockia-report | feature/chapter-5 | `878de94` | feat(chapter-5): add about the product video section | Informe: Capítulo V (Leylaa-O). | 28/11/2026 |
+| stockia-report | feature/chapter-5 | `e41870c` | feat(chapter-5): update about the product video section | Informe: Capítulo V (Leylaa-O). | 28/11/2026 |
+| stockia-report | feature/chapter-5 | `80250a6` | feat(chapter-5): update about the product video section | Informe: Capítulo V (Leylaa-O). | 28/11/2026 |
+| stockia-report | develop | `dd4e462` | Merge pull request #30 from upc-pre-202620-1asi0730-16127-databit/feature/chapter-5 | Integración de la rama en `develop` (PR #30) (Leyla Ortiz). | 28/11/2026 |
+| stockia-report | feature/chapter-5 | `e142e56` | feat(conclusions): add about the team image | Informe: Conclusiones (Leylaa-O). | 28/11/2026 |
+| stockia-report | feature/chapter-5 | `48dd314` | feat(conclusions): add about the team section | Informe: Conclusiones (Leylaa-O). | 28/11/2026 |
+| stockia-report | develop | `87b331f` | Merge pull request #31 from upc-pre-202620-1asi0730-16127-databit/feature/chapter-5 | Integración de la rama en `develop` (PR #31) (Leyla Ortiz). | 28/11/2026 |
+| stockia-report | feature/chapter-1 | `b2e7778` | docs(chapter-1): add Alonso's final student outcome | Informe: Capítulo I (AlonsoHiga). | 28/11/2026 |
+| stockia-report | feature/chapter-1 | `d087260` | docs(chapter-1): add Alonso's final student outcome | Informe: Capítulo I (AlonsoHiga). | 28/11/2026 |
+| stockia-report | feature/chapter-1 | `2fb79c1` | feat(content): update table of content | Informe: índice (Leylaa-O). | 28/11/2026 |
+| stockia-report | feature/chapter-1 | `ef6085b` | feat(outcome): update outcome | Informe: Student Outcome (Leylaa-O). | 28/11/2026 |
+| stockia-report | feature/chapter-1 | `38302c7` | feat(outcome): update outcome | Informe: Student Outcome (Leylaa-O). | 28/11/2026 |
+| stockia-report | feature/chapter-1 | `64c7ad8` | docs(cover): align cover with final project statement | Informe: portada (Leylaa-O). | 28/11/2026 |
+| stockia-report | feature/chapter-1 | `53f0df5` | docs(logs): add TB2 row to report version log | Informe: registro de versiones (Leylaa-O). | 28/11/2026 |
+| stockia-report | feature/chapter-1 | `8520de5` | docs(insights): add repository url and AV2 and TB2 sections | Informe: Student Outcome e insights (Leylaa-O). | 28/11/2026 |
+| stockia-report | feature/chapter-1 | `574d28a` | docs: update TB2 outcome section Kiara | Informe: informe (kitu05g). | 29/11/2026 |
 
 #### **5.2.4.5. Execution Evidence for Sprint Review**
 
