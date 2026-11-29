@@ -1871,14 +1871,14 @@ En esta sección se presenta la **Leadership-and-Collaboration Matrix (LACX)** d
 
 #### **5.2.4.3. Sprint Backlog 4**
 
-**Periodo:** <!-- PONER AQUÍ: dd/mm/2026 – dd/mm/2026 -->
-**Objetivo del Sprint:** <!-- PONER AQUÍ: el Sprint Goal en una línea -->
+**Periodo:** 14/11/2026 – 04/12/2026
+**Objetivo del Sprint:** Reemplazar el pago simulado por Stripe, segmentar StockIA por plan con límites, uso y ciclo de vida de la suscripción, corregir los hallazgos de la evaluación heurística y publicar las versiones finales enlazadas de la Landing Page, la Web Application y el RESTful API.
 
-<!-- PONER AQUÍ: captura del tablero de Jira del Sprint 4 (assets/chapter-5/s4-jira-sprint4.png) y el URL público del tablero -->
+<p align="center">
+  <img src="../assets/chapter-5/s4-jira-sprint4.png" width="800" alt="Tablero del Sprint 4 en Jira"/>
+  <br/><i>Tablero del Sprint 4 en Jira</i>
+</p>
 
-| **User Story Id** | **Título de la Historia** | **Task Id** | **Título de la Tarea** | **Descripción de la Tarea** | **Est. (Hrs)** | **Asignado** | **Status** |
-| :--- | :--- | :--- | :--- | :--- | :---: | :--- | :---: |
-| <!-- PONER AQUÍ: US --> | | <!-- T-USxx-1 --> | | | | | |
 
 #### **5.2.4.4. Development Evidence for Sprint Review**
 
