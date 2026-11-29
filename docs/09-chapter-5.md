@@ -2245,7 +2245,61 @@ En el Sprint 4 se agregaron y modificaron los endpoints del contexto Subscriptio
 
 #### **5.2.4.8. Team Collaboration Insights during Sprint**
 
-<!-- PONER AQUÍ: dinámica de trabajo del Sprint 4 y capturas de GitHub Insights → Contributors y Network de los tres repositorios (stockia-platform-api, stockia-webapp y stockia-website), donde se vea la participación de todos los integrantes. -->
+**Dinámica de trabajo**
+
+Durante el Sprint 4 el equipo trabajó en cuatro frentes: pagos y planes en el API y la Web Application, la versión final de la Landing Page, las correcciones de la evaluación heurística y el informe final con sus videos. Se mantuvo GitFlow en los cuatro repositorios: una rama `feature/*` por tema desde `develop`, integración por Pull Request y paso a `main` para publicar.
+
+**Analíticos de colaboración (14/11/2026 – 28/11/2026, commits sin merges)**
+
+| **Integrante** | **stockia-platform-api** | **stockia-webapp** | **stockia-website** | **stockia-report** | **Total** |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| Higa Kohatsu, Alonso Enrique | 0 | 0 | 0 | 2 | 2 |
+| Asmat Alminco, Martin Alejandro | 38 | 39 | 0 | 31 | 108 |
+| Huaman Oscco, Aldo Jesus | 0 | 0 | 19 | 0 | 19 |
+| Ortiz Laura, Leyla Alisson | 0 | 0 | 0 | 12 | 12 |
+| Tuesta Girón, Kiara Lucia | 0 | 0 | 0 | 1 | 1 |
+
+* **Pull Requests integrados en el Sprint 4:** `stockia-platform-api` #16 a #21, `stockia-webapp` #33 a #35, `stockia-website` #10 a #14 y `stockia-report` #22 a #31.
+
+<p align="center">
+  <img src="../assets/chapter-5/s4-gh-api-contributors.png" width="800" alt="Platform API contributors"/>
+  <br/><i>Platform API contributors</i>
+</p>
+
+<p align="center">
+  <img src="../assets/chapter-5/s4-gh-api-network.png" width="800" alt="Platform API network"/>
+  <br/><i>Platform API network</i>
+</p>
+
+<p align="center">
+  <img src="../assets/chapter-5/s4-gh-api-pull-requests.png" width="800" alt="Platform API pull requests"/>
+  <br/><i>Platform API pull requests</i>
+</p>
+
+<p align="center">
+  <img src="../assets/chapter-5/s4-gh-webapp-contributors.png" width="800" alt="Web app contributors"/>
+  <br/><i>Web app contributors</i>
+</p>
+
+<p align="center">
+  <img src="../assets/chapter-5/s4-gh-webapp-network.png" width="800" alt="Web app network"/>
+  <br/><i>Web app network</i>
+</p>
+
+<p align="center">
+  <img src="../assets/chapter-5/s4-gh-webapp-pull-requests.png" width="800" alt="Web app pull request"/>
+  <br/><i>Web app pull request</i>
+</p>
+
+<p align="center">
+  <img src="../assets/chapter-5/s4-gh-website-contributors.png" width="800" alt="Website contributors"/>
+  <br/><i>Website contributors</i>
+</p>
+
+<p align="center">
+  <img src="../assets/chapter-5/s4-gh-website-pull-requests.png" width="800" alt="Website pull request"/>
+  <br/><i>Website pull request</i>
+</p>
 
 ## **5.3. Validation Interviews**
 ### **5.3.1. Interview Design**
