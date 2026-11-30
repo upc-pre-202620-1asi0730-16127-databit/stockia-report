@@ -26,14 +26,6 @@
 | Tercera Entrega (AV2) | [Video exposición AV2](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202416276_upc_edu_pe/IQDgAnkSAkSmRZRFh6V6aaIyAd-iP4kr-9baNl6ik2KeSAE?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=wxaDKC) |
 | Cuarta Entrega (TB2) | [Video exposición TB2](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202415088_upc_edu_pe/IQB2jpeeu8RhS60GLmH5MmKhAeg7gZJjiYU0L4rwcHwNT5s?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=tGaex0) |
 
-## **Anexo C. Videos About**
-
-| Entrega | Enlace |
-|---|---|
-| About The Product | [Video About-The-Product](https://youtu.be/iNQvg5DvdFg) |
-| About The Team | [Video About-The-Team](https://youtu.be/fFPrwVvnDCo) |
-| Tercera Entrega (AV2) | [Video exposición AV2](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202416276_upc_edu_pe/IQDgAnkSAkSmRZRFh6V6aaIyAd-iP4kr-9baNl6ik2KeSAE?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=wxaDKC) |
-| Cuarta Entrega (TB2) | [Video exposición TB2](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202415088_upc_edu_pe/IQB2jpeeu8RhS60GLmH5MmKhAeg7gZJjiYU0L4rwcHwNT5s?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=tGaex0) |
 
 ## **Anexo C. Videos About**
 
