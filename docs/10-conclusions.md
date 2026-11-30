@@ -4,18 +4,22 @@
 
 **Conclusiones**
 
-* El equipo logró consolidar la primera versión operativa de la Web App mediante su despliegue efectivo en la nube, validando la interacción del usuario y la arquitectura propuesta.
-* Se integró con éxito la Fake API vinculada directamente con el frontend, lo que permitió simular el consumo de datos en tiempo real y validar los flujos de negocio sin bloqueos técnicos.
-* La mejora continua aplicada tanto a los mockups como a la Landing Page permitió alcanzar un primer diseño intuitivo, coherente y alineado con las necesidades identificadas en iteraciones previas.
-* La ejecución rigurosa del Sprint 2 bajo el marco Scrum, incluyendo las ceremonias de Sprint Review y feedback grupal, aseguró un ciclo evolutivo ordenado y un ritmo constante de trabajo colaborativo.
+* El equipo entregó StockIA como tres productos enlazados y desplegados en la nube: la Landing Page y la Web Application en Vercel, y el RESTful API en Render con su base de datos MySQL en AWS RDS. La Web Application dejó de depender de la Fake API y hoy consume los servicios reales del API.
+* La arquitectura basada en Domain-Driven Design, con ocho Bounded Contexts organizados en las capas Domain, Application, Infrastructure e Interfaces, permitió que cada integrante desarrollara su contexto en paralelo y lo integrara mediante facades, sin bloquear el avance de los demás.
+* El componente de inteligencia artificial quedó operativo: el pronóstico de demanda se entrena en Python con un HistGradientBoostingRegressor, se ejecuta en el API en formato ONNX y considera feriados, quincenas y clima. Así, las recomendaciones de compra se apoyan en datos y no en la intuición del administrador.
+* La integración con Stripe convirtió el modelo de negocio en un flujo de cobro real, con Checkout, portal de facturación y webhooks firmados. Los planes Essential, Starter y Professional tienen límites y funciones verificables, y StockIA nunca almacena los datos de la tarjeta.
+* La validación con usuarios del segmento objetivo y la evaluación heurística identificaron 8 problemas de usabilidad. El equipo los incorporó como trabajo planificado del Sprint 4, lo que confirma que validar con usuarios cambió el producto y no fue solo un trámite.
+* La práctica constante de Scrum en cuatro sprints, junto con GitFlow, Conventional Commits, Pull Requests revisados e integración continua con GitHub Actions, dio al equipo un ritmo de entrega ordenado y una trazabilidad clara entre las User Stories en Jira, el código y el informe.
 
 ---
 
 **Recomendaciones**
 
-* Iniciar la migración progresiva hacia el backend definitivo: planificar el reemplazo de los endpoints de la Fake API por los servicios reales asegurando la compatibilidad de los contratos de datos establecidos.
-* Establecer pruebas de integración tempranas: definir suites de pruebas automatizadas sobre el frontend y los flujos críticos de la Web App para prevenir regresiones durante los próximos despliegues.
-* Recopilar retroalimentación directa de usuarios sobre el diseño desplegado: utilizar la versión funcional actual para realizar pruebas de usabilidad y validar que los ajustes en los mockups resuelvan eficazmente la interacción esperada.
+* Medir las métricas de éxito del Lean UX Problem Statement con restaurantes reales: reducción de 40 % de las discrepancias de inventario en 60 días, 75 % de órdenes de compra generadas desde las recomendaciones y 85 % de uso semanal del dashboard. Hasta ahora el producto se validó con entrevistas, pero no se ha medido su impacto en operación.
+* Reentrenar el modelo de Machine Learning con datos reales de ventas, porque el modelo actual se entrenó con datos sintéticos. Conviene programar un reentrenamiento periódico y registrar la precisión de cada versión.
+* Incorporar pruebas automatizadas en el pipeline de integración continua: pruebas unitarias e de integración en el API, sobre todo en pagos, planes y webhooks, y pruebas end-to-end de los flujos críticos de la Web Application, para prevenir regresiones en los siguientes despliegues.
+* Antes de cobrar a clientes reales, completar lo necesario para pasar Stripe a modo producción: términos y condiciones y política de privacidad aceptados en el registro, monitoreo de los webhooks y alertas ante pagos fallidos.
+* Retomar las funcionalidades que quedaron en el Product Backlog, como las notificaciones reales por correo o mensajería y la integración de sensores IoT, priorizándolas según la retroalimentación de los primeros restaurantes que usen la plataforma.
 
 ## **Video About-the-Team**
 
