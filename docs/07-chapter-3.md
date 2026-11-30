@@ -238,7 +238,7 @@ Entonces el sistema carga esa página ya traducida.
 <strong>Escenario 1: Visualización de los tres planes</strong><br>
 Dado que el visitante accede a pricing.html<br>
 Cuando la página carga<br>
-Entonces el sistema muestra los planes Esencial, Profesional e IoT Completo.<br>
+Entonces el sistema muestra los planes Essential, Starter y Professional.<br>
 <p></p>
 <strong>Escenario 2: Transparencia sobre precios de ejemplo</strong><br>
 Dado que los precios son ilustrativos<br>
@@ -559,8 +559,8 @@ Entonces el sistema envía un enlace de recuperación.
 </tr>
 <tr>
 <td><strong>US31</strong></td>
-<td>Pagar o renovar mi suscripción con Stripe o PayPal</td>
-<td>Como administrador, quiero pagar mi suscripción con Stripe o PayPal, para poder seguir usando StockIA sin interrupciones.</td>
+<td>Pagar o renovar mi suscripción con Stripe</td>
+<td>Como administrador, quiero pagar mi suscripción con Stripe, para poder seguir usando StockIA sin interrupciones.</td>
 <td>
 <strong>Escenario 1: Elegir un plan</strong><br>
 Dado que está en la sección de suscripciones<br>
@@ -834,7 +834,7 @@ Entonces basta editar la llave correspondiente.
 <tr>
 <td><strong>RNF11</strong></td>
 <td>Protección de credenciales y datos de pago</td>
-<td>Como usuario registrado, quiero que mis credenciales y datos de pago se manejen de forma segura, para confiar en la plataforma al usar mi tarjeta o PayPal.</td>
+<td>Como usuario registrado, quiero que mis credenciales y datos de pago se manejen de forma segura, para confiar en la plataforma al usar mi tarjeta.</td>
 <td>
 <strong>Escenario 1: Cifrado de contraseñas</strong><br>
 Dado que un usuario se registra o inicia sesión<br>
@@ -844,7 +844,7 @@ Entonces la guarda cifrada, nunca en texto plano.<br>
 <strong>Escenario 2: Datos de pago gestionados por el proveedor externo</strong><br>
 Dado que un usuario realiza un pago<br>
 Cuando ingresa los datos de su tarjeta<br>
-Entonces son procesados directamente por Stripe o PayPal.
+Entonces son procesados directamente por Stripe.
 </td>
 <td>EP14 — Seguridad y Confiabilidad</td>
 </tr>
@@ -1034,10 +1034,111 @@ Entonces el puntaje de Accessibility es de 90 o más en cada una.
 </td>
 <td>EP06 — Usabilidad</td>
 </tr>
+<tr>
+<td><strong>US42</strong></td>
+<td>Pagar mi plan con Stripe y gestionar mi tarjeta</td>
+<td>Como administrador, quiero pagar mi plan y guardar mi tarjeta en el Checkout de Stripe y gestionar mi facturación desde su portal, para activar o cambiar de plan sin que StockIA vea los datos de mi tarjeta.</td>
+<td>
+<strong>Escenario 1: Pagar un plan</strong><br>
+Dado que el administrador elige Starter o Professional y un intervalo mensual o anual<br>
+Cuando lo envían al Checkout alojado de Stripe y paga<br>
+Entonces el plan se activa cuando el backend recibe el webhook firmado de Stripe, no por el simple retorno del navegador.<br>
+<p></p>
+<strong>Escenario 2: Guardar la tarjeta</strong><br>
+Dado que el administrador se acaba de registrar en el plan Essential<br>
+Cuando completa el registro<br>
+Entonces lo envían a Stripe a guardar su tarjeta, y mientras no la confirme el API responde 402 SubscriptionRequired salvo en identidad, perfil y suscripción.<br>
+<p></p>
+<strong>Escenario 3: Gestionar la facturación</strong><br>
+Dado que el administrador tiene una suscripción<br>
+Cuando abre el portal de facturación<br>
+Entonces puede revisar su tarjeta y sus facturas en Stripe y volver a la página de planes.
+</td>
+<td>EP13 — Suscripciones y Pagos</td>
+</tr>
+<tr>
+<td><strong>US43</strong></td>
+<td>Usar StockIA según los límites y funciones de mi plan</td>
+<td>Como administrador, quiero que el uso de StockIA respete los límites y funciones de mi plan (Essential, Starter o Professional), para saber qué incluye lo que pago y cuándo conviene mejorar de plan.</td>
+<td>
+<strong>Escenario 1: Tope alcanzado</strong><br>
+Dado que el plan tiene un tope de insumos, platos, ventas del mes, usuarios o pronósticos<br>
+Cuando el administrador intenta superarlo<br>
+Entonces el API responde 402 PlanLimitReached y la Web Application abre un diálogo que indica el plan requerido.<br>
+<p></p>
+<strong>Escenario 2: Función fuera del plan</strong><br>
+Dado que el plan no incluye las recomendaciones ni el ahorro semanal<br>
+Cuando el administrador intenta usarlos<br>
+Entonces el API responde 402 FeatureNotInPlan y el dashboard muestra la tarjeta de ahorro semanal bloqueada.<br>
+<p></p>
+<strong>Escenario 3: Plan anual</strong><br>
+Dado que el administrador elige facturación anual<br>
+Cuando ve los precios<br>
+Entonces el plan anual tiene un 30 % de descuento.
+</td>
+<td>EP13 — Suscripciones y Pagos</td>
+</tr>
+<tr>
+<td><strong>US44</strong></td>
+<td>Consultar el uso de los límites de mi plan</td>
+<td>Como administrador, quiero ver cuánto he usado de cada límite de mi plan, para anticipar cuándo necesitaré mejorarlo.</td>
+<td>
+<strong>Escenario 1: Medidores de uso</strong><br>
+Dado que el administrador abre la página de planes<br>
+Cuando la página carga<br>
+Entonces ve un medidor por límite con lo usado y el tope, obtenido de GET /subscriptions/usage.<br>
+<p></p>
+<strong>Escenario 2: Acceso restringido</strong><br>
+Dado que un empleado intenta consultar el uso<br>
+Cuando solicita GET /subscriptions/usage<br>
+Entonces el API lo rechaza porque solo el Administrador puede consultarlo.
+</td>
+<td>EP13 — Suscripciones y Pagos</td>
+</tr>
+<tr>
+<td><strong>US45</strong></td>
+<td>Conservar o perder mi plan según el resultado del cobro</td>
+<td>Como administrador, quiero un periodo de gracia ante un pago fallido y saber qué ocurre si no regularizo, para no perder el servicio por un incidente puntual.</td>
+<td>
+<strong>Escenario 1: Pago fallido</strong><br>
+Dado que el cobro de un plan pagado falla<br>
+Cuando Stripe notifica invoice.payment_failed<br>
+Entonces la suscripción pasa a pago vencido y conserva su plan durante 7 días de gracia.<br>
+<p></p>
+<strong>Escenario 2: Fin de la gracia</strong><br>
+Dado que pasaron los 7 días sin regularizar el pago<br>
+Cuando corre la tarea programada<br>
+Entonces la cuenta vuelve al plan gratuito Essential.<br>
+<p></p>
+<strong>Escenario 3: Usuarios que sobran</strong><br>
+Dado que el plan gratuito permite menos usuarios que los existentes<br>
+Cuando se aplican sus límites<br>
+Entonces se conservan primero los Administradores y luego los empleados más antiguos, y el resto queda suspendido: su inicio de sesión y sus peticiones se rechazan con 403 AccountSuspended y la Web Application explica el motivo.
+</td>
+<td>EP13 — Suscripciones y Pagos</td>
+</tr>
+<tr>
+<td><strong>RNF17</strong></td>
+<td>Términos y condiciones y política de privacidad</td>
+<td>Como usuario, quiero conocer los términos y la política de privacidad y aceptarlos al registrarme, para saber cómo se usan mis datos.</td>
+<td>
+<strong>Escenario 1: Páginas publicadas</strong><br>
+Dado que el visitante está en cualquier página de la Landing Page<br>
+Cuando busca la información legal en el pie de página<br>
+Entonces encuentra enlaces a terms.html y privacy.html.<br>
+<p></p>
+<strong>Escenario 2: Aceptación al registrarse</strong><br>
+Dado que el usuario completa el registro en la Web Application<br>
+Cuando intenta enviar el formulario sin marcar la casilla de términos<br>
+Entonces el sistema no permite el registro hasta que la acepte.
+</td>
+<td>EP12 — Autenticación y Cuentas</td>
+</tr>
+<!-- VERIFICAR: épica de RNF17 (se asignó EP12 por el registro; confirmar con el equipo). -->
 </table>
 ### **Technical Stories**
  
-Las Technical Stories describen el trabajo técnico del frontend que habilita las User Stories de la Web Application. Se redactan con el rol Developer y su criterio de aceptación es verificable en el repositorio o en la versión desplegada.
+Las Technical Stories describen el trabajo técnico del frontend y del RESTful API que habilita las User Stories de la Web Application. Se redactan con el rol Developer y su criterio de aceptación es verificable en el repositorio o en la versión desplegada.
  
 <table>
 <tr><th>Story ID</th><th>Título</th><th>Descripción</th><th>Criterios de Aceptación</th><th>Relacionado con Epic ID</th></tr>
@@ -1134,6 +1235,115 @@ Entonces abre el formulario de contacto en about.html#contacto.
 </td>
 <td>EP01 — Landing Page</td>
 </tr>
+<!-- VERIFICAR: épica de las Technical Stories TS05 a TS10 (del RESTful API); se usó EP15 porque es la única técnica del capítulo. -->
+<tr>
+<td><strong>TS05</strong></td>
+<td>Estructurar el RESTful API en ASP.NET Core por Bounded Context</td>
+<td>Como Developer, quiero organizar el RESTful API en ASP.NET Core por Bounded Context con las capas Domain, Application, Infrastructure e Interfaces y un kernel compartido, para que cada integrante implemente su contexto en su propia rama y los contextos solo se comuniquen mediante facades y eventos.</td>
+<td>
+<strong>Escenario 1: Capas por contexto</strong><br>
+Dado que se revisa la solución DataBit.StockIA.Platform<br>
+Cuando se abre cualquiera de los ocho Bounded Contexts<br>
+Entonces contiene las capas Domain, Application, Infrastructure e Interfaces.<br>
+<p></p>
+<strong>Escenario 2: Kernel compartido</strong><br>
+Dado que varios contextos necesitan resultados, cantidades o manejo de errores comunes<br>
+Cuando usan el kernel Shared<br>
+Entonces responden los errores con ProblemDetails y no dependen directamente de otro contexto, solo de sus facades y eventos.
+</td>
+<td>EP15 — Plataforma técnica de la Web Application</td>
+</tr>
+<tr>
+<td><strong>TS06</strong></td>
+<td>Documentar el RESTful API con OpenAPI y Scalar</td>
+<td>Como Developer, quiero documentar los endpoints del RESTful API con OpenAPI y Scalar, para que el equipo y el docente consulten y prueben cada endpoint sin leer el código.</td>
+<td>
+<strong>Escenario 1: Referencia interactiva</strong><br>
+Dado que el API está en ejecución<br>
+Cuando se abre /scalar<br>
+Entonces se muestran los endpoints sobre el documento /openapi/v1.json, con el esquema Bearer para probarlos con un token.<br>
+<p></p>
+<strong>Escenario 2: Controladores documentados</strong><br>
+Dado que se revisa un controlador<br>
+Cuando se consulta su documentación<br>
+Entonces tiene resúmenes, códigos de respuesta y ejemplos de petición.
+</td>
+<td>EP15 — Plataforma técnica de la Web Application</td>
+</tr>
+<tr>
+<td><strong>TS07</strong></td>
+<td>Implementar la persistencia con EF Core y MySQL</td>
+<td>Como Developer, quiero persistir los datos de StockIA en MySQL con Entity Framework Core y migraciones, para que la información del restaurante se conserve entre ejecuciones y exista un restaurante demo para las pruebas.</td>
+<td>
+<strong>Escenario 1: Migraciones al arrancar</strong><br>
+Dado que el API arranca contra una base de datos MySQL vacía<br>
+Cuando inicia<br>
+Entonces aplica las migraciones y crea las tablas.<br>
+<p></p>
+<strong>Escenario 2: Datos demo</strong><br>
+Dado que se activa la carga de datos de ejemplo<br>
+Cuando el API arranca<br>
+Entonces existe un restaurante demo con insumos, recetas, historial de ventas y las cuentas de Administrador y Empleado.
+</td>
+<td>EP15 — Plataforma técnica de la Web Application</td>
+</tr>
+<tr>
+<td><strong>TS08</strong></td>
+<td>Desplegar el RESTful API con integración continua</td>
+<td>Como Developer, quiero compilar, probar y desplegar el RESTful API de forma automatizada, para que cada integración llegue a un entorno público verificado y conectado con la Web Application.</td>
+<td>
+<strong>Escenario 1: Integración continua</strong><br>
+Dado que se envía un cambio al repositorio<br>
+Cuando corre el flujo ci.yml<br>
+Entonces compila, ejecuta las pruebas, verifica las migraciones y ejecuta el smoke test y la prueba E2E.<br>
+<p></p>
+<strong>Escenario 2: API desplegado</strong><br>
+Dado que el API se publica en Render con su base de datos MySQL<br>
+Cuando el equipo abre la URL pública<br>
+Entonces la Web Application, configurada con VITE_STOCKIA_API_URL, consume el API y este responde en /api/v1/health.
+</td>
+<td>EP15 — Plataforma técnica de la Web Application</td>
+</tr>
+<tr>
+<td><strong>TS09</strong></td>
+<td>Integrar Stripe como servicio externo de pagos del RESTful API</td>
+<td>Como Developer, quiero integrar Stripe en el RESTful API detrás de los puertos de pago, para que los cobros y los cambios de plan dependan solo de eventos verificados de Stripe.</td>
+<td>
+<strong>Escenario 1: Facturación registrada</strong><br>
+Dado que el API usa el paquete Stripe.net<br>
+Cuando se crea una sesión de Checkout o del portal<br>
+Entonces el estado de facturación, las transacciones de pago y los eventos procesados quedan registrados con su migración.<br>
+<p></p>
+<strong>Escenario 2: Webhook firmado</strong><br>
+Dado que Stripe envía un evento a POST /webhooks/stripe<br>
+Cuando el API verifica la firma<br>
+Entonces solo un evento válido y no procesado antes inicia, cambia o termina el plan, y repetirlo no tiene efecto.<br>
+<p></p>
+<strong>Escenario 3: Configuración documentada</strong><br>
+Dado que un integrante nuevo abre el README<br>
+Cuando busca cómo configurar los pagos<br>
+Entonces encuentra las variables de Stripe, los precios, el destino del webhook, los límites de cada plan y el Git Flow.
+</td>
+<td>EP15 — Plataforma técnica de la Web Application</td>
+</tr>
+<tr>
+<td><strong>TS10</strong></td>
+<td>Desplegar el RESTful API en Render con Scalar como referencia</td>
+<td>Como Developer, quiero desplegar el RESTful API en Render desde GitHub Actions y documentar sus endpoints con Scalar, para que cada integración en main quede registrada como un despliegue verificado.</td>
+<td>
+<strong>Escenario 1: Despliegue desde GitHub</strong><br>
+Dado que se integra un cambio en main<br>
+Cuando corre el flujo deploy-render.yml<br>
+Entonces compila, llama al Deploy Hook de Render, comprueba GET /api/v1/health y registra el despliegue en el entorno production de GitHub.<br>
+<p></p>
+<strong>Escenario 2: Referencia de endpoints</strong><br>
+Dado que el API está desplegado<br>
+Cuando se abre /scalar<br>
+Entonces se muestra la referencia interactiva sobre el documento /openapi/v1.json, sin los paquetes Swashbuckle.
+</td>
+<td>EP15 — Plataforma técnica de la Web Application</td>
+</tr>
+<!-- VERIFICAR: TS10 sigue en progreso hasta integrar fix/render-deploy-scalar-docs en main. -->
 </table>
 
 
@@ -1153,7 +1363,7 @@ En la siguiente sección se presenta el Impact Mapping elaborado a partir del us
 | 4 | **US25** | Recibir predicción de demanda según históricos y clima | Como administrador, quiero que el sistema prediga la demanda según históricos de ventas y clima, para poder preparar insumos con anticipación. | 8 |
 | 5 | **US37** | Recopilar automáticamente los datos de ventas diarias | Como administrador, quiero que el sistema recopile automáticamente los datos de ventas diarias, para que el modelo de Machine Learning pueda analizarlos y detectar patrones de consumo. | 8 |
 | 6 | **US38** | Entrenar periódicamente el modelo de predicción de demanda | Como administrador, quiero que el sistema entrene periódicamente el modelo de Machine Learning con datos históricos, para que las predicciones de demanda sean cada vez más precisas. | 8 |
-| 7 | **US31** | Pagar o renovar mi suscripción con Stripe o PayPal | Como administrador, quiero pagar mi suscripción con Stripe o PayPal, para poder seguir usando StockIA sin interrupciones. | 8 |
+| 7 | **US31** | Pagar o renovar mi suscripción con Stripe | Como administrador, quiero pagar mi suscripción con Stripe, para poder seguir usando StockIA sin interrupciones. | 8 |
 | 8 | **US03** | Conocer estadísticas e indicadores de impacto de StockIA | Como visitante, quiero ver cifras sobre el desperdicio y el impacto económico de usar StockIA, para dimensionar el beneficio potencial en mi negocio. | 5 |
 | 9 | **US04** | Identificar si StockIA es para mi rol dentro del restaurante | Como dueño/CEO o administrador/jefe de cocina, quiero identificar contenido dirigido a mi rol, para reconocer que StockIA entiende mis necesidades particulares. | 5 |
 | 10 | **US15** | Consultar los planes disponibles y sus características | Como visitante interesado en el precio, quiero ver los planes de StockIA y qué incluye cada uno, para elegir la opción que mejor se ajuste a mi restaurante. | 5 |
@@ -1166,7 +1376,7 @@ En la siguiente sección se presenta el Impact Mapping elaborado a partir del us
 | 17 | **US30** | Iniciar sesión con mis credenciales | Como usuario registrado, quiero iniciar sesión con mis credenciales, para poder acceder a mi dashboard personalizado. | 5 |
 | 18 | **US34** | Consultar la vida útil predeterminada de un insumo mediante una API externa | Como administrador, quiero que el sistema consulte una API externa de vida útil de alimentos, para asignar automáticamente un tiempo de conservación estándar a cada insumo. | 5 |
 | 19 | **US36** | Calcular automáticamente la fecha límite de consumo de un insumo | Como administrador, quiero que el sistema calcule automáticamente la fecha límite de consumo según la vida útil registrada, para recibir alertas precisas de vencimiento. | 5 |
-| 20 | **RNF11** | Protección de credenciales y datos de pago | Como usuario registrado, quiero que mis credenciales y mis datos de pago se manejen de forma segura, para confiar en la plataforma al usar mi tarjeta o mi cuenta de PayPal. | 5 |
+| 20 | **RNF11** | Protección de credenciales y datos de pago | Como usuario registrado, quiero que mis credenciales y mis datos de pago se manejen de forma segura, para confiar en la plataforma al usar mi tarjeta. | 5 |
 | 21 | **RNF12** | Confiabilidad y trazabilidad de las notificaciones multicanal | Como administrador que depende de alertas por WhatsApp, correo y SMS, quiero que las notificaciones se envíen de forma confiable y quede registro de ellas, para no perder información crítica de mi restaurante. | 5 |
 | 22 | **US41** | Atender las alertas operativas y asegurar su entrega por canal | Como administrador, quiero registrar, atender y eliminar las alertas de stock y vencimiento y reintentar su entrega por el canal que falló, para que el 100 % de las alertas críticas llegue por todos sus canales requeridos antes de marcarse como atendida. | 5 |
 | 23 | **US02** | Ver una vista previa del dashboard de StockIA | Como visitante, quiero ver una representación visual del futuro dashboard, para entender cómo luciría el producto antes de solicitar una demo. | 3 |
@@ -1208,6 +1418,18 @@ En la siguiente sección se presenta el Impact Mapping elaborado a partir del us
 | 59 | **RNF10** | Textos traducibles centralizados en un solo archivo | Como equipo de desarrollo, quiero que todos los textos traducibles vivan en un único archivo, para actualizar el contenido sin editar cada página. | 1 |
 | 60 | **TS03** | Desplegar la Web Application en Vercel | Como Developer, quiero publicar la Web Application en Vercel desde el repositorio de la organización, para que el docente y los restaurantes del piloto accedan a la versión vigente en una URL pública en menos de 5 minutos después de cada integración. | 1 |
 | 61 | **RNF15** | Retroalimentación de estado y confirmaciones en la Web Application | Como administrador o empleado, quiero que cada vista me informe cuándo no hay datos y el resultado de cada acción, y que las acciones destructivas pidan confirmación, para no perder información del restaurante por un clic accidental. | 1 |
+| 62 | **US42** | Pagar mi plan con Stripe y gestionar mi tarjeta | Como administrador, quiero pagar mi plan y guardar mi tarjeta en el Checkout de Stripe y gestionar mi facturación desde su portal, para activar o cambiar de plan sin que StockIA vea los datos de mi tarjeta. | — |
+| 63 | **US43** | Usar StockIA según los límites y funciones de mi plan | Como administrador, quiero que el uso de StockIA respete los límites y funciones de mi plan (Essential, Starter o Professional), para saber qué incluye lo que pago y cuándo conviene mejorar de plan. | — |
+| 64 | **US44** | Consultar el uso de los límites de mi plan | Como administrador, quiero ver cuánto he usado de cada límite de mi plan, para anticipar cuándo necesitaré mejorarlo. | — |
+| 65 | **US45** | Conservar o perder mi plan según el resultado del cobro | Como administrador, quiero un periodo de gracia ante un pago fallido y saber qué ocurre si no regularizo, para no perder el servicio por un incidente puntual. | — |
+| 66 | **TS09** | Integrar Stripe como servicio externo de pagos del RESTful API | Como Developer, quiero integrar Stripe en el RESTful API detrás de los puertos de pago, para que los cobros y los cambios de plan dependan solo de eventos verificados de Stripe. | — |
+| 67 | **TS10** | Desplegar el RESTful API en Render con Scalar como referencia | Como Developer, quiero desplegar el RESTful API en Render desde GitHub Actions y documentar sus endpoints con Scalar, para que cada integración en main quede registrada como un despliegue verificado. | — |
+| 68 | **RNF17** | Términos y condiciones y política de privacidad | Como usuario, quiero conocer los términos y la política de privacidad y aceptarlos al registrarme, para saber cómo se usan mis datos. | — |
+| 69 | **TS05** | Estructurar el RESTful API en ASP.NET Core por Bounded Context | Como Developer, quiero organizar el RESTful API en ASP.NET Core por Bounded Context con las capas Domain, Application, Infrastructure e Interfaces y un kernel compartido, para que cada integrante implemente su contexto en su propia rama y los contextos solo se comuniquen mediante facades y eventos. | — |
+| 70 | **TS06** | Documentar el RESTful API con OpenAPI y Scalar | Como Developer, quiero documentar los endpoints del RESTful API con OpenAPI y Scalar, para que el equipo y el docente consulten y prueben cada endpoint sin leer el código. | — |
+| 71 | **TS07** | Implementar la persistencia con EF Core y MySQL | Como Developer, quiero persistir los datos de StockIA en MySQL con Entity Framework Core y migraciones, para que la información del restaurante se conserve entre ejecuciones y exista un restaurante demo para las pruebas. | — |
+| 72 | **TS08** | Desplegar el RESTful API con integración continua | Como Developer, quiero compilar, probar y desplegar el RESTful API de forma automatizada, para que cada integración llegue a un entorno público verificado y conectado con la Web Application. | — |
+<!-- VERIFICAR: Story Points de los ítems 62 a 72 (Sprints 3 y 4); el capítulo 5 solo los registra por tarea. -->
  
 </br>
 <p align="center">

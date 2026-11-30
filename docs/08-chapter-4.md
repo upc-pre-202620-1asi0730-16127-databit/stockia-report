@@ -72,7 +72,7 @@ Los colores semánticos se utilizan principalmente en alertas de inventario y fu
 
 Cada color semántico cuenta además con una variante `light` para utilizarse como fondo de badges y alertas.
 
-<img src="../assets/chapter-4/styleguidelines/1.jpeg" alt="C4 Diagram" width="500"/> <br>
+<img src="../assets/chapter-4/styleguidelines/1.jpeg" alt="Artefacto de Figma" width="500"/> <br>
 
 ---
 
@@ -163,7 +163,7 @@ Para mejorar la accesibilidad visual se utiliza:
 - Texto secundario `--text-muted (#5B6B66)` para mantener una lectura clara.
 - Los estados críticos utilizan color + texto + ícono simultáneamente, evitando depender únicamente del color para transmitir información.
 
-<img src="../assets/chapter-4/styleguidelines/2.jpeg" alt="C4 Diagram" width="1000"/> <br>
+<img src="../assets/chapter-4/styleguidelines/2.jpeg" alt="Artefacto de Figma" width="1000"/> <br>
 
 
 ---
@@ -243,7 +243,7 @@ Se utiliza en:
 - Las predicciones de demanda organizadas por día de la semana (US25).
 - Las alertas ordenadas según urgencia y proximidad del vencimiento (US22 y US23).
 
-<img src="../assets/chapter-4/styleguidelines/3.jpeg" alt="C4 Diagram" width="1000"/> <br>
+<img src="../assets/chapter-4/styleguidelines/3.jpeg" alt="Artefacto de Figma" width="1000"/> <br>
 
 
 ---
@@ -262,10 +262,10 @@ El objetivo es que el usuario pueda asociar rápidamente cada etiqueta con su co
 | Notificaciones críticas | **Alertas** | Alertas de insumos críticos y notificaciones multicanal (US27 / US28) |
 | Sensores de cocina | **Monitoreo IoT de Cocina** | Puertas abiertas, fallas de equipo y flujo de clientes (US29) |
 | Gestión de accesos | **Roles y Permisos** | Asignación de Administrador / Empleado (US24) |
-| Planes de pago | **Planes / Precios** | Planes Esencial, Profesional e IoT Completo (US16) |
+| Planes de pago | **Planes / Precios** | Planes Essential, Starter y Professional (US16) |
 | Impacto ambiental | **Sostenibilidad y Gamificación** | Métricas de reducción de desperdicio y logros de equipo (US23) |
 
-<img src="../assets/chapter-4/styleguidelines/4.jpeg" alt="C4 Diagram" width="1000"/> <br>
+<img src="../assets/chapter-4/styleguidelines/4.jpeg" alt="Artefacto de Figma" width="1000"/> <br>
 
 
 ---
@@ -288,10 +288,10 @@ A continuación, se presentan los meta tags implementados en cada página princi
 <meta name="description" content="Descubre todas las funcionalidades de StockIA: inventario inteligente, predicción de demanda con IA, IoT, roles y más para tu restaurante.">
 ```
 
-## Landing Page — Precios (`pircing.html`)
+## Landing Page — Precios (`pricing.html`)
 ```html
 <title>Precios — StockIA</title>
-<meta name="description" content="Planes de StockIA para un restaurante. Desde funciones básicas hasta predicción con IA y monitoreo IoT completo.">
+<meta name="description" content="Planes de StockIA para un restaurante. Desde funciones básicas hasta predicción con IA y automatización completa.">
 ```
 
 ## Landing Page — Nosotros (`about.html`)
@@ -424,7 +424,7 @@ En dispositivos móviles:
 
 Esta decisión responde a la importancia de las notificaciones críticas, las cuales también pueden enviarse mediante **WhatsApp (US27 / US28)**.
 
-<img src="../assets/chapter-4/styleguidelines/5.jpeg" alt="C4 Diagram" width="1000"/> <br>
+<img src="../assets/chapter-4/styleguidelines/5.jpeg" alt="Artefacto de Figma" width="1000"/> <br>
 
 
 ## **4.3. Landing Page UI Design**
@@ -526,7 +526,7 @@ usuario con los productos digitales.
 ![wireframe 10](../assets/chapter-4/wireframes/web/US30%20web.png)
 
 11) **Wireframe 11:** 
-**User Story relacionada:** US31 - Como administrador, quiero pagar mi suscripción con Stripe o PayPal, para poder seguir usando StockIA sin interrupciones.
+**User Story relacionada:** US31 - Como administrador, quiero pagar mi suscripción con Stripe, para poder seguir usando StockIA sin interrupciones.
 
 ![wireframe 11](../assets/chapter-4/wireframes/mobile/US31%20mobile.png)
 ![wireframe 11](../assets/chapter-4/wireframes/web/US31%20web.png)
@@ -659,7 +659,7 @@ US21 - Como administrador, quiero agregar, eliminar y modificar insumos en el in
 
 - User goal: Como administrador, quiero pagar mi suscripción.
 
-**User Story relacionada:** US31 - Como administrador, quiero pagar mi suscripción con Stripe o PayPal, para poder seguir usando StockIA sin interrupciones.
+**User Story relacionada:** US31 - Como administrador, quiero pagar mi suscripción con Stripe, para poder seguir usando StockIA sin interrupciones.
 
 - mobile: 
 ![wireflow 11](../assets/chapter-4/wireflow/mobile/US31%20-%20Wireflow%20diagram.png)
@@ -753,7 +753,7 @@ US21 - Como administrador, quiero agregar, eliminar y modificar insumos en el in
 | ![mockup 10](../assets/chapter-4/mockups/mockups-web/US30%20-%20Escenario%202%20Web.png) | ![mockup 10](../assets/chapter-4/mockups/mockups-web/US30%20-%20Escenario%203%20Web.png) |
 
 11) **Mock-up 11:** 
-**User Story relacionada:** US31 - Como administrador, quiero pagar mi suscripción con Stripe o PayPal, para poder seguir usando StockIA sin interrupciones.
+**User Story relacionada:** US31 - Como administrador, quiero pagar mi suscripción con Stripe, para poder seguir usando StockIA sin interrupciones.
 
 | ![mockup 11](../assets/chapter-4/mockups/mockups-mobile/US31%20-%20Escenario%201-1%20Mobile.png) | ![mockup 11](../assets/chapter-4/mockups/mockups-mobile/US31%20-%20Escenario%201-2%20mobile.png) | ![mockup 11](../assets/chapter-4/mockups/mockups-mobile/US31%20-%20Escenario%201-3%20Mobile.png) |
 |---------------------------------------------|---------------------------------------------|---------------------------------------------|
@@ -925,7 +925,7 @@ US30 - Como usuario registrado, quiero iniciar sesión con mis credenciales, par
 - User goal: Como administrador, quiero pagar mi suscripción.
 
 **User Story relacionada:** 
-US31 - Como administrador, quiero pagar mi suscripción con Stripe o PayPal, para poder seguir usando StockIA sin interrupciones.
+US31 - Como administrador, quiero pagar mi suscripción con Stripe, para poder seguir usando StockIA sin interrupciones.
 
 ![user flow 4](../assets/chapter-4/user%20flow/mobile/US31%20-%20UserFlow%20diagram.png)
 
@@ -1015,19 +1015,19 @@ US35 - Como administrador, quiero poder modificar la vida útil sugerida por la 
 
 Para una mejor visualización, se adjunta aquí el [enlace a nuestro tablero de Miro](https://miro.com/app/board/uXjVHl6cdl0=/?share_link_id=720842621161) donde fue realizado el Design-Level Event Storming.
 
-<img src="../assets/chapter-4/Design-Level-Recipes-management.png" alt="Design Level EventStorming 1" alingn ="center"  ><br><br>
-<img src="../assets/chapter-4/Design-Level-stoc-management.png" alt="Design Level EventStorming 1" alingn ="center"  ><br><br>
-<img src="../assets/chapter-4/Design-Level-Subscription.png" alt="Design Level EventStorming 1" alingn ="center"  ><br><br>
+<img src="../assets/chapter-4/Design-Level-Recipes-management.png" alt="Design Level EventStorming 1" align="center"  ><br><br>
+<img src="../assets/chapter-4/Design-Level-stoc-management.png" alt="Design Level EventStorming 1" align="center"  ><br><br>
+<img src="../assets/chapter-4/Design-Level-Subscription.png" alt="Design Level EventStorming 1" align="center"  ><br><br>
 
-<img src="../assets/chapter-4/Analitics-dashboard-BC.png" alt="Design Level EventStorming 1" alingn ="center"  ><br><br>
-<img src="../assets/chapter-4/IAM-BC.png" alt="Design Level EventStorming 1" alingn ="center"  ><br><br>
-<img src="../assets/chapter-4/ML-recomendations-BC.png" alt="Design Level EventStorming 1" alingn ="center"  ><br><br>
+<img src="../assets/chapter-4/Analitics-dashboard-BC.png" alt="Design Level EventStorming 1" align="center"  ><br><br>
+<img src="../assets/chapter-4/IAM-BC.png" alt="Design Level EventStorming 1" align="center"  ><br><br>
+<img src="../assets/chapter-4/ML-recomendations-BC.png" alt="Design Level EventStorming 1" align="center"  ><br><br>
 
-<img src="../assets/chapter-4/notification-messaging-BC.png" alt="Design Level EventStorming 1" alingn ="center"  ><br><br>
-<img src="../assets/chapter-4/restaurant-registration-BC.png" alt="Design Level EventStorming 1" alingn ="center"  ><br><br>
+<img src="../assets/chapter-4/notification-messaging-BC.png" alt="Design Level EventStorming 1" align="center"  ><br><br>
+<img src="../assets/chapter-4/restaurant-registration-BC.png" alt="Design Level EventStorming 1" align="center"  ><br><br>
 ### **4.6.2. Software Architecture Context Diagram**
 
-<img src="../assets/chapter-4/SystemContext.png" alt="" alingn ="center"  ><br><br>
+<img src="../assets/chapter-4/SystemContext.png" alt="" align="center"  ><br><br>
 
 ### **4.6.3. Software Architecture Container Diagrams**
 
@@ -1086,8 +1086,8 @@ Este diagrama modela la estructura de componentes encargados de mostrar y gestio
 Este diagrama describe la arquitectura de clases del lado del cliente para la gestión de planes y pagos. Se compone de vistas como `SubscriptionStatusView` y `AvailablePlansView`, respaldadas por `SubscriptionController`, `PaymentController` y `SubscriptionStore`.
 
 **Consideraciones y restricciones de diseño:**
-- **Procesamiento de Pagos Seguros:** El navegador (Front-End) utiliza `Stripe.js` única y exclusivamente para *tokenizar* la información de pago. Todas las operaciones sensibles de cobro, renovación de suscripción y autorización de reembolsos están delegadas y aseguradas en el backend.
-- **Limitaciones de Planes:** La vista `PlanLimitsView` requiere información sobre los límites de los planes. Dado que el esquema actual aún no cuenta con persistencia para los límites de planes, el contrato de la API deberá proveer estos datos provisionales antes de que el componente sea completamente funcional.
+- **Procesamiento de Pagos Seguros:** El navegador (Front-End) nunca recibe ni envía datos de tarjeta: redirige al usuario al **Stripe Checkout alojado** (o al portal de facturación) con la URL que devuelve el backend, y Stripe devuelve al usuario a la ruta de planes. El plan solo cambia cuando el backend recibe el **webhook firmado** de Stripe, que se aplica una sola vez (idempotente); el retorno del navegador solo consulta el estado. Las operaciones sensibles de cobro, renovación y facturación quedan delegadas en Stripe y aseguradas en el backend.
+- **Limitaciones de Planes:** La vista `PlanLimitsView` muestra los límites y funciones de cada plan (Essential, Starter y Professional) y el consumo actual mediante medidores de uso, con los datos de `GET /subscriptions/usage` (solo Administrador). Cuando el backend rechaza una acción con un 402 (`SubscriptionRequired`, `PlanLimitReached` o `FeatureNotInPlan`), la Web Application explica el motivo y ofrece cambiar de plan.
 
 <img src="../assets/chapter-4/class-diagrams/class-subscriptions-payments.png" alt="Class Diagram - Subscriptions and Payments" width="1000"/> <br>
 
@@ -1115,8 +1115,6 @@ Este diagrama modela la estructura de componentes encargados del registro y la g
 
 ## **4.8. Database Design**
 En esta sección se presentan los diagramas de base de datos diseñados para asegurar la persistencia de la información en StockIA. La base de datos sigue un enfoque relacional, y el diseño se ha estructurado dividiéndolo por cada Bounded Context identificado, de manera que cada módulo gestiona sus propias tablas, columnas y relaciones (llaves primarias y foráneas). Esto facilita el mantenimiento, la escalabilidad y mantiene la coherencia con la arquitectura orientada a dominios (Domain-Driven Design).
-## **4.8. Database Design**
-En esta sección se presentan los diagramas de base de datos diseñados para asegurar la persistencia de la información en StockIA. La base de datos sigue un enfoque relacional, y el diseño se ha estructurado dividiéndolo por cada Bounded Context identificado, de manera que cada módulo gestiona sus propias tablas, columnas y relaciones (llaves primarias y foráneas). Esto facilita el mantenimiento, la escalabilidad y mantiene la coherencia con la arquitectura orientada a dominios (Domain-Driven Design).
 
 ### **4.8.1. Database Diagrams**
 
@@ -1136,7 +1134,7 @@ Este diagrama se enfoca en la información fundamental de los restaurantes o neg
 <img src="../assets/chapter-4/database-diagram/bd-restaurant-registration.png" alt="Restaurant Registration DB Diagram" width="1000"/> <br>
 
 #### Subscriptions & Payments
-Aquí se detallan las tablas responsables de gestionar los planes de pago, suscripciones (Esencial, Profesional, IoT Completo) y el historial de transacciones o pagos de los restaurantes, permitiendo el control de la facturación.
+Aquí se detallan las tablas responsables de gestionar los planes de pago, suscripciones (Essential, Starter, Professional) y el historial de transacciones o pagos de los restaurantes, permitiendo el control de la facturación.
 
 <img src="../assets/chapter-4/database-diagram/bd-subscriptions-payments.png" alt="Subscriptions Payments DB Diagram" width="1000"/><br>
 
